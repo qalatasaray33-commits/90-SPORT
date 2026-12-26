@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>90+SPORT — Süper Lig Transfer & Haber</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --tier1: #22c55e;
+      --strong: #38bdf8;
+      --rumor: #f59e0b;
+      --denied: #ef4444;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 18px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .search-box {
+      margin-top: 10px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .container { padding: 4px 16px 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tier1 { background: rgba(34, 197, 94, 0.16); color: var(--tier1); }
+    .strong { background: rgba(56, 189, 248, 0.16); color: var(--strong); }
+    .rumor { background: rgba(245, 158, 11, 0.16); color: var(--rumor); }
+    .denied { background: rgba(239, 68, 68, 0.16); color: var(--denied); }
+
+    .muted { color: var(--muted); font-size: 12px; }
+
+    .player { font-size: 17px; font-weight: 800; margin: 4px 0; }
+
+    .route {
+      font-size: 13px;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin: 8px 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-btn.active {
+      border-color: var(--accent);
+      color: #fca5a5;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .team-card.fav {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 15, 23, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: #fff; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      background: var(--surface);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 18px 16px 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal h3 { margin: 0 0 12px; font-size: 16px; }
+
+    .field {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .modal-row { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-badge">90+</span>
+        <span>SPORT</span>
+      </div>
+      <button class="btn-add" onclick="openModal()">+ Söylenti</button>
+    </div>
+    <input id="searchInput" class="search-box" type="text" placeholder="Oyuncu, takım veya kaynak ara..." oninput="render()" />
+  </div>
+
+  <div id="tierChips" class="chips"></div>
+  <div id="teamChips" class="chips"></div>
+
+  <main id="content" class="container"></main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="feed" onclick="setTab('feed')"><span>📰</span><span>Akış</span></button>
+    <button class="nav-btn" data-tab="radar" onclick="setTab('radar')"><span>📡</span><span>Radar</span></button>
+    <button class="nav-btn" data-tab="saved" onclick="setTab('saved')"><span>🔖</span><span>Kaydedilen</span></button>
+    <button class="nav-btn" data-tab="teams" onclick="setTab('teams')"><span>🛡️</span><span>Takımlar</span></button>
+  </nav>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>Yeni Transfer Söylentisi / Haber</h3>
+      <input id="fPlayer" class="field" placeholder="Oyuncu veya başlık (örn: Yunus Akgün)" />
+      <div class="modal-row">
+        <input id="fFrom" class="field" placeholder="Mevcut kulüp" />
+        <input id="fTo" class="field" placeholder="Hedef kulüp" />
+      </div>
+      <div class="modal-row">
+        <select id="fTeam" class="field"></select>
+        <select id="fTier" class="field">
+          <option value="tier1">Tier 1 (Kesin)</option>
+          <option value="strong">Güçlü</option>
+          <option value="rumor" selected>Söylenti</option>
+          <option value="denied">Yalanlandı</option>
+        </select>
+      </div>
+      <input id="fSource" class="field" placeholder="Kaynak (örn: 90+SPORT Özel)" />
+      <div class="modal-row">
+        <button class="action-btn" onclick="closeModal()">İptal</button>
+        <button class="btn-add" style="flex:1" onclick="addItem()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TEAMS = [
+      "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor",
+      "Başakşehir", "Samsunspor", "Göztepe", "Kasımpaşa",
+      "Eyüpspor", "Konyaspor", "Alanyaspor", "Antalyaspor",
+      "Rizespor", "Gaziantep FK", "Kayserispor", "Hatayspor",
+      "Adana Demirspor", "Bodrum FK"
+    ];
+
+    const TIERS = {
+      all: "Tümü",
+      tier1: "Tier 1",
+      strong: "Güçlü",
+      rumor: "Söylenti",
+      denied: "Yalanlandı"
+    };
+
+    const DEFAULT_ITEMS = [
+      { id: 1, type: "transfer", player: "Orta Saha Takviyesi", from: "Avrupa", to: "Galatasaray", team: "Galatasaray", tier: "strong", fee: "Kiralık + Opsiyon", source: "Transfer Masası", time: "2s önce" },
+      { id: 2, type: "transfer", player: "Sol Bek Gündemi", from: "La Liga", to: "Fenerbahçe", team: "Fenerbahçe", tier: "rumor", fee: "Bonservis görüşmesi", source: "Söylenti Hattı", time: "4s önce" },
+      { id: 3, type: "news", player: "Devre Arası Kamp Planı Netleşti", from: "Kulüp Duyurusu", to: "Beşiktaş", team: "Beşiktaş", tier: "tier1", fee: "Resmi", source: "Kulüp Bülteni", time: "6s önce" },
+      { id: 4, type: "transfer", player: "Kanat Forvet İddiası", from: "Fransa", to: "Trabzonspor", team: "Trabzonspor", tier: "denied", fee: "İddia reddedildi", source: "Yerel Basın", time: "9s önce" }
+    ];
+
+    const state = {
+      tab: "feed",
+      tier: "all",
+      team: "all",
+      items: JSON.parse(localStorage.getItem("sport90_items") || "null") || DEFAULT_ITEMS,
+      saved: JSON.parse(localStorage.getItem("sport90_saved") || "[]"),
+      favTeams: JSON.parse(localStorage.getItem("sport90_fav_teams") || '["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"]')
+    };
+
+    function persist() {
+      localStorage.setItem("sport90_items", JSON.stringify(state.items));
+      localStorage.setItem("sport90_saved", JSON.stringify(state.saved));
+      localStorage.setItem("sport90_fav_teams", JSON.stringify(state.favTeams));
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      render();
+    }
+
+    function renderChips() {
+      const tierEl = document.getElementById("tierChips");
+      tierEl.innerHTML = Object.entries(TIERS).map(([k, label]) =>
+        `<button class="chip ${state.tier === k ? "active" : ""}" onclick="state.tier='${k}';render()">${label}</button>`
+      ).join("");
+
+      const teamList = ["all", ...TEAMS];
+      const teamEl = document.getElementById("teamChips");
+      teamEl.innerHTML = teamList.map(t =>
+        `<button class="chip ${state.team === t ? "active" : ""}" onclick="state.team=${JSON.stringify(t)};render()">${t === "all" ? "Tüm Takımlar" : t}</button>`
+      ).join("");
+
+      const sel = document.getElementById("fTeam");
+      sel.innerHTML = TEAMS.map(t => `<option value="${t}">${t}</option>`).join("");
+    }
+
+    function toggleSave(id) {
+      if (state.saved.includes(id)) state.saved = state.saved.filter(x => x !== id);
+      else state.saved.push(id);
+      persist();
+      render();
+    }
+
+    function toggleFavTeam(team) {
+      if (state.favTeams.includes(team)) state.favTeams = state.favTeams.filter(x => x !== team);
+      else state.favTeams.push(team);
+      persist();
+      render();
+    }
+
+    function openModal() { document.getElementById("modalBackdrop").classList.add("open"); }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    function addItem() {
+      const player = document.getElementById("fPlayer").value.trim();
+      if (!player) return;
+      const item = {
+        id: Date.now(),
+        type: "transfer",
+        player,
+        from: document.getElementById("fFrom").value.trim() || "Kulüp",
+        to: document.getElementById("fTo").value.trim() || "Süper Lig",
+        team: document.getElementById("fTeam").value,
+        tier: document.getElementById("fTier").value,
+        fee: "Yeni giriş",
+        source: document.getElementById("fSource").value.trim() || "90+SPORT",
+        time: "Şimdi"
+      };
+      state.items.unshift(item);
+      persist();
+      document.getElementById("fPlayer").value = "";
+      document.getElementById("fFrom").value = "";
+      document.getElementById("fTo").value = "";
+      document.getElementById("fSource").value = "";
+      closeModal();
+      render();
+    }
+
+    function renderCard(item) {
+      const isSaved = state.saved.includes(item.id);
+      return `
+        <article class="card">
+          <div class="card-top">
+            <span class="tag ${item.tier}">${TIERS[item.tier]}</span>
+            <span class="muted">${item.team} • ${item.time}</span>
+          </div>
+          <div class="player">${item.player}</div>
+          <div class="route">${item.from} ➝ <strong>${item.to}</strong></div>
+          <div class="meta">
+            <span>💰 ${item.fee}</span>
+            <span>📰 ${item.source}</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn ${isSaved ? "active" : ""}" onclick="toggleSave(${item.id})">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      renderChips();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const el = document.getElementById("content");
+
+      if (state.tab === "teams") {
+        el.innerHTML = `<div class="team-grid">` + TEAMS.map(t => {
+          const fav = state.favTeams.includes(t);
+          return `<div class="team-card ${fav ? "fav" : ""}" onclick="toggleFavTeam('${t}')"><span>${t}</span><span>${fav ? "★" : "☆"}</span></div>`;
+        }).join("") + `</div>`;
+        return;
+      }
+
+      let list = state.items.filter(item => {
+        if (state.tab === "radar" && item.tier === "denied") return false;
+        if (state.tab === "saved" && !state.saved.includes(item.id)) return false;
+        if (state.tier !== "all" && item.tier !== state.tier) return false;
+        if (state.team !== "all" && item.team !== state.team) return false;
+        if (q) {
+          const hay = `${item.player} ${item.from} ${item.to} ${item.team} ${item.source}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      el.innerHTML = list.length ? list.map(renderCard).join("") : `<div class="card"><div class="muted">Filtreye uygun kayıt bulunamadı.</div></div>`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
