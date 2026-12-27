@@ -149,7 +149,6 @@
     .denied { background: rgba(239, 68, 68, 0.16); color: var(--denied); }
 
     .muted { color: var(--muted); font-size: 12px; }
-
     .player { font-size: 17px; font-weight: 800; margin: 4px 0; }
 
     .route {
@@ -246,7 +245,7 @@
     .modal-backdrop, .p-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: flex-end;
       z-index: 60;
@@ -280,7 +279,7 @@
 
     .p-modal {
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow: auto;
       background: #11161f;
       color: #fff;
@@ -293,6 +292,26 @@
     .p-box { background: #18202c; padding: 10px; border-radius: 10px; font-size: 13px; }
     .p-pill { display: inline-block; background: #222c3d; padding: 4px 9px; border-radius: 999px; font-size: 12px; margin: 6px 6px 0 0; }
     .p-btn { background: #d92b2b; color: #fff; border: 0; padding: 8px 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+
+    .p-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .p-stat { background: #121824; border: 1px solid #243044; border-radius: 10px; padding: 8px; text-align: center; }
+    .p-stat b { display: block; font-size: 16px; color: #fff; }
+    .p-stat span { font-size: 11px; color: #94a3b8; }
+
+    .radar-row { margin-top: 8px; }
+    .radar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+    .radar-track { height: 7px; background: #0d121a; border-radius: 999px; overflow: hidden; }
+    .radar-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b); border-radius: 999px; }
+
+    .career-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+    }
+    .career-item:last-child { border-bottom: 0; }
   </style>
 </head>
 <body>
@@ -371,12 +390,8 @@
       }
     }
 
-    window.addEventListener("error", (e) => {
-      showFatalError(`${e.message || "Bilinmeyen hata"} (${e.lineno || 0})`);
-    });
-    window.addEventListener("unhandledrejection", (e) => {
-      showFatalError(e.reason?.message || String(e.reason || "Promise hatası"));
-    });
+    window.addEventListener("error", (e) => showFatalError(`${e.message || "Bilinmeyen hata"} (${e.lineno || 0})`));
+    window.addEventListener("unhandledrejection", (e) => showFatalError(e.reason?.message || String(e.reason || "Promise hatası")));
 
     const REMOTE_REPO_RAW = "https://raw.githubusercontent.com/qalatasaray33-commits/90-sport-feed/main";
 
@@ -389,13 +404,7 @@
     ];
     const TEAMS_FILTER = ["all", ...TEAMS];
 
-    const TIERS = {
-      all: "Tümü",
-      tier1: "Tier 1",
-      strong: "Güçlü",
-      rumor: "Söylenti",
-      denied: "Yalanlandı"
-    };
+    const TIERS = { all: "Tümü", tier1: "Tier 1", strong: "Güçlü", rumor: "Söylenti", denied: "Yalanlandı" };
 
     const DEFAULT_ITEMS = [
       { id: 1, type: "transfer", player: "Orta Saha Takviyesi", from: "Avrupa", to: "Galatasaray", team: "Galatasaray", tier: "strong", fee: "Kiralık + Opsiyon", source: "Transfer Masası", time: "2s önce" },
@@ -404,8 +413,18 @@
       { id: 4, type: "transfer", player: "Kanat Forvet İddiası", from: "Fransa", to: "Trabzonspor", team: "Trabzonspor", tier: "denied", fee: "İddia reddedildi", source: "Yerel Basın", time: "9s önce" }
     ];
 
+    function buildDefaultCareer(raw = {}) {
+      if (Array.isArray(raw.career) && raw.career.length) return raw.career;
+      const club = raw.club || "Güncel Kulüp";
+      return [
+        { club, period: "Güncel", apps: raw.stats?.apps ?? "-", goals: raw.stats?.goals ?? "-", assists: raw.stats?.assists ?? "-" },
+        { club: "Önceki Kulüp / Altyapı", period: "Önceki", apps: "-", goals: "-", assists: "-" }
+      ];
+    }
+
     function normalizePlayer(raw = {}) {
       const radar = raw.radar || {};
+      const stats = raw.stats || {};
       return {
         name: raw.name || "Bilinmeyen Oyuncu",
         shortName: raw.shortName || raw.name || "Oyuncu",
@@ -420,32 +439,45 @@
         foot: raw.foot || "-",
         primaryPos: raw.primaryPos || "-",
         altPos: Array.isArray(raw.altPos) ? raw.altPos : [],
+        traits: Array.isArray(raw.traits) ? raw.traits : [],
+        stats: {
+          apps: stats.apps ?? "-",
+          goals: stats.goals ?? "-",
+          assists: stats.assists ?? "-"
+        },
+        career: buildDefaultCareer(raw),
         radar: {
-          huc: radar.huc ?? 50,
-          tek: radar.tek ?? 50,
-          fiz: radar.fiz ?? 50,
-          sav: radar.sav ?? 50,
-          pas: radar.pas ?? 50
+          huc: Number(radar.huc ?? 50),
+          tek: Number(radar.tek ?? 50),
+          fiz: Number(radar.fiz ?? 50),
+          sav: Number(radar.sav ?? 50),
+          pas: Number(radar.pas ?? 50)
         }
       };
     }
 
     window.PLAYERS_DB = [
       normalizePlayer({
-        name: "Kenan Yıldız",
-        shortName: "K. Yıldız",
-        aliases: ["kenan yildiz", "kenan yıldız"],
-        club: "Juventus",
-        number: 10,
+        name: "Barış Alper Yılmaz",
+        shortName: "B. A. Yılmaz",
+        aliases: ["baris alper", "barış alper yılmaz", "baris alper yilmaz"],
+        club: "Galatasaray",
+        number: 53,
         nationality: "Türkiye",
-        birthDate: "2005-05-04",
-        heightWeight: "187 cm - 83 kg",
-        marketValue: "€45.000.000",
-        contractUntil: "30/06/2029",
-        foot: "Sağ / Sol",
-        primaryPos: "Sol Kanat",
-        altPos: ["Ofansif Orta Saha", "Forvet"],
-        radar: { huc: 82, tek: 85, fiz: 74, sav: 38, pas: 79 }
+        birthDate: "2000-05-23",
+        heightWeight: "186 cm - 82 kg",
+        marketValue: "€21.000.000",
+        contractUntil: "30/06/2027",
+        foot: "Sağ",
+        primaryPos: "Sağ Kanat",
+        altPos: ["Sol Kanat", "Bek"],
+        traits: ["Patlayıcı Sprint", "Çok Yönlü", "Yüksek Dayanıklılık"],
+        stats: { apps: 24, goals: 8, assists: 5 },
+        career: [
+          { club: "Galatasaray", period: "2021–", apps: 110, goals: 19, assists: 16 },
+          { club: "Ankara Keçiörengücü", period: "2020–2021", apps: 36, goals: 8, assists: 5 }
+        ],
+        radar: { huc: 80, tek: 74, fiz: 88, sav: 62, pas: 70 }
       })
     ];
 
@@ -454,9 +486,7 @@
         const raw = localStorage.getItem(key);
         if (!raw || raw === "null" || raw === "undefined") return fallback;
         return JSON.parse(raw) ?? fallback;
-      } catch (_) {
-        return fallback;
-      }
+      } catch (_) { return fallback; }
     }
 
     let sourceTab = "tr";
@@ -466,18 +496,9 @@
       tier: "all",
       team: "all",
       items: [...DEFAULT_ITEMS],
-      manualItems: (() => {
-        const s = safeJsonParse("sport90_manual_items", []);
-        return Array.isArray(s) ? s : [];
-      })(),
-      saved: (() => {
-        const s = safeJsonParse("sport90_saved", []);
-        return Array.isArray(s) ? s.map(String) : [];
-      })(),
-      favTeams: (() => {
-        const s = safeJsonParse("sport90_fav_teams", null);
-        return Array.isArray(s) && s.length ? s : ["Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor"];
-      })()
+      manualItems: (() => { const s = safeJsonParse("sport90_manual_items", []); return Array.isArray(s) ? s : []; })(),
+      saved: (() => { const s = safeJsonParse("sport90_saved", []); return Array.isArray(s) ? s.map(String) : []; })(),
+      favTeams: (() => { const s = safeJsonParse("sport90_fav_teams", null); return Array.isArray(s) && s.length ? s : ["Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor"]; })()
     };
 
     function persist() {
@@ -523,25 +544,15 @@
       syncRemoteFeed(true);
     }
 
-    function setTierFilter(tier) {
-      state.tier = tier;
-      render();
-    }
-
-    function setTeamFilter(team) {
-      state.team = team;
-      render();
-    }
-
+    function setTierFilter(tier) { state.tier = tier; render(); }
+    function setTeamFilter(team) { state.team = team; render(); }
     function openModal() { document.getElementById("modalBackdrop")?.classList.add("open"); }
     function closeModal() { document.getElementById("modalBackdrop")?.classList.remove("open"); }
     function closePlayerModal() { document.getElementById("pModalBackdrop")?.classList.remove("open"); }
 
     function toggleSave(id) {
       const sid = String(id);
-      state.saved = state.saved.includes(sid)
-        ? state.saved.filter(x => x !== sid)
-        : [...state.saved, sid];
+      state.saved = state.saved.includes(sid) ? state.saved.filter(x => x !== sid) : [...state.saved, sid];
       persist();
       render();
     }
@@ -549,9 +560,7 @@
     function toggleFavTeam(idx) {
       const team = TEAMS[idx];
       if (!team) return;
-      state.favTeams = state.favTeams.includes(team)
-        ? state.favTeams.filter(x => x !== team)
-        : [...state.favTeams, team];
+      state.favTeams = state.favTeams.includes(team) ? state.favTeams.filter(x => x !== team) : [...state.favTeams, team];
       persist();
       render();
     }
@@ -574,10 +583,7 @@
       state.manualItems.unshift(item);
       state.items = [...state.manualItems, ...state.items].slice(0, 150);
       persist();
-      ["fPlayer", "fFrom", "fTo", "fSource"].forEach(id => {
-        const inp = document.getElementById(id);
-        if (inp) inp.value = "";
-      });
+      ["fPlayer", "fFrom", "fTo", "fSource"].forEach(id => { const inp = document.getElementById(id); if (inp) inp.value = ""; });
       closeModal();
       render();
     }
@@ -607,6 +613,8 @@
               marketValue: p.marketValue !== "-" ? p.marketValue : prev.marketValue,
               contractUntil: p.contractUntil !== "-" ? p.contractUntil : prev.contractUntil,
               foot: p.foot !== "-" ? p.foot : prev.foot,
+              traits: p.traits.length ? p.traits : prev.traits,
+              career: p.career.length ? p.career : prev.career,
               aliases: Array.from(new Set([...(prev.aliases || []), ...(p.aliases || [])]))
             });
           }
@@ -631,10 +639,7 @@
         }
 
         const data = await r.json();
-        const rawList = Array.isArray(data)
-          ? data
-          : (data.items || data.news || data.feed || data.articles || data.data || []);
-
+        const rawList = Array.isArray(data) ? data : (data.items || data.news || data.feed || data.articles || data.data || []);
         if (!Array.isArray(rawList)) {
           if (statusEl) statusEl.textContent = `Feed formatı dizi değil (${file})`;
           return;
@@ -657,11 +662,7 @@
 
         if (remoteItems.length || force) {
           state.items = [...state.manualItems, ...(remoteItems.length ? remoteItems : DEFAULT_ITEMS)].slice(0, 150);
-          if (statusEl) {
-            statusEl.textContent = remoteItems.length
-              ? `${file}: ${remoteItems.length} haber yüklendi`
-              : `${file} boş, varsayılan liste gösteriliyor`;
-          }
+          if (statusEl) statusEl.textContent = remoteItems.length ? `${file}: ${remoteItems.length} haber yüklendi` : `${file} boş, varsayılan liste gösteriliyor`;
           render();
         }
       } catch (err) {
@@ -681,19 +682,35 @@
       });
     };
 
+    function renderRadarHtml(r) {
+      const rows = [
+        ["HÜC", r.huc],
+        ["TEK", r.tek],
+        ["FİZ", r.fiz],
+        ["SAV", r.sav],
+        ["PAS", r.pas]
+      ];
+      return rows.map(([label, val]) => {
+        const safeVal = Math.max(0, Math.min(100, Number(val) || 0));
+        return `
+          <div class="radar-row">
+            <div class="radar-head"><span>${label}</span><b>${safeVal}</b></div>
+            <div class="radar-track"><div class="radar-fill" style="width:${safeVal}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
     window.openNewsDetail = function(news) {
       const text = normTr90(`${news.title || ""} ${news.summary || ""}`);
       const db = (window.PLAYERS_DB || []).map(normalizePlayer);
-      const match = db.find(p =>
-        text.includes(normTr90(p.name)) ||
-        (p.aliases || []).some(a => text.includes(normTr90(a)))
-      );
+      const match = db.find(p => text.includes(normTr90(p.name)) || (p.aliases || []).some(a => text.includes(normTr90(a))));
       const player = match ? normalizePlayer(match) : null;
       const chance = calcChance90(news);
-      const r = player ? player.radar : null;
 
       const box = document.getElementById("pModalContent");
       if (!box) return;
+
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center">
           <strong style="font-size:16px">Detay & Özet</strong>
@@ -706,18 +723,45 @@
         </div>
         ${player ? `
           <div class="p-box" style="margin-top:12px">
-            <div style="font-size:16px;font-weight:700">${escapeHtml(player.shortName)} <span style="opacity:.7">#${escapeHtml(player.number)}</span></div>
-            <div style="opacity:.8">${escapeHtml(player.club)} • ${escapeHtml(player.primaryPos)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <div style="font-size:17px;font-weight:800">${escapeHtml(player.shortName)} <span style="opacity:.7">#${escapeHtml(player.number)}</span></div>
+              <span class="muted">${escapeHtml(player.marketValue)}</span>
+            </div>
+            <div style="opacity:.85;margin-top:2px">${escapeHtml(player.club)} • ${escapeHtml(player.primaryPos)}</div>
+
+            <div class="p-stats">
+              <div class="p-stat"><b>${escapeHtml(player.stats.apps)}</b><span>Maç</span></div>
+              <div class="p-stat"><b>${escapeHtml(player.stats.goals)}</b><span>Gol</span></div>
+              <div class="p-stat"><b>${escapeHtml(player.stats.assists)}</b><span>Asist</span></div>
+            </div>
+
             <div class="p-grid">
               <div class="p-box"><b>Uyruk:</b> ${escapeHtml(player.nationality)}</div>
               <div class="p-box"><b>Doğum:</b> ${escapeHtml(player.birthDate)}</div>
               <div class="p-box"><b>Boy - Kilo:</b> ${escapeHtml(player.heightWeight)}</div>
-              <div class="p-box"><b>Piyasa:</b> ${escapeHtml(player.marketValue)}</div>
               <div class="p-box"><b>Sözleşme:</b> ${escapeHtml(player.contractUntil)}</div>
               <div class="p-box"><b>Ayak:</b> ${escapeHtml(player.foot)}</div>
+              <div class="p-box"><b>Alternatif:</b> ${escapeHtml(player.altPos.length ? player.altPos.join(", ") : "-")}</div>
             </div>
-            <div style="margin-top:8px"><b>Alternatif:</b> ${escapeHtml(player.altPos.length ? player.altPos.join(", ") : "-")}</div>
-            <div style="margin-top:8px"><b>Radar:</b> HÜC ${r.huc} • TEK ${r.tek} • FİZ ${r.fiz} • SAV ${r.sav} • PAS ${r.pas}</div>
+
+            ${player.traits.length ? `<div style="margin-top:10px">${player.traits.map(t => `<span class="p-pill">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+
+            <div style="margin-top:12px">
+              <b>Oyuncu Radarı</b>
+              ${renderRadarHtml(player.radar)}
+            </div>
+
+            <div style="margin-top:12px">
+              <b>Kariyer Geçmişi</b>
+              <div style="margin-top:6px">
+                ${player.career.map(c => `
+                  <div class="career-item">
+                    <div><b>${escapeHtml(c.club || "-")}</b> <span class="muted">(${escapeHtml(c.period || "-")})</span></div>
+                    <div class="muted">${escapeHtml(c.apps ?? "-")}M • ${escapeHtml(c.goals ?? "-")}G • ${escapeHtml(c.assists ?? "-")}A</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
           </div>
         ` : `<div class="p-box" style="margin-top:12px;opacity:.8">Bu haberde kayıtlı oyuncu profili bulunamadı.</div>`}
         ${news.url ? `<div style="margin-top:12px"><a class="action-btn" style="display:block" href="${escapeHtml(news.url)}" target="_blank" rel="noopener">Kaynak Habere Git →</a></div>` : ""}
@@ -727,23 +771,13 @@
 
     function renderChips() {
       const tierEl = document.getElementById("tierChips");
-      if (tierEl) {
-        tierEl.innerHTML = Object.entries(TIERS).map(([k, label]) =>
-          `<button class="chip ${state.tier === k ? "active" : ""}" type="button" onclick="setTierFilter('${k}')">${label}</button>`
-        ).join("");
-      }
+      if (tierEl) tierEl.innerHTML = Object.entries(TIERS).map(([k, label]) => `<button class="chip ${state.tier === k ? "active" : ""}" type="button" onclick="setTierFilter('${k}')">${label}</button>`).join("");
 
       const teamEl = document.getElementById("teamChips");
-      if (teamEl) {
-        teamEl.innerHTML = TEAMS_FILTER.map((t, idx) =>
-          `<button class="chip ${state.team === t ? "active" : ""}" type="button" onclick="setTeamFilter(TEAMS_FILTER[${idx}])">${escapeHtml(t === "all" ? "Tüm Takımlar" : t)}</button>`
-        ).join("");
-      }
+      if (teamEl) teamEl.innerHTML = TEAMS_FILTER.map((t, idx) => `<button class="chip ${state.team === t ? "active" : ""}" type="button" onclick="setTeamFilter(TEAMS_FILTER[${idx}])">${escapeHtml(t === "all" ? "Tüm Takımlar" : t)}</button>`).join("");
 
       const sel = document.getElementById("fTeam");
-      if (sel && sel.options.length === 0) {
-        sel.innerHTML = TEAMS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-      }
+      if (sel && sel.options.length === 0) sel.innerHTML = TEAMS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
     }
 
     function render() {
@@ -814,11 +848,8 @@
       syncRemoteFeed(false);
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", boot);
-    } else {
-      boot();
-    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
   </script>
 </body>
 </html>
