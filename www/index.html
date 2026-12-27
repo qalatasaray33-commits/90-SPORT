@@ -294,6 +294,11 @@
     <input id="searchInput" class="search-box" type="text" placeholder="Oyuncu, takım veya kaynak ara..." oninput="render()" />
   </div>
 
+  <div class="chips" style="padding-bottom:0">
+    <button id="srcTr" class="chip active" onclick="setSourceTab('tr')">🇹🇷 Türkiye</button>
+    <button id="srcGlobal" class="chip" onclick="setSourceTab('global')">🌍 Dünya Futbolu</button>
+  </div>
+
   <div id="tierChips" class="chips"></div>
   <div id="teamChips" class="chips"></div>
 
@@ -332,8 +337,8 @@
   </div>
 
   <script>
-    const REMOTE_FEED_BASE =
-      "https://raw.githubusercontent.com/qalatasaray33-commits/90-sport-feed/main/data.json";
+    const REMOTE_REPO_RAW =
+      "https://raw.githubusercontent.com/qalatasaray33-commits/90-sport-feed/main";
 
     const TEAMS = [
       "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor",
@@ -358,6 +363,8 @@
       { id: 4, type: "transfer", player: "Kanat Forvet İddiası", from: "Fransa", to: "Trabzonspor", team: "Trabzonspor", tier: "denied", fee: "İddia reddedildi", source: "Yerel Basın", time: "9s önce" }
     ];
 
+    let sourceTab = "tr";
+
     const state = {
       tab: "feed",
       tier: "all",
@@ -381,6 +388,13 @@
       render();
     }
 
+    function setSourceTab(tab) {
+      sourceTab = tab;
+      document.getElementById("srcTr").classList.toggle("active", tab === "tr");
+      document.getElementById("srcGlobal").classList.toggle("active", tab === "global");
+      syncRemoteFeed(true);
+    }
+
     function renderChips() {
       const tierEl = document.getElementById("tierChips");
       tierEl.innerHTML = Object.entries(TIERS).map(([k, label]) =>
@@ -398,4 +412,149 @@
     }
 
     function toggleSave(id) {
-      const
+      const sid = String(id);
+      if (state.saved.includes(sid)) state.saved = state.saved.filter(x => x !== sid);
+      else state.saved.push(sid);
+      persist();
+      render();
+    }
+
+    function toggleFavTeam(team) {
+      if (state.favTeams.includes(team)) state.favTeams = state.favTeams.filter(x => x !== team);
+      else state.favTeams.push(team);
+      persist();
+      render();
+    }
+
+    function openModal() { document.getElementById("modalBackdrop").classList.add("open"); }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    function addItem() {
+      const player = document.getElementById("fPlayer").value.trim();
+      if (!player) return;
+      const item = {
+        id: "manual_" + Date.now(),
+        type: "transfer",
+        player,
+        from: document.getElementById("fFrom").value.trim() || "Kulüp",
+        to: document.getElementById("fTo").value.trim() || "Süper Lig",
+        team: document.getElementById("fTeam").value,
+        tier: document.getElementById("fTier").value,
+        fee: "Yeni giriş",
+        source: document.getElementById("fSource").value.trim() || "90+SPORT",
+        time: "Şimdi"
+      };
+      state.manualItems.unshift(item);
+      state.items = [...state.manualItems, ...state.items].slice(0, 150);
+      persist();
+      document.getElementById("fPlayer").value = "";
+      document.getElementById("fFrom").value = "";
+      document.getElementById("fTo").value = "";
+      document.getElementById("fSource").value = "";
+      closeModal();
+      render();
+    }
+
+    function normalizeTier(tier) {
+      if (["tier1", "strong", "rumor", "denied"].includes(tier)) return tier;
+      if (tier === "official") return "tier1";
+      return "rumor";
+    }
+
+    function renderCard(item) {
+      const isSaved = state.saved.includes(String(item.id));
+      const tier = normalizeTier(item.tier);
+      const titleText = item.player_tr || item.player;
+      const showOrig = sourceTab === "global" && item.player_tr && item.player && item.player_tr !== item.player;
+      const urlBtn = item.url
+        ? `<a class="action-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Habere Git</a>`
+        : "";
+      return `
+        <article class="card">
+          <div class="card-top">
+            <span class="tag ${tier}">${TIERS[tier]}</span>
+            <span class="muted">${item.team || "Genel"} • ${item.time || ""}</span>
+          </div>
+          <div class="player">${titleText}</div>
+          ${showOrig ? `<div class="muted" style="margin-bottom:6px">${item.player}</div>` : ""}
+          <div class="route">${item.from || "RSS"} ➝ <strong>${item.to || "Genel"}</strong></div>
+          <div class="meta">
+            <span>💰 ${item.fee || "Güncel"}</span>
+            <span>📰 ${item.source || "90+SPORT"}</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn ${isSaved ? "active" : ""}" onclick="toggleSave('${item.id}')">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
+            ${urlBtn}
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      renderChips();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const el = document.getElementById("content");
+
+      if (state.tab === "teams") {
+        el.innerHTML = `<div class="team-grid">` + TEAMS.map(t => {
+          const fav = state.favTeams.includes(t);
+          return `<div class="team-card ${fav ? "fav" : ""}" onclick="toggleFavTeam('${t}')"><span>${t}</span><span>${fav ? "★" : "☆"}</span></div>`;
+        }).join("") + `</div>`;
+        return;
+      }
+
+      const list = state.items.filter(item => {
+        const tier = normalizeTier(item.tier);
+        if (state.tab === "radar" && tier === "denied") return false;
+        if (state.tab === "saved" && !state.saved.includes(String(item.id))) return false;
+        if (state.tier !== "all" && tier !== state.tier) return false;
+        if (state.team !== "all" && item.team !== state.team) return false;
+        if (q) {
+          const hay = `${item.player_tr || ""} ${item.player || ""} ${item.from || ""} ${item.to || ""} ${item.team || ""} ${item.source || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      el.innerHTML = list.length
+        ? list.map(renderCard).join("")
+        : `<div class="card"><div class="muted">Filtreye uygun kayıt bulunamadı.</div></div>`;
+    }
+
+    let isSyncingFeed = false;
+
+    async function syncRemoteFeed(forceReplace = false) {
+      if (isSyncingFeed) return;
+      isSyncingFeed = true;
+      try {
+        const file = sourceTab === "global" ? "data_global.json" : "data.json";
+        const url = `${REMOTE_REPO_RAW}/${file}?t=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.items) || data.items.length === 0) return;
+
+        const remoteItems = data.items.slice(0, 150);
+        const manualIds = new Set(state.manualItems.map(x => String(x.id)));
+        state.items = [
+          ...state.manualItems,
+          ...remoteItems.filter(x => !manualIds.has(String(x.id)))
+        ];
+        if (forceReplace) {
+          state.team = "all";
+          state.tier = "all";
+        }
+        persist();
+        render();
+      } catch (err) {
+        console.warn("Feed sync error:", err);
+      } finally {
+        isSyncingFeed = false;
+      }
+    }
+
+    render();
+    syncRemoteFeed();
+  </script>
+</body>
+</html>
