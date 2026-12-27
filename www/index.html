@@ -314,6 +314,7 @@
 
   <div id="tierChips" class="chips"></div>
   <div id="teamChips" class="chips"></div>
+  <div id="feedStatus" class="muted" style="padding:0 16px 6px">Feed bekleniyor...</div>
 
   <main id="content" class="container"></main>
 
@@ -354,13 +355,6 @@
   </div>
 
   <script>
-    function showFatalError(msg) {
-      const el = document.getElementById("content");
-      if (el) {
-        el.innerHTML = `<div class="card"><div class="player">Uygulama Hatası</div><div class="muted">${escapeHtml(msg)}</div></div>`;
-      }
-    }
-
     function escapeHtml(s) {
       return String(s ?? "")
         .replace(/&/g, "&amp;")
@@ -368,6 +362,13 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function showFatalError(msg) {
+      const el = document.getElementById("content");
+      if (el) {
+        el.innerHTML = `<div class="card"><div class="player">Uygulama Hatası</div><div class="muted">${escapeHtml(msg)}</div></div>`;
+      }
     }
 
     window.addEventListener("error", (e) => {
@@ -588,9 +589,10 @@
         const r = await fetch(`${base}/players.json?t=${Date.now()}`, { cache: "no-store" });
         if (!r.ok) return;
         const d = await r.json();
-        if (!Array.isArray(d.players)) return;
+        const rawPlayers = Array.isArray(d) ? d : (Array.isArray(d.players) ? d.players : []);
+        if (!rawPlayers.length) return;
 
-        const merged = [...(window.PLAYERS_DB || []), ...d.players].map(normalizePlayer);
+        const merged = [...(window.PLAYERS_DB || []), ...rawPlayers].map(normalizePlayer);
         const map = new Map();
         for (const p of merged) {
           const key = `${normTr90(p.name).trim()}|${normTr90(p.club).trim()}`;
@@ -614,33 +616,57 @@
     }
 
     async function syncRemoteFeed(force = false) {
+      const statusEl = document.getElementById("feedStatus");
       try {
         const base = String(REMOTE_REPO_RAW || "").replace(/\/+$/, "");
         if (!base) return;
         const file = sourceTab === "global" ? "data_global.json" : "data.json";
-        const r = await fetch(`${base}/${file}?t=${Date.now()}`, { cache: "no-store" });
-        if (!r.ok) return;
+        const url = `${base}/${file}?t=${Date.now()}`;
+        if (statusEl) statusEl.textContent = `Feed çekiliyor (${file})...`;
+
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) {
+          if (statusEl) statusEl.textContent = `Feed HTTP ${r.status} (${file})`;
+          return;
+        }
+
         const data = await r.json();
-        const rawList = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        const rawList = Array.isArray(data)
+          ? data
+          : (data.items || data.news || data.feed || data.articles || data.data || []);
+
+        if (!Array.isArray(rawList)) {
+          if (statusEl) statusEl.textContent = `Feed formatı dizi değil (${file})`;
+          return;
+        }
+
         const remoteItems = rawList.map((it, idx) => ({
-          id: it.id ?? `remote_${sourceTab}_${idx}`,
+          id: it.id ?? it.guid ?? it.link ?? `remote_${sourceTab}_${idx}`,
           type: it.type || "transfer",
-          player: it.player || it.player_tr || it.title || "Haber",
+          player: it.player || it.player_tr || it.title || it.headline || "Haber",
           player_tr: it.player_tr || it.title || it.player || "",
           from: it.from || it.source || "RSS",
           to: it.to || it.team || it.club || "Genel",
           team: it.team || it.club || "Genel",
           tier: it.tier || "rumor",
-          fee: it.fee || "Güncel",
+          fee: it.fee || it.summary || "Güncel",
           source: it.source || "90+SPORT",
-          time: it.time || "",
-          url: it.url || ""
+          time: it.time || it.pubDate || it.publishedAt || "",
+          url: it.url || it.link || ""
         }));
+
         if (remoteItems.length || force) {
           state.items = [...state.manualItems, ...(remoteItems.length ? remoteItems : DEFAULT_ITEMS)].slice(0, 150);
+          if (statusEl) {
+            statusEl.textContent = remoteItems.length
+              ? `${file}: ${remoteItems.length} haber yüklendi`
+              : `${file} boş, varsayılan liste gösteriliyor`;
+          }
           render();
         }
-      } catch (_) {}
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Feed hatası: ${err?.message || String(err)}`;
+      }
     }
 
     window.openNewsDetailById = function(id) {
