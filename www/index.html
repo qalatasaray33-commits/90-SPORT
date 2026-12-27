@@ -482,6 +482,35 @@
     }
 
     render();
-  </script>
+   const REMOTE_FEED_URL =
+    "https://raw.githubusercontent.com/qalatasaray33-commits/90-sport-feed/main/data.json?t=" +
+    Date.now();
+  let isSyncingFeed = false;
+
+  async function syncRemoteFeed() {
+    if (isSyncingFeed) return;
+    isSyncingFeed = true;
+    try {
+      const res = await fetch(REMOTE_FEED_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data.items) || data.items.length === 0) return;
+
+      const current = Array.isArray(state.items) ? state.items : [];
+      const existingIds = new Set(current.map((x) => String(x.id)));
+      const fresh = data.items.filter((x) => !existingIds.has(String(x.id)));
+      if (fresh.length === 0) return;
+
+      state.items = [...fresh, ...current].slice(0, 80);
+      if (typeof render === "function") render();
+    } catch (err) {
+      console.warn("Feed sync error:", err);
+    } finally {
+      isSyncingFeed = false;
+    }
+  }
+
+  syncRemoteFeed();
+ </script>
 </body>
 </html>
