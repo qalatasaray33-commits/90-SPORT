@@ -185,6 +185,8 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      text-align: center;
     }
 
     .action-btn.active {
@@ -330,6 +332,9 @@
   </div>
 
   <script>
+    const REMOTE_FEED_BASE =
+      "https://raw.githubusercontent.com/qalatasaray33-commits/90-sport-feed/main/data.json";
+
     const TEAMS = [
       "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor",
       "Başakşehir", "Samsunspor", "Göztepe", "Kasımpaşa",
@@ -358,12 +363,14 @@
       tier: "all",
       team: "all",
       items: JSON.parse(localStorage.getItem("sport90_items") || "null") || DEFAULT_ITEMS,
+      manualItems: JSON.parse(localStorage.getItem("sport90_manual_items") || "[]"),
       saved: JSON.parse(localStorage.getItem("sport90_saved") || "[]"),
       favTeams: JSON.parse(localStorage.getItem("sport90_fav_teams") || '["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"]')
     };
 
     function persist() {
       localStorage.setItem("sport90_items", JSON.stringify(state.items));
+      localStorage.setItem("sport90_manual_items", JSON.stringify(state.manualItems));
       localStorage.setItem("sport90_saved", JSON.stringify(state.saved));
       localStorage.setItem("sport90_fav_teams", JSON.stringify(state.favTeams));
     }
@@ -391,126 +398,4 @@
     }
 
     function toggleSave(id) {
-      if (state.saved.includes(id)) state.saved = state.saved.filter(x => x !== id);
-      else state.saved.push(id);
-      persist();
-      render();
-    }
-
-    function toggleFavTeam(team) {
-      if (state.favTeams.includes(team)) state.favTeams = state.favTeams.filter(x => x !== team);
-      else state.favTeams.push(team);
-      persist();
-      render();
-    }
-
-    function openModal() { document.getElementById("modalBackdrop").classList.add("open"); }
-    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
-
-    function addItem() {
-      const player = document.getElementById("fPlayer").value.trim();
-      if (!player) return;
-      const item = {
-        id: Date.now(),
-        type: "transfer",
-        player,
-        from: document.getElementById("fFrom").value.trim() || "Kulüp",
-        to: document.getElementById("fTo").value.trim() || "Süper Lig",
-        team: document.getElementById("fTeam").value,
-        tier: document.getElementById("fTier").value,
-        fee: "Yeni giriş",
-        source: document.getElementById("fSource").value.trim() || "90+SPORT",
-        time: "Şimdi"
-      };
-      state.items.unshift(item);
-      persist();
-      document.getElementById("fPlayer").value = "";
-      document.getElementById("fFrom").value = "";
-      document.getElementById("fTo").value = "";
-      document.getElementById("fSource").value = "";
-      closeModal();
-      render();
-    }
-
-    function renderCard(item) {
-      const isSaved = state.saved.includes(item.id);
-      return `
-        <article class="card">
-          <div class="card-top">
-            <span class="tag ${item.tier}">${TIERS[item.tier]}</span>
-            <span class="muted">${item.team} • ${item.time}</span>
-          </div>
-          <div class="player">${item.player}</div>
-          <div class="route">${item.from} ➝ <strong>${item.to}</strong></div>
-          <div class="meta">
-            <span>💰 ${item.fee}</span>
-            <span>📰 ${item.source}</span>
-          </div>
-          <div class="card-actions">
-            <button class="action-btn ${isSaved ? "active" : ""}" onclick="toggleSave(${item.id})">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
-          </div>
-        </article>
-      `;
-    }
-
-    function render() {
-      renderChips();
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const el = document.getElementById("content");
-
-      if (state.tab === "teams") {
-        el.innerHTML = `<div class="team-grid">` + TEAMS.map(t => {
-          const fav = state.favTeams.includes(t);
-          return `<div class="team-card ${fav ? "fav" : ""}" onclick="toggleFavTeam('${t}')"><span>${t}</span><span>${fav ? "★" : "☆"}</span></div>`;
-        }).join("") + `</div>`;
-        return;
-      }
-
-      let list = state.items.filter(item => {
-        if (state.tab === "radar" && item.tier === "denied") return false;
-        if (state.tab === "saved" && !state.saved.includes(item.id)) return false;
-        if (state.tier !== "all" && item.tier !== state.tier) return false;
-        if (state.team !== "all" && item.team !== state.team) return false;
-        if (q) {
-          const hay = `${item.player} ${item.from} ${item.to} ${item.team} ${item.source}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      el.innerHTML = list.length ? list.map(renderCard).join("") : `<div class="card"><div class="muted">Filtreye uygun kayıt bulunamadı.</div></div>`;
-    }
-
-    render();
-   const REMOTE_FEED_URL =
-    "https://raw.githubusercontent.com/qalatasaray33-commits/90-sport-feed/main/data.json?t=" +
-    Date.now();
-  let isSyncingFeed = false;
-
-  async function syncRemoteFeed() {
-    if (isSyncingFeed) return;
-    isSyncingFeed = true;
-    try {
-      const res = await fetch(REMOTE_FEED_URL, { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!Array.isArray(data.items) || data.items.length === 0) return;
-
-      const current = Array.isArray(state.items) ? state.items : [];
-      const existingIds = new Set(current.map((x) => String(x.id)));
-      const fresh = data.items.filter((x) => !existingIds.has(String(x.id)));
-      if (fresh.length === 0) return;
-
-      state.items = [...fresh, ...current].slice(0, 80);
-      if (typeof render === "function") render();
-    } catch (err) {
-      console.warn("Feed sync error:", err);
-    } finally {
-      isSyncingFeed = false;
-    }
-  }
-
-  syncRemoteFeed();
- </script>
-</body>
-</html>
+      const
