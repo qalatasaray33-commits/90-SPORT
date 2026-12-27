@@ -556,5 +556,100 @@
     render();
     syncRemoteFeed();
   </script>
+  <style>
+  .p-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;z-index:9999}
+  .p-modal-backdrop.open{display:flex}
+  .p-modal{width:100%;max-height:88vh;overflow:auto;background:#11161f;color:#fff;border-radius:18px 18px 0 0;padding:16px;border-top:1px solid #263042;font-family:system-ui,sans-serif}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .p-box{background:#18202c;padding:10px;border-radius:10px;font-size:13px}
+  .p-pill{display:inline-block;background:#222c3d;padding:4px 9px;border-radius:999px;font-size:12px;margin:6px 6px 0 0}
+  .p-btn{background:#d92b2b;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+</style>
+
+<div id="pModalBackdrop" class="p-modal-backdrop" onclick="if(event.target===this)closePlayerModal()">
+  <div id="pModalContent" class="p-modal"></div>
+</div>
+
+<script>
+window.PLAYERS_DB = [
+  {
+    name: "Kenan Yıldız",
+    shortName: "K. Yıldız",
+    aliases: ["kenan yildiz", "kenan yıldız"],
+    club: "Juventus",
+    number: 10,
+    nationality: "Türkiye",
+    birthDate: "2005-05-04",
+    heightWeight: "187 cm - 83 kg",
+    marketValue: "€45.000.000",
+    contractUntil: "30/06/2029",
+    foot: "Sağ / Sol",
+    primaryPos: "Sol Kanat",
+    altPos: ["Ofansif Orta Saha", "Forvet"],
+    radar: { huc: 82, tek: 85, fiz: 74, sav: 38, pas: 79 }
+  }
+];
+
+function normTr90(s){
+  return (s || "").toLocaleLowerCase("tr").replace(/[^\w\sığüşöç]/g, " ");
+}
+
+function calcChance90(news){
+  let p = 20;
+  const tier = normTr90(news.tier);
+  const title = normTr90(news.title);
+  if (tier.includes("tier 1")) p += 35;
+  else if (tier.includes("güçlü")) p += 20;
+  else if (tier.includes("yalan")) p -= 40;
+  if (title.includes("resmi") || title.includes("anlaştı")) p += 25;
+  else if (title.includes("hamle") || title.includes("teklif")) p += 15;
+  return Math.max(1, Math.min(99, p));
+}
+
+window.openNewsDetail = function(news){
+  const text = normTr90(`${news.title || ""} ${news.summary || ""}`);
+  const db = window.PLAYERS_DB || [];
+  const player = db.find(p =>
+    text.includes(normTr90(p.name)) ||
+    (p.aliases || []).some(a => text.includes(normTr90(a)))
+  );
+  const chance = calcChance90(news);
+
+  document.getElementById("pModalContent").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:16px">Detay & Özet</strong>
+      <button class="p-btn" onclick="closePlayerModal()">Kapat</button>
+    </div>
+    <p style="margin-top:10px;font-size:14px;line-height:1.45">${news.summary || news.title || ""}</p>
+    <div>
+      <span class="p-pill">Transfer İhtimali: %${chance}</span>
+      <span class="p-pill">Kaynak: ${news.source || "RSS"}</span>
+    </div>
+    ${player ? `
+      <div class="p-box" style="margin-top:12px">
+        <div style="font-size:16px;font-weight:700">${player.shortName} <span style="opacity:.7">#${player.number}</span></div>
+        <div style="opacity:.8">${player.club} • ${player.primaryPos}</div>
+        <div class="p-grid">
+          <div class="p-box"><b>Uyruk:</b> ${player.nationality}</div>
+          <div class="p-box"><b>Doğum:</b> ${player.birthDate}</div>
+          <div class="p-box"><b>Boy - Kilo:</b> ${player.heightWeight}</div>
+          <div class="p-box"><b>Piyasa:</b> ${player.marketValue}</div>
+          <div class="p-box"><b>Sözleşme:</b> ${player.contractUntil}</div>
+          <div class="p-box"><b>Ayak:</b> ${player.foot}</div>
+        </div>
+        <div style="margin-top:8px"><b>Alternatif:</b> ${(player.altPos || []).join(", ")}</div>
+        <div style="margin-top:8px"><b>Radar:</b> HÜC ${player.radar.huc} • TEK ${player.radar.tek} • FİZ ${player.radar.fiz} • SAV ${player.radar.sav} • PAS ${player.radar.pas}</div>
+      </div>
+    ` : `<div class="p-box" style="margin-top:12px;opacity:.8">Bu haberde kayıtlı oyuncu profili bulunamadı.</div>`}
+    ${news.url ? `<div style="margin-top:12px"><a href="${news.url}" target="_blank" style="color:#ff6b6b">Kaynak Habere Git →</a></div>` : ""}
+  `;
+  document.getElementById("pModalBackdrop").classList.add("open");
+};
+
+window.closePlayerModal = function(){
+  document.getElementById("pModalBackdrop").classList.remove("open");
+};
+</script>
+
 </body>
 </html>
