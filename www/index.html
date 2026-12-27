@@ -395,8 +395,34 @@
       { id: 4, type: "transfer", player: "Kanat Forvet İddiası", from: "Fransa", to: "Trabzonspor", team: "Trabzonspor", tier: "denied", fee: "İddia reddedildi", source: "Yerel Basın", time: "9s önce" }
     ];
 
+    function normalizePlayer(rawPlayer = {}) {
+      const radar = rawPlayer.radar || {};
+      return {
+        name: rawPlayer.name || "Bilinmeyen Oyuncu",
+        shortName: rawPlayer.shortName || rawPlayer.name || "Oyuncu",
+        aliases: Array.isArray(rawPlayer.aliases) ? rawPlayer.aliases : [],
+        club: rawPlayer.club || "-",
+        number: rawPlayer.number ?? "-",
+        nationality: rawPlayer.nationality || "-",
+        birthDate: rawPlayer.birthDate || "-",
+        heightWeight: rawPlayer.heightWeight || "-",
+        marketValue: rawPlayer.marketValue || "-",
+        contractUntil: rawPlayer.contractUntil || "-",
+        foot: rawPlayer.foot || "-",
+        primaryPos: rawPlayer.primaryPos || "-",
+        altPos: Array.isArray(rawPlayer.altPos) ? rawPlayer.altPos : [],
+        radar: {
+          huc: radar.huc ?? 50,
+          tek: radar.tek ?? 50,
+          fiz: radar.fiz ?? 50,
+          sav: radar.sav ?? 50,
+          pas: radar.pas ?? 50
+        }
+      };
+    }
+
     window.PLAYERS_DB = [
-      {
+      normalizePlayer({
         name: "Kenan Yıldız",
         shortName: "K. Yıldız",
         aliases: ["kenan yildiz", "kenan yıldız"],
@@ -411,7 +437,7 @@
         primaryPos: "Sol Kanat",
         altPos: ["Ofansif Orta Saha", "Forvet"],
         radar: { huc: 82, tek: 85, fiz: 74, sav: 38, pas: 79 }
-      }
+      })
     ];
 
     function safeJsonParse(key, fallback) {
@@ -458,13 +484,6 @@
         localStorage.setItem("sport90_saved", JSON.stringify(state.saved));
         localStorage.setItem("sport90_fav_teams", JSON.stringify(state.favTeams));
       } catch (_) {}
-    }
-
-    function resetAppCache() {
-      try {
-        ["sport90_items", "sport90_manual_items", "sport90_saved", "sport90_fav_teams"].forEach(k => localStorage.removeItem(k));
-      } catch (_) {}
-      location.reload();
     }
 
     function setTab(tab) {
@@ -520,6 +539,10 @@
     function openModal() { document.getElementById("modalBackdrop").classList.add("open"); }
     function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
 
+    function closePlayerModal() {
+      document.getElementById("pModalBackdrop").classList.remove("open");
+    }
+
     function addItem() {
       const player = document.getElementById("fPlayer").value.trim();
       if (!player) return;
@@ -568,11 +591,81 @@
       return Math.max(1, Math.min(99, p));
     }
 
+    async function loadPlayersJson() {
+      try {
+        const baseUrl = String(REMOTE_REPO_RAW || "").replace(/\/+$/, "");
+        if (!baseUrl) return;
+
+        const url = `${baseUrl}/players.json?t=${Date.now()}`;
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) {
+          window.__PLAYERS_ERR = `HTTP ${r.status}`;
+          return;
+        }
+
+        const d = await r.json();
+        if (!Array.isArray(d.players)) {
+          window.__PLAYERS_ERR = "players dizisi yok";
+          return;
+        }
+
+        const localPlayers = Array.isArray(window.PLAYERS_DB) ? window.PLAYERS_DB : [];
+        const merged = [...localPlayers, ...d.players].map(normalizePlayer);
+
+        const uniqueMap = new Map();
+        for (const p of merged) {
+          const key = `${String(p.name).toLowerCase().trim()}|${String(p.club).toLowerCase().trim()}`;
+          if (!uniqueMap.has(key)) {
+            uniqueMap.set(key, p);
+          } else {
+            const prev = uniqueMap.get(key);
+            uniqueMap.set(key, {
+              ...prev,
+              ...p,
+              birthDate: p.birthDate !== "-" ? p.birthDate : prev.birthDate,
+              heightWeight: p.heightWeight !== "-" ? p.heightWeight : prev.heightWeight,
+              marketValue: p.marketValue !== "-" ? p.marketValue : prev.marketValue,
+              contractUntil: p.contractUntil !== "-" ? p.contractUntil : prev.contractUntil,
+              foot: p.foot !== "-" ? p.foot : prev.foot,
+              aliases: Array.from(new Set([...(prev.aliases || []), ...(p.aliases || [])]))
+            });
+          }
+        }
+
+        window.PLAYERS_DB = Array.from(uniqueMap.values());
+        window.__PLAYERS_COUNT = window.PLAYERS_DB.length;
+        delete window.__PLAYERS_ERR;
+
+        try {
+          localStorage.setItem("PLAYERS_DB_CACHE", JSON.stringify(window.PLAYERS_DB));
+        } catch (_) {}
+      } catch (err) {
+        window.__PLAYERS_ERR = err?.message || String(err);
+      }
+    }
+
+    async function syncRemoteFeed(force = false) {
+      try {
+        const baseUrl = String(REMOTE_REPO_RAW || "").replace(/\/+$/, "");
+        if (!baseUrl) return;
+        const file = sourceTab === "global" ? "data_global.json" : "data.json";
+        const r = await fetch(`${baseUrl}/${file}?t=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) return;
+        const data = await r.json();
+        const remoteItems = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        if (remoteItems.length || force) {
+          state.items = [...state.manualItems, ...remoteItems].slice(0, 150);
+          persist();
+          render();
+        }
+      } catch (_) {}
+    }
+
     window.openNewsDetailById = function(id) {
       const item = (state.items || []).find(x => String(x.id) === String(id));
       if (!item) return;
       window.openNewsDetail({
-        title: item.player_tr || item.player || "",
+        title: item.player_tr || item.player || item.title || "",
         summary: `${item.from || "RSS"} ➝ ${item.to || "Genel"} • ${item.fee || "Güncel"}`,
         tier: item.tier || "",
         source: item.source || "90+SPORT",
@@ -582,13 +675,14 @@
 
     window.openNewsDetail = function(news) {
       const text = normTr90(`${news.title || ""} ${news.summary || ""}`);
-      const db = window.PLAYERS_DB || [];
-      const player = db.find(p =>
+      const db = (window.PLAYERS_DB || []).map(normalizePlayer);
+      const rawMatch = db.find(p =>
         text.includes(normTr90(p.name)) ||
         (p.aliases || []).some(a => text.includes(normTr90(a)))
       );
+      const player = rawMatch ? normalizePlayer(rawMatch) : null;
       const chance = calcChance90(news);
-      const r = player && player.radar ? player.radar : null;
+      const r = player ? player.radar : null;
 
       document.getElementById("pModalContent").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -612,149 +706,80 @@
               <div class="p-box"><b>Sözleşme:</b> ${player.contractUntil}</div>
               <div class="p-box"><b>Ayak:</b> ${player.foot}</div>
             </div>
-            <div style="margin-top:8px"><b>Alternatif:</b> ${(player.altPos || []).join(", ")}</div>
-            ${r ? `<div style="margin-top:8px"><b>Radar:</b> HÜC ${r.huc ?? "-"} • TEK ${r.tek ?? "-"} • FİZ ${r.fiz ?? "-"} • SAV ${r.sav ?? "-"} • PAS ${r.pas ?? "-"}</div>` : ""}
+            <div style="margin-top:8px"><b>Alternatif:</b> ${player.altPos.length ? player.altPos.join(", ") : "-"}</div>
+            <div style="margin-top:8px"><b>Radar:</b> HÜC ${r.huc} • TEK ${r.tek} • FİZ ${r.fiz} • SAV ${r.sav} • PAS ${r.pas}</div>
           </div>
         ` : `<div class="p-box" style="margin-top:12px;opacity:.8">Bu haberde kayıtlı oyuncu profili bulunamadı.</div>`}
-        ${news.url ? `<div style="margin-top:12px"><a href="${news.url}" target="_blank" rel="noopener noreferrer" style="color:#ff6b6b">Kaynak Habere Git →</a></div>` : ""}
+        ${news.url ? `<div style="margin-top:12px"><a class="action-btn" style="display:block" href="${news.url}" target="_blank" rel="noopener">Kaynak Habere Git →</a></div>` : ""}
       `;
       document.getElementById("pModalBackdrop").classList.add("open");
     };
 
-    window.closePlayerModal = function() {
-      document.getElementById("pModalBackdrop").classList.remove("open");
-    };
-
-    function renderCard(item) {
-      const isSaved = state.saved.includes(String(item.id));
-      const tier = normalizeTier(item.tier);
-      const titleText = item.player_tr || item.player;
-      const showOrig = sourceTab === "global" && item.player_tr && item.player && item.player_tr !== item.player;
-      const safeId = String(item.id).replace(/'/g, "");
-      const urlBtn = item.url
-        ? `<a class="action-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Habere Git</a>`
-        : "";
-      return `
-        <article class="card">
-          <div class="card-top">
-            <span class="tag ${tier}">${TIERS[tier]}</span>
-            <span class="muted">${item.team || "Genel"} • ${item.time || ""}</span>
-          </div>
-          <div class="player">${titleText}</div>
-          ${showOrig ? `<div class="muted" style="margin-bottom:6px">${item.player}</div>` : ""}
-          <div class="route">${item.from || "RSS"} ➝ <strong>${item.to || "Genel"}</strong></div>
-          <div class="meta">
-            <span>💰 ${item.fee || "Güncel"}</span>
-            <span>📰 ${item.source || "90+SPORT"}</span>
-          </div>
-          <div class="card-actions">
-            <button class="action-btn ${isSaved ? "active" : ""}" onclick="toggleSave('${safeId}')">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
-            <button class="action-btn" onclick="openNewsDetailById('${safeId}')">Detay</button>
-            ${urlBtn}
-          </div>
-        </article>
-      `;
-    }
-
-    function showErrorCard(title, detail) {
-      const el = document.getElementById("content");
-      if (!el) return;
-      el.innerHTML = `
-        <div class="card">
-          <div class="player">${title}</div>
-          <div class="muted" style="margin-bottom:10px">${detail}</div>
-          <button class="action-btn" onclick="resetAppCache()">Önbelleği Sıfırla ve Yenile</button>
-        </div>
-      `;
-    }
-
     function render() {
-      try {
-        renderChips();
-        const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-        const el = document.getElementById("content");
-        if (!el) return;
+      renderChips();
+      const el = document.getElementById("content");
+      const q = normTr90(document.getElementById("searchInput")?.value || "");
 
-        if (state.tab === "teams") {
-          el.innerHTML = `<div class="team-grid">` + TEAMS.map(t => {
-            const fav = state.favTeams.includes(t);
-            return `<div class="team-card ${fav ? "fav" : ""}" onclick="toggleFavTeam('${t}')"><span>${t}</span><span>${fav ? "★" : "☆"}</span></div>`;
-          }).join("") + `</div>`;
-          return;
-        }
-
-        const list = (state.items || []).filter(item => {
-          if (!item) return false;
-          const tier = normalizeTier(item.tier);
-          if (state.tab === "radar" && tier === "denied") return false;
-          if (state.tab === "saved" && !state.saved.includes(String(item.id))) return false;
-          if (state.tier !== "all" && tier !== state.tier) return false;
-          if (state.team !== "all" && item.team !== state.team) return false;
-          if (q) {
-            const hay = `${item.player_tr || ""} ${item.player || ""} ${item.from || ""} ${item.to || ""} ${item.team || ""} ${item.source || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        el.innerHTML = list.length
-          ? list.map(renderCard).join("")
-          : `<div class="card"><div class="muted">Filtreye uygun kayıt bulunamadı.</div></div>`;
-      } catch (err) {
-        showErrorCard("Render Hatası", err?.message || String(err));
+      if (state.tab === "teams") {
+        el.innerHTML = `<div class="team-grid">${TEAMS.map(t => {
+          const isFav = state.favTeams.includes(t);
+          return `<div class="team-card ${isFav ? "fav" : ""}" onclick="toggleFavTeam(${JSON.stringify(t)})"><span>${t}</span><span>${isFav ? "★" : "☆"}</span></div>`;
+        }).join("")}</div>`;
+        return;
       }
+
+      let list = state.items.filter(item => {
+        const tier = normalizeTier(item.tier);
+        if (state.tab === "radar" && tier !== "tier1" && tier !== "strong") return false;
+        if (state.tab === "saved" && !state.saved.includes(String(item.id))) return false;
+        if (state.tier !== "all" && tier !== state.tier) return false;
+        if (state.team !== "all" && item.team !== state.team && item.to !== state.team) return false;
+        if (q) {
+          const hay = normTr90(`${item.player || ""} ${item.player_tr || ""} ${item.from || ""} ${item.to || ""} ${item.team || ""} ${item.source || ""}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        el.innerHTML = `<div class="card"><div class="muted">Filtreye uygun kayıt bulunamadı.</div></div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(item => {
+        const tier = normalizeTier(item.tier);
+        const isSaved = state.saved.includes(String(item.id));
+        const title = item.player_tr || item.player || item.title || "Haber";
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="tag ${tier}">${TIERS[tier] || tier}</span>
+              <span class="muted">${item.team || "Genel"} • ${item.time || ""}</span>
+            </div>
+            <div class="player">${title}</div>
+            <div class="route">${item.from || "RSS"} ➝ ${item.to || "Genel"}</div>
+            <div class="meta">
+              <span>${item.fee || "Güncel"}</span>
+              <span>Kaynak: ${item.source || "90+SPORT"}</span>
+            </div>
+            <div class="card-actions">
+              <button class="action-btn" onclick="openNewsDetailById(${JSON.stringify(String(item.id))})">Detay</button>
+              <button class="action-btn ${isSaved ? "active" : ""}" onclick="toggleSave(${JSON.stringify(String(item.id))})">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    let isSyncingFeed = false;
-
-    async function syncRemoteFeed(forceReplace = false) {
-      if (isSyncingFeed) return;
-      isSyncingFeed = true;
-      try {
-        const file = sourceTab === "global" ? "data_global.json" : "data.json";
-        const url = `${REMOTE_REPO_RAW}/${file}?t=${Date.now()}`;
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!Array.isArray(data.items) || data.items.length === 0) return;
-
-        const remoteItems = data.items.slice(0, 150);
-        const manualIds = new Set(state.manualItems.map(x => String(x.id)));
-        state.items = [
-          ...state.manualItems,
-          ...remoteItems.filter(x => !manualIds.has(String(x.id)))
-        ];
-        if (forceReplace) {
-          state.team = "all";
-          state.tier = "all";
-        }
-        persist();
-        render();
-      } catch (err) {
-        console.warn("Feed sync error:", err);
-      } finally {
-        isSyncingFeed = false;
+    window.addEventListener("DOMContentLoaded", async () => {
+      const cachedPlayers = safeJsonParse("PLAYERS_DB_CACHE", null);
+      if (Array.isArray(cachedPlayers) && cachedPlayers.length) {
+        window.PLAYERS_DB = cachedPlayers.map(normalizePlayer);
       }
-    }
-
-    window.addEventListener("error", function (e) {
-      showErrorCard("JS Hatası", `${e.message || "Bilinmeyen hata"} (Satır: ${e.lineno || "?"})`);
+      render();
+      await loadPlayersJson();
+      await syncRemoteFeed(false);
     });
-async function loadPlayersJson() {
-  try {
-    const r = await fetch(`${REMOTE_REPO_RAW}/players.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!r.ok) return;
-    const d = await r.json();
-    if (Array.isArray(d.players) && d.players.length) {
-      window.PLAYERS_DB = [...(window.PLAYERS_DB || []), ...d.players];
-    }
-  } catch (_) {}
-}
-    
-    render();
-    syncRemoteFeed();
-        loadPlayersJson();
-    
   </script>
 </body>
 </html>
