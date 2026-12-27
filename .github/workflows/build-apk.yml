@@ -31,6 +31,14 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Uygulama ikonlarini kopyala
+        run: |
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p android/app/src/main/res/mipmap-$d
+            cp "assets/icon/90plus_sport_1024.png" "android/app/src/main/res/mipmap-$d/ic_launcher.png"
+            cp "assets/icon/90plus_sport_1024.png" "android/app/src/main/res/mipmap-$d/ic_launcher_round.png"
+          done
+
       - name: APK derle
         run: |
           cd android
