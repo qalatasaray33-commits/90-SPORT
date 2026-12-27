@@ -740,9 +740,21 @@
     window.addEventListener("error", function (e) {
       showErrorCard("JS Hatası", `${e.message || "Bilinmeyen hata"} (Satır: ${e.lineno || "?"})`);
     });
-
+async function loadPlayersJson() {
+  try {
+    const r = await fetch(`${REMOTE_REPO_RAW}/players.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (Array.isArray(d.players) && d.players.length) {
+      window.PLAYERS_DB = [...(window.PLAYERS_DB || []), ...d.players];
+    }
+  } catch (_) {}
+}
+    
     render();
     syncRemoteFeed();
+        loadPlayersJson();
+    
   </script>
 </body>
 </html>
