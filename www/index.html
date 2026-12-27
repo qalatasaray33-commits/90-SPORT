@@ -317,14 +317,14 @@
         <span class="brand-badge">90+</span>
         <span>SPORT</span>
       </div>
-      <button class="btn-add" onclick="openModal()">+ Söylenti</button>
+      <button class="btn-add" type="button" onclick="openModal()">+ Söylenti</button>
     </div>
     <input id="searchInput" class="search-box" type="text" placeholder="Oyuncu, takım veya kaynak ara..." oninput="render()" />
   </div>
 
   <div class="chips" style="padding-bottom:0">
-    <button id="srcTr" class="chip active" onclick="setSourceTab('tr')">🇹🇷 Türkiye</button>
-    <button id="srcGlobal" class="chip" onclick="setSourceTab('global')">🌍 Dünya Futbolu</button>
+    <button id="srcTr" class="chip active" type="button" onclick="setSourceTab('tr')">🇹🇷 Türkiye</button>
+    <button id="srcGlobal" class="chip" type="button" onclick="setSourceTab('global')">🌍 Dünya Futbolu</button>
   </div>
 
   <div id="tierChips" class="chips"></div>
@@ -333,10 +333,10 @@
   <main id="content" class="container"></main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="feed" onclick="setTab('feed')"><span>📰</span><span>Akış</span></button>
-    <button class="nav-btn" data-tab="radar" onclick="setTab('radar')"><span>📡</span><span>Radar</span></button>
-    <button class="nav-btn" data-tab="saved" onclick="setTab('saved')"><span>🔖</span><span>Kaydedilen</span></button>
-    <button class="nav-btn" data-tab="teams" onclick="setTab('teams')"><span>🛡️</span><span>Takımlar</span></button>
+    <button class="nav-btn active" type="button" data-tab="feed" onclick="setTab('feed')"><span>📰</span><span>Akış</span></button>
+    <button class="nav-btn" type="button" data-tab="radar" onclick="setTab('radar')"><span>📡</span><span>Radar</span></button>
+    <button class="nav-btn" type="button" data-tab="saved" onclick="setTab('saved')"><span>🔖</span><span>Kaydedilen</span></button>
+    <button class="nav-btn" type="button" data-tab="teams" onclick="setTab('teams')"><span>🛡️</span><span>Takımlar</span></button>
   </nav>
 
   <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal(event)">
@@ -358,8 +358,8 @@
       </div>
       <input id="fSource" class="field" placeholder="Kaynak (örn: 90+SPORT Özel)" />
       <div class="modal-row">
-        <button class="action-btn" onclick="closeModal()">İptal</button>
-        <button class="btn-add" style="flex:1" onclick="addItem()">Kaydet</button>
+        <button class="action-btn" type="button" onclick="closeModal()">İptal</button>
+        <button class="btn-add" type="button" style="flex:1" onclick="addItem()">Kaydet</button>
       </div>
     </div>
   </div>
@@ -499,19 +499,29 @@
       syncRemoteFeed(true);
     }
 
+    function setTierFilter(tier) {
+      state.tier = tier;
+      render();
+    }
+
+    function setTeamFilter(team) {
+      state.team = team;
+      render();
+    }
+
     function renderChips() {
       const tierEl = document.getElementById("tierChips");
       if (tierEl) {
         tierEl.innerHTML = Object.entries(TIERS).map(([k, label]) =>
-          `<button class="chip ${state.tier === k ? "active" : ""}" onclick="state.tier='${k}';render()">${label}</button>`
+          `<button class="chip ${state.tier === k ? "active" : ""}" type="button" onclick="setTierFilter('${k}')">${label}</button>`
         ).join("");
       }
 
       const teamList = ["all", ...TEAMS];
       const teamEl = document.getElementById("teamChips");
       if (teamEl) {
-        teamEl.innerHTML = teamList.map(t =>
-          `<button class="chip ${state.team === t ? "active" : ""}" onclick="state.team=${JSON.stringify(t)};render()">${t === "all" ? "Tüm Takımlar" : t}</button>`
+        teamEl.innerHTML = teamList.map((t, idx) =>
+          `<button class="chip ${state.team === t ? "active" : ""}" type="button" data-team-idx="${idx}" onclick="setTeamFilter(TEAMS_FILTER[${idx}])">${t === "all" ? "Tüm Takımlar" : t}</button>`
         ).join("");
       }
 
@@ -521,6 +531,8 @@
       }
     }
 
+    const TEAMS_FILTER = ["all", ...TEAMS];
+
     function toggleSave(id) {
       const sid = String(id);
       if (state.saved.includes(sid)) state.saved = state.saved.filter(x => x !== sid);
@@ -529,7 +541,9 @@
       render();
     }
 
-    function toggleFavTeam(team) {
+    function toggleFavTeam(idx) {
+      const team = TEAMS[idx];
+      if (!team) return;
       if (state.favTeams.includes(team)) state.favTeams = state.favTeams.filter(x => x !== team);
       else state.favTeams.push(team);
       persist();
@@ -538,10 +552,7 @@
 
     function openModal() { document.getElementById("modalBackdrop").classList.add("open"); }
     function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
-
-    function closePlayerModal() {
-      document.getElementById("pModalBackdrop").classList.remove("open");
-    }
+    function closePlayerModal() { document.getElementById("pModalBackdrop").classList.remove("open"); }
 
     function addItem() {
       const player = document.getElementById("fPlayer").value.trim();
@@ -598,16 +609,10 @@
 
         const url = `${baseUrl}/players.json?t=${Date.now()}`;
         const r = await fetch(url, { cache: "no-store" });
-        if (!r.ok) {
-          window.__PLAYERS_ERR = `HTTP ${r.status}`;
-          return;
-        }
+        if (!r.ok) return;
 
         const d = await r.json();
-        if (!Array.isArray(d.players)) {
-          window.__PLAYERS_ERR = "players dizisi yok";
-          return;
-        }
+        if (!Array.isArray(d.players)) return;
 
         const localPlayers = Array.isArray(window.PLAYERS_DB) ? window.PLAYERS_DB : [];
         const merged = [...localPlayers, ...d.players].map(normalizePlayer);
@@ -633,15 +638,8 @@
         }
 
         window.PLAYERS_DB = Array.from(uniqueMap.values());
-        window.__PLAYERS_COUNT = window.PLAYERS_DB.length;
-        delete window.__PLAYERS_ERR;
-
-        try {
-          localStorage.setItem("PLAYERS_DB_CACHE", JSON.stringify(window.PLAYERS_DB));
-        } catch (_) {}
-      } catch (err) {
-        window.__PLAYERS_ERR = err?.message || String(err);
-      }
+        try { localStorage.setItem("PLAYERS_DB_CACHE", JSON.stringify(window.PLAYERS_DB)); } catch (_) {}
+      } catch (_) {}
     }
 
     async function syncRemoteFeed(force = false) {
@@ -652,9 +650,25 @@
         const r = await fetch(`${baseUrl}/${file}?t=${Date.now()}`, { cache: "no-store" });
         if (!r.ok) return;
         const data = await r.json();
-        const remoteItems = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        const rawList = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        const remoteItems = rawList.map((it, idx) => ({
+          id: it.id ?? `remote_${sourceTab}_${idx}`,
+          type: it.type || "transfer",
+          player: it.player || it.player_tr || it.title || "Haber",
+          player_tr: it.player_tr || it.title || it.player || "",
+          from: it.from || it.source || "RSS",
+          to: it.to || it.team || it.club || "Genel",
+          team: it.team || it.club || "Genel",
+          tier: it.tier || "rumor",
+          fee: it.fee || "Güncel",
+          source: it.source || "90+SPORT",
+          time: it.time || "",
+          url: it.url || ""
+        }));
+
         if (remoteItems.length || force) {
-          state.items = [...state.manualItems, ...remoteItems].slice(0, 150);
+          const baseList = remoteItems.length ? remoteItems : DEFAULT_ITEMS;
+          state.items = [...state.manualItems, ...baseList].slice(0, 150);
           persist();
           render();
         }
@@ -687,7 +701,7 @@
       document.getElementById("pModalContent").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center">
           <strong style="font-size:16px">Detay & Özet</strong>
-          <button class="p-btn" onclick="closePlayerModal()">Kapat</button>
+          <button class="p-btn" type="button" onclick="closePlayerModal()">Kapat</button>
         </div>
         <p style="margin-top:10px;font-size:14px;line-height:1.45">${news.summary || news.title || ""}</p>
         <div>
@@ -697,7 +711,7 @@
         ${player ? `
           <div class="p-box" style="margin-top:12px">
             <div style="font-size:16px;font-weight:700">${player.shortName} <span style="opacity:.7">#${player.number}</span></div>
-            <div style="opacity:.8">${player.club} • ${player.primaryPos}</div>
+            <div style="opacity:.8">${player.club} •${player.primaryPos}</div>
             <div class="p-grid">
               <div class="p-box"><b>Uyruk:</b> ${player.nationality}</div>
               <div class="p-box"><b>Doğum:</b> ${player.birthDate}</div>
@@ -721,14 +735,14 @@
       const q = normTr90(document.getElementById("searchInput")?.value || "");
 
       if (state.tab === "teams") {
-        el.innerHTML = `<div class="team-grid">${TEAMS.map(t => {
+        el.innerHTML = `<div class="team-grid">${TEAMS.map((t, idx) => {
           const isFav = state.favTeams.includes(t);
-          return `<div class="team-card ${isFav ? "fav" : ""}" onclick="toggleFavTeam(${JSON.stringify(t)})"><span>${t}</span><span>${isFav ? "★" : "☆"}</span></div>`;
+          return `<div class="team-card ${isFav ? "fav" : ""}" onclick="toggleFavTeam(${idx})"><span>${t}</span><span>${isFav ? "★" : "☆"}</span></div>`;
         }).join("")}</div>`;
         return;
       }
 
-      let list = state.items.filter(item => {
+      const list = state.items.filter(item => {
         const tier = normalizeTier(item.tier);
         if (state.tab === "radar" && tier !== "tier1" && tier !== "strong") return false;
         if (state.tab === "saved" && !state.saved.includes(String(item.id))) return false;
@@ -748,7 +762,8 @@
 
       el.innerHTML = list.map(item => {
         const tier = normalizeTier(item.tier);
-        const isSaved = state.saved.includes(String(item.id));
+        const sid = String(item.id);
+        const isSaved = state.saved.includes(sid);
         const title = item.player_tr || item.player || item.title || "Haber";
         return `
           <article class="card">
@@ -763,8 +778,8 @@
               <span>Kaynak: ${item.source || "90+SPORT"}</span>
             </div>
             <div class="card-actions">
-              <button class="action-btn" onclick="openNewsDetailById(${JSON.stringify(String(item.id))})">Detay</button>
-              <button class="action-btn ${isSaved ? "active" : ""}" onclick="toggleSave(${JSON.stringify(String(item.id))})">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
+              <button class="action-btn" type="button" data-id="${encodeURIComponent(sid)}" onclick="openNewsDetailById(decodeURIComponent(this.dataset.id))">Detay</button>
+              <button class="action-btn ${isSaved ? "active" : ""}" type="button" data-id="${encodeURIComponent(sid)}" onclick="toggleSave(decodeURIComponent(this.dataset.id))">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
             </div>
           </article>
         `;
@@ -772,14 +787,11 @@
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
-      const cachedPlayers = safeJsonParse("PLAYERS_DB_CACHE", null);
-      if (Array.isArray(cachedPlayers) && cachedPlayers.length) {
-        window.PLAYERS_DB = cachedPlayers.map(normalizePlayer);
-      }
+      try {
+        localStorage.removeItem("sport90_items");
+        localStorage.removeItem("PLAYERS_DB_CACHE");
+      } catch (_) {}
       render();
       await loadPlayersJson();
       await syncRemoteFeed(false);
     });
-  </script>
-</body>
-</html>
