@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f17" />
-  <title>90+SPORT — Transfer, Haber & Oyuncu Radarı</title>
+  <meta name="theme-color" content="#090d14" />
+  <title>90+SPORT — Transfer Merkezi, Oyuncu Radarı & Haber</title>
   <style>
     :root {
       --bg: #090d14;
       --surface: #111827;
-      --surface-2: #182235;
-      --surface-3: #202c44;
+      --surface-2: #172236;
+      --surface-3: #1f2d47;
+      --drawer: #0c121d;
       --border: rgba(255, 255, 255, 0.08);
       --text: #f3f6fb;
       --muted: #94a3b8;
@@ -29,7 +30,7 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(239, 68, 68, 0.12), transparent 36%),
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.14), transparent 36%),
         radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 32%),
         var(--bg);
       color: var(--text);
@@ -40,39 +41,62 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 25;
-      background: rgba(9, 13, 20, 0.92);
+      z-index: 30;
+      background: rgba(9, 13, 20, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px;
     }
 
     .topbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      font-size: 18px;
+      letter-spacing: 0.4px;
+      font-size: 17px;
+      white-space: nowrap;
     }
 
     .brand-badge {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      padding: 4px 9px;
-      border-radius: 9px;
-      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
       font-weight: 900;
     }
 
-    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
 
     .btn-ghost {
       background: var(--surface-2);
@@ -90,10 +114,11 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .search-box {
@@ -108,16 +133,15 @@
       outline: none;
     }
 
-    .search-box:focus { border-color: rgba(239, 68, 68, 0.55); }
+    .search-box:focus { border-color: rgba(239, 68, 68, 0.6); }
 
     .chips {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 9px 16px;
+      padding: 9px 14px;
       scrollbar-width: none;
     }
-
     .chips::-webkit-scrollbar { display: none; }
 
     .chip {
@@ -143,8 +167,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 2px 16px 10px;
+      gap: 8px;
+      padding: 2px 14px 10px;
       font-size: 12px;
       color: var(--muted);
     }
@@ -155,13 +179,26 @@
       border-radius: 999px;
       padding: 4px 10px;
       color: #cbd5e1;
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .container { padding: 0 16px 16px; }
+    .container { padding: 0 14px 16px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
 
     .card {
-      background: linear-gradient(180deg, rgba(24, 34, 53, 0.72), rgba(17, 24, 39, 0.96));
+      background: linear-gradient(180deg, rgba(23, 34, 54, 0.78), rgba(17, 24, 39, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 15px;
@@ -183,7 +220,6 @@
       padding: 4px 9px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .tier1 { background: rgba(34, 197, 94, 0.16); color: var(--tier1); }
@@ -197,9 +233,9 @@
     .route {
       font-size: 13px;
       color: #dbeafe;
-      background: rgba(11, 15, 23, 0.62);
+      background: rgba(11, 15, 23, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 8px 11px;
+      padding: 9px 11px;
       border-radius: 11px;
       margin: 8px 0;
       display: flex;
@@ -212,7 +248,7 @@
       font-size: 11px;
       font-weight: 800;
       color: #fde68a;
-      background: rgba(245, 158, 11, 0.14);
+      background: rgba(245, 158, 11, 0.16);
       padding: 3px 8px;
       border-radius: 999px;
       flex: 0 0 auto;
@@ -249,9 +285,69 @@
       color: #fecaca;
     }
 
-    .action-btn.active {
-      border-color: var(--accent);
-      color: #fca5a5;
+    .action-btn.active { border-color: var(--accent); color: #fca5a5; }
+
+    .prob-track {
+      height: 8px;
+      background: #0b1019;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 10px;
+    }
+
+    .prob-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+    }
+
+    .target-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .target-pill {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .player-card {
+      background: linear-gradient(180deg, rgba(23, 34, 54, 0.72), rgba(17, 24, 39, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .player-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .player-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .player-mini-stat {
+      background: #0e1522;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 7px;
+      text-align: center;
+      font-size: 11.5px;
     }
 
     .team-grid {
@@ -273,9 +369,67 @@
       cursor: pointer;
     }
 
-    .team-card.fav {
-      border-color: var(--accent);
+    .team-card.fav { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Maçkolik Sol Çekmece Menü */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      z-index: 90;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      width: min(84vw, 330px);
+      height: 100%;
+      background: var(--drawer);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .drawer-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 14px 6px 6px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .drawer-item.active {
       background: var(--accent-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fff;
     }
 
     .bottom-nav {
@@ -289,7 +443,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px 12px;
-      z-index: 35;
+      z-index: 40;
     }
 
     .nav-btn {
@@ -304,18 +458,16 @@
       gap: 4px;
       cursor: pointer;
     }
-
     .nav-btn.active { color: #fff; }
 
     .modal-backdrop, .p-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: flex-end;
-      z-index: 70;
+      z-index: 100;
     }
-
     .modal-backdrop.open, .p-modal-backdrop.open { display: flex; }
 
     .modal {
@@ -326,8 +478,6 @@
       padding: 18px 16px 28px;
       border-top: 1px solid var(--border);
     }
-
-    .modal h3 { margin: 0 0 12px; font-size: 16px; }
 
     .field {
       width: 100%;
@@ -344,13 +494,24 @@
 
     .p-modal {
       width: 100%;
-      max-height: 91vh;
+      max-height: 92vh;
       overflow: auto;
       background: #0f1522;
       color: #fff;
       border-radius: 22px 22px 0 0;
-      padding: 18px 16px 28px;
+      padding: 18px 16px 30px;
       border-top: 1px solid #26334d;
+    }
+
+    .summary-box {
+      background: #141f33;
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
     }
 
     .p-hero {
@@ -391,9 +552,12 @@
 <body>
   <div class="topbar">
     <div class="topbar-row">
-      <div class="brand">
-        <span class="brand-badge">90+</span>
-        <span>SPORT</span>
+      <div class="left-group">
+        <button class="menu-btn" type="button" aria-label="Kategoriler" onclick="openDrawer()">☰</button>
+        <div class="brand">
+          <span class="brand-badge">90+</span>
+          <span id="headerTitle">SPORT</span>
+        </div>
       </div>
       <div class="top-actions">
         <button class="btn-ghost" type="button" onclick="refreshAll()">Yenile</button>
@@ -419,16 +583,47 @@
 
   <main id="content" class="container"></main>
 
+  <!-- Maçkolik Tarzı Sol Çekmece Menü -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="if(event.target===this)closeDrawer()">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <div class="brand">
+          <span class="brand-badge">90+</span>
+          <span>KATEGORİLER</span>
+        </div>
+        <button class="p-btn" type="button" onclick="closeDrawer()">✕</button>
+      </div>
+
+      <div class="drawer-group-title">Ana Bölümler</div>
+      <button class="drawer-item" data-nav="feed" type="button" onclick="selectDrawerSection('feed')"><span>📰 Transfer & Haber Akışı</span><span>›</span></button>
+      <button class="drawer-item" data-nav="players" type="button" onclick="selectDrawerSection('players')"><span>👤 Oyuncular & Verileri</span><span>›</span></button>
+      <button class="drawer-item" data-nav="transfers" type="button" onclick="selectDrawerSection('transfers')"><span>🎯 Transfer İhtimalleri</span><span>›</span></button>
+      <button class="drawer-item" data-nav="radar" type="button" onclick="selectDrawerSection('radar')"><span>📡 Radar (Tier 1 / Güçlü)</span><span>›</span></button>
+      <button class="drawer-item" data-nav="saved" type="button" onclick="selectDrawerSection('saved')"><span>🔖 Kaydedilenler</span><span>›</span></button>
+      <button class="drawer-item" data-nav="teams" type="button" onclick="selectDrawerSection('teams')"><span>🛡️ Takımlar</span><span>›</span></button>
+
+      <div class="drawer-group-title">Haber Türleri</div>
+      <button class="drawer-item" type="button" onclick="selectDrawerCategory('transfer')"><span>🔁 Transfer Gündemi</span><span>›</span></button>
+      <button class="drawer-item" type="button" onclick="selectDrawerCategory('news')"><span>🗞️ Kulüp & Lig Haberleri</span><span>›</span></button>
+      <button class="drawer-item" type="button" onclick="selectDrawerCategory('injury')"><span>🏥 Sakatlık & Kadro</span><span>›</span></button>
+      <button class="drawer-item" type="button" onclick="selectDrawerCategory('contract')"><span>📝 Sözleşme & İmza</span><span>›</span></button>
+
+      <div class="drawer-group-title">Bölge</div>
+      <button class="drawer-item" type="button" onclick="setSourceTab('tr');closeDrawer()"><span>🇹🇷 Türkiye Süper Lig</span><span>›</span></button>
+      <button class="drawer-item" type="button" onclick="setSourceTab('global');closeDrawer()"><span>🌍 Dünya Futbolu</span><span>›</span></button>
+    </aside>
+  </div>
+
   <nav class="bottom-nav">
-    <button class="nav-btn active" type="button" data-tab="feed" onclick="setTab('feed')"><span>📰</span><span>Akış</span></button>
-    <button class="nav-btn" type="button" data-tab="radar" onclick="setTab('radar')"><span>📡</span><span>Radar</span></button>
-    <button class="nav-btn" type="button" data-tab="saved" onclick="setTab('saved')"><span>🔖</span><span>Kaydedilen</span></button>
-    <button class="nav-btn" type="button" data-tab="teams" onclick="setTab('teams')"><span>🛡️</span><span>Takımlar</span></button>
+    <button class="nav-btn active" data-tab="feed" type="button" onclick="setTab('feed')"><span>📰</span><span>Akış</span></button>
+    <button class="nav-btn" data-tab="players" type="button" onclick="setTab('players')"><span>👤</span><span>Oyuncular</span></button>
+    <button class="nav-btn" data-tab="transfers" type="button" onclick="setTab('transfers')"><span>🎯</span><span>İhtimal</span></button>
+    <button class="nav-btn" data-tab="teams" type="button" onclick="setTab('teams')"><span>🛡️</span><span>Takımlar</span></button>
   </nav>
 
   <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
     <div class="modal">
-      <h3>Yeni Transfer Söylentisi / Haber</h3>
+      <h3 style="margin:0 0 12px;font-size:16px">Yeni Transfer Söylentisi / Haber</h3>
       <input id="fPlayer" class="field" placeholder="Oyuncu veya başlık (örn: Yunus Akgün)" />
       <div class="modal-row">
         <input id="fFrom" class="field" placeholder="Mevcut kulüp" />
@@ -467,9 +662,7 @@
 
     function showFatalError(msg) {
       const el = document.getElementById("content");
-      if (el) {
-        el.innerHTML = `<div class="card"><div class="player">Uygulama Hatası</div><div class="muted">${escapeHtml(msg)}</div></div>`;
-      }
+      if (el) el.innerHTML = `<div class="card"><div class="player">Uygulama Hatası</div><div class="muted">${escapeHtml(msg)}</div></div>`;
     }
 
     window.addEventListener("error", (e) => showFatalError(`${e.message || "Bilinmeyen hata"} (${e.lineno || 0})`));
@@ -502,21 +695,21 @@
       denied: "Yalanlandı"
     };
 
-    const DEFAULT_ITEMS = [
-      { id: 1, category: "transfer", player: "Orta Saha Takviyesi", from: "Avrupa", to: "Galatasaray", team: "Galatasaray", tier: "strong", fee: "Kiralık + Opsiyon", source: "Transfer Masası", time: "2s önce" },
-      { id: 2, category: "transfer", player: "Sol Bek Gündemi", from: "La Liga", to: "Fenerbahçe", team: "Fenerbahçe", tier: "rumor", fee: "Bonservis görüşmesi", source: "Söylenti Hattı", time: "4s önce" },
-      { id: 3, category: "news", player: "Devre Arası Kamp Planı Netleşti", from: "Kulüp Duyurusu", to: "Beşiktaş", team: "Beşiktaş", tier: "tier1", fee: "Resmi", source: "Kulüp Bülteni", time: "6s önce" },
-      { id: 4, category: "transfer", player: "Kanat Forvet İddiası", from: "Fransa", to: "Trabzonspor", team: "Trabzonspor", tier: "denied", fee: "İddia reddedildi", source: "Yerel Basın", time: "9s önce" }
-    ];
+    const SECTION_TITLES = {
+      feed: "Transfer & Haber Akışı",
+      players: "Oyuncular & Verileri",
+      transfers: "Transfer İhtimalleri",
+      radar: "Radar (Tier 1 / Güçlü)",
+      saved: "Kaydedilenler",
+      teams: "Takımlar"
+    };
 
-    function inferCategory(raw = {}) {
-      if (raw.category && CATEGORIES[raw.category]) return raw.category;
-      const t = normTr90(`${raw.title || ""} ${raw.player || ""} ${raw.type || ""}`);
-      if (t.includes("sakat") || t.includes("ameliyat") || t.includes("ceza")) return "injury";
-      if (t.includes("sözleşme") || t.includes("imza") || t.includes("uzat")) return "contract";
-      if (raw.type === "news" || t.includes("kamp") || t.includes("duyuru")) return "news";
-      return "transfer";
-    }
+    const DEFAULT_ITEMS = [
+      { id: 1, category: "transfer", player: "Barış Alper Yılmaz — Avrupa Takibi", summary: "Premier Lig ve Serie A ekiplerinin Barış Alper Yılmaz için nabız yokladığı, kulübün devre arası için yüksek bonservis beklentisini koruduğu ifade ediliyor.", from: "Galatasaray", to: "Premier Lig", team: "Galatasaray", tier: "strong", fee: "Kiralık + Opsiyon", source: "Transfer Masası", time: "2s önce", url: "" },
+      { id: 2, category: "transfer", player: "Sol Bek Gündemi", summary: "Savunma hattına derinlik arayan Fenerbahçe'nin sol bek adayları arasında görüşme trafiğini sürdürdüğü aktarılıyor.", from: "La Liga", to: "Fenerbahçe", team: "Fenerbahçe", tier: "rumor", fee: "Bonservis görüşmesi", source: "Söylenti Hattı", time: "4s önce", url: "" },
+      { id: 3, category: "news", player: "Devre Arası Kamp Planı Netleşti", summary: "Beşiktaş'ın ikinci yarı hazırlıkları kapsamındaki çalışma takvimi ve hazırlık maçı programı resmen açıklandı.", from: "Kulüp Duyurusu", to: "Beşiktaş", team: "Beşiktaş", tier: "tier1", fee: "Resmi", source: "Kulüp Bülteni", time: "6s önce", url: "" },
+      { id: 4, category: "transfer", player: "Kanat Forvet İddiası", summary: "Trabzonspor cephesi, basında yer alan kanat transferi iddialarının şu aşamada gündemde olmadığını duyurdu.", from: "Fransa", to: "Trabzonspor", team: "Trabzonspor", tier: "denied", fee: "İddia reddedildi", source: "Yerel Basın", time: "9s önce", url: "" }
+    ];
 
     function buildDefaultCareer(raw = {}) {
       if (Array.isArray(raw.career) && raw.career.length) return raw.career;
@@ -530,6 +723,12 @@
     function normalizePlayer(raw = {}) {
       const radar = raw.radar || {};
       const stats = raw.stats || {};
+      const targets = Array.isArray(raw.targets)
+        ? raw.targets
+        : Array.isArray(raw.interestedClubs)
+          ? raw.interestedClubs.map(c => typeof c === "string" ? { club: c, chance: 45 } : c)
+          : [];
+
       return {
         name: raw.name || "Bilinmeyen Oyuncu",
         shortName: raw.shortName || raw.name || "Oyuncu",
@@ -545,6 +744,7 @@
         primaryPos: raw.primaryPos || "-",
         altPos: Array.isArray(raw.altPos) ? raw.altPos : [],
         traits: Array.isArray(raw.traits) ? raw.traits : [],
+        targets,
         stats: {
           apps: stats.apps ?? "-",
           goals: stats.goals ?? "-",
@@ -577,6 +777,10 @@
         primaryPos: "Sağ Kanat",
         altPos: ["Sol Kanat", "Bek"],
         traits: ["Patlayıcı Sprint", "Çok Yönlü", "Yüksek Dayanıklılık"],
+        targets: [
+          { club: "Premier Lig Kulüpleri", chance: 64 },
+          { club: "Serie A Radarı", chance: 42 }
+        ],
         stats: { apps: 24, goals: 8, assists: 5 },
         career: [
           { club: "Galatasaray", period: "2021–", apps: 110, goals: 19, assists: 16 },
@@ -625,26 +829,71 @@
       return String(s || "").toLocaleLowerCase("tr").replace(/[^\w\sığüşöç]/g, " ");
     }
 
+    function inferCategory(raw = {}) {
+      if (raw.category && CATEGORIES[raw.category]) return raw.category;
+      const t = normTr90(`${raw.title || ""} ${raw.player || ""} ${raw.type || ""}`);
+      if (t.includes("sakat") || t.includes("ameliyat") || t.includes("ceza")) return "injury";
+      if (t.includes("sözleşme") || t.includes("imza") || t.includes("uzat")) return "contract";
+      if (raw.type === "news" || t.includes("kamp") || t.includes("duyuru")) return "news";
+      return "transfer";
+    }
+
     function calcChance90(news) {
-      let p = 20;
+      let p = 22;
       const tier = normTr90(news.tier);
       const title = normTr90(news.title);
-      if (tier.includes("tier1") || tier.includes("tier 1")) p += 35;
-      else if (tier.includes("strong") || tier.includes("güçlü")) p += 20;
-      else if (tier.includes("denied") || tier.includes("yalan")) p -= 40;
-      if (title.includes("resmi") || title.includes("anlaştı")) p += 25;
-      else if (title.includes("hamle") || title.includes("teklif")) p += 15;
+      if (tier.includes("tier1") || tier.includes("tier 1")) p += 36;
+      else if (tier.includes("strong") || tier.includes("güçlü")) p += 22;
+      else if (tier.includes("denied") || tier.includes("yalan")) p -= 42;
+      if (title.includes("resmi") || title.includes("anlaştı")) p += 24;
+      else if (title.includes("hamle") || title.includes("teklif")) p += 14;
       return Math.max(1, Math.min(99, p));
     }
 
-    function updatePlayerBadge() {
-      const el = document.getElementById("playerCountBadge");
-      if (el) el.textContent = `${(window.PLAYERS_DB || []).length} Oyuncu`;
+    function buildSummaryText(item) {
+      const explicit = String(item.summary || item.description || "").trim();
+      if (explicit) return explicit;
+      const title = item.player_tr || item.player || item.title || "Güncel gelişme";
+      const from = item.from || "Kaynak kulüp";
+      const to = item.to || item.team || "gündemdeki ekip";
+      const fee = item.fee || "güncel şartlar";
+      return `${title} başlığında ${from} ile ${to} arasındaki süreçte ${fee} detayı öne çıkıyor. Kaynak: ${item.source || "90+SPORT"}.`;
+    }
+
+    function openDrawer() { document.getElementById("drawerBackdrop")?.classList.add("open"); }
+    function closeDrawer() { document.getElementById("drawerBackdrop")?.classList.remove("open"); }
+    function openModal() { document.getElementById("modalBackdrop")?.classList.add("open"); }
+    function closeModal() { document.getElementById("modalBackdrop")?.classList.remove("open"); }
+    function closePlayerModal() { document.getElementById("pModalBackdrop")?.classList.remove("open"); }
+
+    function syncDrawerActive() {
+      document.querySelectorAll(".drawer-item[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === state.tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const navMap = { feed: "feed", radar: "feed", saved: "feed", players: "players", transfers: "transfers", teams: "teams" };
+        btn.classList.toggle("active", btn.dataset.tab === (navMap[state.tab] || "feed"));
+      });
+      const titleEl = document.getElementById("headerTitle");
+      if (titleEl) titleEl.textContent = SECTION_TITLES[state.tab] || "SPORT";
     }
 
     function setTab(tab) {
       state.tab = tab;
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      syncDrawerActive();
+      render();
+    }
+
+    function selectDrawerSection(tab) {
+      setTab(tab);
+      closeDrawer();
+    }
+
+    function selectDrawerCategory(cat) {
+      state.tab = "feed";
+      state.category = cat;
+      syncDrawerActive();
+      closeDrawer();
       render();
     }
 
@@ -658,9 +907,6 @@
     function setCategoryFilter(cat) { state.category = cat; render(); }
     function setTierFilter(tier) { state.tier = tier; render(); }
     function setTeamFilter(team) { state.team = team; render(); }
-    function openModal() { document.getElementById("modalBackdrop")?.classList.add("open"); }
-    function closeModal() { document.getElementById("modalBackdrop")?.classList.remove("open"); }
-    function closePlayerModal() { document.getElementById("pModalBackdrop")?.classList.remove("open"); }
 
     function toggleSave(id) {
       const sid = String(id);
@@ -684,13 +930,15 @@
         id: "manual_" + Date.now(),
         category: "transfer",
         player,
+        summary: `${document.getElementById("fFrom")?.value.trim() || "Kulüp"} ile ${document.getElementById("fTo")?.value.trim() || "Süper Lig"} arasında yeni söylenti girişi.`,
         from: document.getElementById("fFrom")?.value.trim() || "Kulüp",
         to: document.getElementById("fTo")?.value.trim() || "Süper Lig",
         team: document.getElementById("fTeam")?.value || "Galatasaray",
         tier: document.getElementById("fTier")?.value || "rumor",
         fee: "Yeni giriş",
         source: document.getElementById("fSource")?.value.trim() || "90+SPORT",
-        time: "Şimdi"
+        time: "Şimdi",
+        url: ""
       };
       state.manualItems.unshift(item);
       state.items = [...state.manualItems, ...state.items].slice(0, 150);
@@ -698,6 +946,11 @@
       ["fPlayer", "fFrom", "fTo", "fSource"].forEach(id => { const inp = document.getElementById(id); if (inp) inp.value = ""; });
       closeModal();
       render();
+    }
+
+    function updatePlayerBadge() {
+      const el = document.getElementById("playerCountBadge");
+      if (el) el.textContent = `${(window.PLAYERS_DB || []).length} Oyuncu`;
     }
 
     async function loadPlayersJson() {
@@ -726,6 +979,7 @@
               contractUntil: p.contractUntil !== "-" ? p.contractUntil : prev.contractUntil,
               foot: p.foot !== "-" ? p.foot : prev.foot,
               traits: p.traits.length ? p.traits : prev.traits,
+              targets: p.targets.length ? p.targets : prev.targets,
               career: p.career.length ? p.career : prev.career,
               aliases: Array.from(new Set([...(prev.aliases || []), ...(p.aliases || [])]))
             });
@@ -733,6 +987,7 @@
         }
         window.PLAYERS_DB = Array.from(map.values());
         updatePlayerBadge();
+        if (state.tab === "players" || state.tab === "transfers") render();
       } catch (_) {}
     }
 
@@ -765,11 +1020,12 @@
           category: inferCategory(it),
           player: it.player || it.player_tr || it.title || it.headline || "Haber",
           player_tr: it.player_tr || it.title || it.player || "",
+          summary: it.summary || it.description || it.excerpt || "",
           from: it.from || it.source || "RSS",
           to: it.to || it.team || it.club || "Genel",
           team: it.team || it.club || "Genel",
           tier: it.tier || "rumor",
-          fee: it.fee || it.summary || "Güncel",
+          fee: it.fee || "Güncel",
           source: it.source || "90+SPORT",
           time: it.time || it.pubDate || it.publishedAt || "",
           url: it.url || it.link || ""
@@ -789,26 +1045,8 @@
       await Promise.all([loadPlayersJson(), syncRemoteFeed(true)]);
     }
 
-    window.openNewsDetailById = function(id) {
-      const item = (state.items || []).find(x => String(x.id) === String(id));
-      if (!item) return;
-      window.openNewsDetail({
-        title: item.player_tr || item.player || item.title || "",
-        summary: `${item.from || "RSS"} ➝ ${item.to || "Genel"} • ${item.fee || "Güncel"}`,
-        tier: item.tier || "",
-        source: item.source || "90+SPORT",
-        url: item.url || ""
-      });
-    };
-
     function renderRadarHtml(r) {
-      const rows = [
-        ["HÜC", r.huc],
-        ["TEK", r.tek],
-        ["FİZ", r.fiz],
-        ["SAV", r.sav],
-        ["PAS", r.pas]
-      ];
+      const rows = [["HÜC", r.huc], ["TEK", r.tek], ["FİZ", r.fiz], ["SAV", r.sav], ["PAS", r.pas]];
       return rows.map(([label, val]) => `
         <div class="radar-row">
           <div class="radar-head"><span>${label}</span><b>${val}</b></div>
@@ -816,6 +1054,90 @@
         </div>
       `).join("");
     }
+
+    function renderPlayerCardBody(player, chanceLabel = "") {
+      const r = player.radar;
+      return `
+        <div class="p-hero">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+            <div style="font-size:18px;font-weight:900">${escapeHtml(player.shortName)} <span style="opacity:.7">#${escapeHtml(player.number)}</span></div>
+            <span class="chance-badge">${escapeHtml(chanceLabel || player.marketValue)}</span>
+          </div>
+          <div style="opacity:.86;margin-top:3px;font-size:13px">${escapeHtml(player.club)} • ${escapeHtml(player.primaryPos)}</div>
+          <div class="p-stats">
+            <div class="p-stat"><b>${escapeHtml(player.stats.apps)}</b><span>Maç</span></div>
+            <div class="p-stat"><b>${escapeHtml(player.stats.goals)}</b><span>Gol</span></div>
+            <div class="p-stat"><b>${escapeHtml(player.stats.assists)}</b><span>Asist</span></div>
+          </div>
+        </div>
+
+        <div class="p-grid">
+          <div class="p-box"><b>Uyruk:</b> ${escapeHtml(player.nationality)}</div>
+          <div class="p-box"><b>Doğum:</b> ${escapeHtml(player.birthDate)}</div>
+          <div class="p-box"><b>Boy - Kilo:</b> ${escapeHtml(player.heightWeight)}</div>
+          <div class="p-box"><b>Piyasa:</b> ${escapeHtml(player.marketValue)}</div>
+          <div class="p-box"><b>Sözleşme:</b> ${escapeHtml(player.contractUntil)}</div>
+          <div class="p-box"><b>Ayak:</b> ${escapeHtml(player.foot)}</div>
+        </div>
+
+        ${player.targets.length ? `
+          <div class="p-box" style="margin-top:10px">
+            <b>İlgilenen Kulüpler & İhtimal</b>
+            <div class="target-list" style="margin-top:8px">
+              ${player.targets.map(t => `<span class="target-pill">${escapeHtml(t.club || "-")} • %${escapeHtml(t.chance ?? "-")}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        ${player.traits.length ? `<div class="p-box" style="margin-top:10px"><b>Özellikler</b><div>${player.traits.map(t => `<span class="p-pill">${escapeHtml(t)}</span>`).join("")}</div></div>` : ""}
+
+        <div class="p-box" style="margin-top:10px">
+          <b>Oyuncu Radarı</b>
+          ${renderRadarHtml(r)}
+        </div>
+
+        <div class="p-box" style="margin-top:10px">
+          <b>Kariyer Geçmişi</b>
+          <div style="margin-top:6px">
+            ${player.career.map(c => `
+              <div class="career-item">
+                <div><b>${escapeHtml(c.club || "-")}</b> <span class="muted">(${escapeHtml(c.period || "-")})</span></div>
+                <div class="muted">${escapeHtml(c.apps ?? "-")}M • ${escapeHtml(c.goals ?? "-")}G • ${escapeHtml(c.assists ?? "-")}A</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    window.openPlayerByName = function(name) {
+      const db = (window.PLAYERS_DB || []).map(normalizePlayer);
+      const player = db.find(p => normTr90(p.name) === normTr90(name));
+      if (!player) return;
+      const box = document.getElementById("pModalContent");
+      if (!box) return;
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:16px">Oyuncu Profili & Verileri</strong>
+          <button class="p-btn" type="button" onclick="closePlayerModal()">Kapat</button>
+        </div>
+        ${renderPlayerCardBody(player, player.marketValue)}
+      `;
+      document.getElementById("pModalBackdrop")?.classList.add("open");
+    };
+
+    window.openNewsDetailById = function(id) {
+      const item = (state.items || []).find(x => String(x.id) === String(id));
+      if (!item) return;
+      window.openNewsDetail({
+        title: item.player_tr || item.player || item.title || "",
+        summary: buildSummaryText(item),
+        route: `${item.from || "RSS"} ➝ ${item.to || "Genel"}`,
+        tier: item.tier || "",
+        source: item.source || "90+SPORT",
+        url: item.url || ""
+      });
+    };
 
     window.openNewsDetail = function(news) {
       const text = normTr90(`${news.title || ""} ${news.summary || ""}`);
@@ -829,58 +1151,27 @@
 
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:16px">Detay & Oyuncu Kartı</strong>
+          <strong style="font-size:16px">Haber Özeti & Detay</strong>
           <button class="p-btn" type="button" onclick="closePlayerModal()">Kapat</button>
         </div>
-        <p style="margin-top:10px;font-size:14px;line-height:1.45">${escapeHtml(news.summary || news.title || "")}</p>
+
+        <div class="summary-box">
+          <div style="font-weight:800;margin-bottom:4px">${escapeHtml(news.title || "Haber")}</div>
+          <div>${escapeHtml(news.summary || "")}</div>
+        </div>
+
         <div>
           <span class="p-pill">Transfer İhtimali: %${chance}</span>
           <span class="p-pill">Kaynak: ${escapeHtml(news.source || "RSS")}</span>
+          ${news.route ? `<span class="p-pill">${escapeHtml(news.route)}</span>` : ""}
         </div>
-        ${player ? `
-          <div class="p-hero">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-              <div style="font-size:18px;font-weight:900">${escapeHtml(player.shortName)} <span style="opacity:.7">#${escapeHtml(player.number)}</span></div>
-              <span class="chance-badge">${escapeHtml(player.marketValue)}</span>
-            </div>
-            <div style="opacity:.86;margin-top:3px;font-size:13px">${escapeHtml(player.club)} • ${escapeHtml(player.primaryPos)}</div>
 
-            <div class="p-stats">
-              <div class="p-stat"><b>${escapeHtml(player.stats.apps)}</b><span>Maç</span></div>
-              <div class="p-stat"><b>${escapeHtml(player.stats.goals)}</b><span>Gol</span></div>
-              <div class="p-stat"><b>${escapeHtml(player.stats.assists)}</b><span>Asist</span></div>
-            </div>
-          </div>
+        ${player ? renderPlayerCardBody(player, `%${chance} İhtimal`) : `<div class="p-box" style="margin-top:12px;opacity:.85">Bu haberde eşleşen oyuncu kartı bulunamadı.</div>`}
 
-          <div class="p-grid">
-            <div class="p-box"><b>Uyruk:</b> ${escapeHtml(player.nationality)}</div>
-            <div class="p-box"><b>Doğum:</b> ${escapeHtml(player.birthDate)}</div>
-            <div class="p-box"><b>Boy - Kilo:</b> ${escapeHtml(player.heightWeight)}</div>
-            <div class="p-box"><b>Sözleşme:</b> ${escapeHtml(player.contractUntil)}</div>
-            <div class="p-box"><b>Ayak:</b> ${escapeHtml(player.foot)}</div>
-            <div class="p-box"><b>Alternatif:</b> ${escapeHtml(player.altPos.length ? player.altPos.join(", ") : "-")}</div>
-          </div>
-
-          ${player.traits.length ? `<div class="p-box" style="margin-top:10px"><b>Özellikler</b><div>${player.traits.map(t => `<span class="p-pill">${escapeHtml(t)}</span>`).join("")}</div></div>` : ""}
-
-          <div class="p-box" style="margin-top:10px">
-            <b>Oyuncu Radarı</b>
-            ${renderRadarHtml(player.radar)}
-          </div>
-
-          <div class="p-box" style="margin-top:10px">
-            <b>Kariyer Geçmişi</b>
-            <div style="margin-top:6px">
-              ${player.career.map(c => `
-                <div class="career-item">
-                  <div><b>${escapeHtml(c.club || "-")}</b> <span class="muted">(${escapeHtml(c.period || "-")})</span></div>
-                  <div class="muted">${escapeHtml(c.apps ?? "-")}M • ${escapeHtml(c.goals ?? "-")}G • ${escapeHtml(c.assists ?? "-")}A</div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        ` : `<div class="p-box" style="margin-top:12px;opacity:.85">Bu haberde kayıtlı oyuncu profili bulunamadı.</div>`}
-        ${news.url ? `<div style="margin-top:12px"><a class="action-btn primary" style="display:block" href="${escapeHtml(news.url)}" target="_blank" rel="noopener">Kaynak Habere Git →</a></div>` : ""}
+        <div class="card-actions" style="margin-top:14px">
+          <button class="action-btn" type="button" onclick="closePlayerModal()">Uygulamada Kal</button>
+          ${news.url ? `<a class="action-btn primary" href="${escapeHtml(news.url)}" target="_blank" rel="noopener">Habere Git →</a>` : ""}
+        </div>
       `;
       document.getElementById("pModalBackdrop")?.classList.add("open");
     };
@@ -899,12 +1190,106 @@
       if (sel && sel.options.length === 0) sel.innerHTML = TEAMS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
     }
 
+    function renderPlayersSection(el, q) {
+      const players = (window.PLAYERS_DB || []).map(normalizePlayer).filter(p => {
+        if (state.team !== "all") {
+          const teamMatch = normTr90(p.club).includes(normTr90(state.team)) ||
+            p.targets.some(t => normTr90(t.club).includes(normTr90(state.team)));
+          if (!teamMatch) return false;
+        }
+        if (q) {
+          const hay = normTr90(`${p.name} ${p.club} ${p.primaryPos} ${p.nationality} ${p.traits.join(" ")}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!players.length) {
+        el.innerHTML = `<div class="card"><div class="muted">Filtreye uygun oyuncu bulunamadı.</div></div>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="section-title"><span>Oyuncular & Verileri</span><span>${players.length} kayıt</span></div>
+        ${players.map(p => `
+          <div class="player-card" onclick="openPlayerByName(${JSON.stringify(p.name)})">
+            <div class="player-card-top">
+              <div>
+                <div class="player">${escapeHtml(p.shortName)} <span class="muted">#${escapeHtml(p.number)}</span></div>
+                <div class="muted">${escapeHtml(p.club)} • ${escapeHtml(p.primaryPos)} • ${escapeHtml(p.foot)}</div>
+              </div>
+              <span class="chance-badge">${escapeHtml(p.marketValue)}</span>
+            </div>
+            <div class="player-mini-stats">
+              <div class="player-mini-stat"><b>${escapeHtml(p.stats.apps)}</b><div class="muted">Maç</div></div>
+              <div class="player-mini-stat"><b>${escapeHtml(p.stats.goals)}</b><div class="muted">Gol</div></div>
+              <div class="player-mini-stat"><b>${escapeHtml(p.stats.assists)}</b><div class="muted">Asist</div></div>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderTransfersSection(el, q) {
+      const players = (window.PLAYERS_DB || []).map(normalizePlayer);
+      const rows = (state.items || [])
+        .filter(item => {
+          const tier = normalizeTier(item.tier);
+          if (state.tier !== "all" && tier !== state.tier) return false;
+          if (state.team !== "all" && item.team !== state.team && item.to !== state.team) return false;
+          if (q) {
+            const hay = normTr90(`${item.player || ""} ${item.player_tr || ""} ${item.from || ""} ${item.to || ""} ${item.team || ""}`);
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .map(item => {
+          const title = item.player_tr || item.player || item.title || "Transfer";
+          const tier = normalizeTier(item.tier);
+          const chance = calcChance90({ title, tier });
+          const matchedPlayer = players.find(p => normTr90(title).includes(normTr90(p.name)) || (p.aliases || []).some(a => normTr90(title).includes(normTr90(a))));
+          const targetClubs = matchedPlayer?.targets?.length
+            ? matchedPlayer.targets.map(t => `${t.club} (%${t.chance})`)
+            : [`${item.to || "Hedef Kulüp"} (%${chance})`];
+          return { item, title, tier, chance, targetClubs };
+        });
+
+      if (!rows.length) {
+        el.innerHTML = `<div class="card"><div class="muted">Transfer ihtimali kaydı bulunamadı.</div></div>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="section-title"><span>Hangi Oyuncuyu Kim İstiyor?</span><span>${rows.length} dosya</span></div>
+        ${rows.map(({ item, title, tier, chance, targetClubs }) => `
+          <article class="card">
+            <div class="card-top">
+              <span class="tag ${tier}">${escapeHtml(TIERS[tier] || tier)}</span>
+              <span class="chance-badge">%${chance} İhtimal</span>
+            </div>
+            <div class="player">${escapeHtml(title)}</div>
+            <div class="muted">Mevcut: ${escapeHtml(item.from || "Kulüp")} • Hedef: ${escapeHtml(item.to || "Genel")}</div>
+            <div class="prob-track"><div class="prob-fill" style="width:${chance}%"></div></div>
+            <div class="target-list">
+              ${targetClubs.map(tc => `<span class="target-pill">${escapeHtml(tc)}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <button class="action-btn primary" type="button" data-id="${encodeURIComponent(String(item.id))}" onclick="openNewsDetailById(decodeURIComponent(this.dataset.id))">Özet & Kart</button>
+              ${item.url ? `<a class="action-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Habere Git</a>` : ""}
+            </div>
+          </article>
+        `).join("")}
+      `;
+    }
+
     function render() {
       try {
         renderChips();
         updatePlayerBadge();
+        syncDrawerActive();
         const el = document.getElementById("content");
         if (!el) return;
+        const q = normTr90(document.getElementById("searchInput")?.value || "");
 
         if (state.tab === "teams") {
           el.innerHTML = `<div class="team-grid">${TEAMS.map((t, idx) => {
@@ -914,7 +1299,9 @@
           return;
         }
 
-        const q = normTr90(document.getElementById("searchInput")?.value || "");
+        if (state.tab === "players") { renderPlayersSection(el, q); return; }
+        if (state.tab === "transfers") { renderTransfersSection(el, q); return; }
+
         const list = (state.items || []).filter(item => {
           const tier = normalizeTier(item.tier);
           const cat = item.category || inferCategory(item);
@@ -958,7 +1345,7 @@
                 <span>Kaynak: ${escapeHtml(item.source || "90+SPORT")}</span>
               </div>
               <div class="card-actions">
-                <button class="action-btn primary" type="button" data-id="${encodeURIComponent(sid)}" onclick="openNewsDetailById(decodeURIComponent(this.dataset.id))">Detay & Kart</button>
+                <button class="action-btn primary" type="button" data-id="${encodeURIComponent(sid)}" onclick="openNewsDetailById(decodeURIComponent(this.dataset.id))">Özet & Detay</button>
                 <button class="action-btn ${isSaved ? "active" : ""}" type="button" data-id="${encodeURIComponent(sid)}" onclick="toggleSave(decodeURIComponent(this.dataset.id))">${isSaved ? "Kaydedildi" : "Kaydet"}</button>
               </div>
             </article>
