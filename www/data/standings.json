@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-28T19:09:54.975Z",
+  "updatedAt": "2026-12-28T21:55:21.840Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -3352,6 +3352,338 @@
           "points": 8,
           "form": []
         }
+      ],
+      "scorers": [
+        {
+          "name": "Esteban Lepaul",
+          "nationality": "France",
+          "birth": "2000-04-18",
+          "team": "Stade Rennais",
+          "crest": "https://crests.football-data.org/529.png",
+          "played": 11,
+          "goals": 12,
+          "assists": 2,
+          "penalties": 5
+        },
+        {
+          "name": "Amine Gouiri",
+          "nationality": "Algeria",
+          "birth": "2000-02-16",
+          "team": "Marseille",
+          "crest": "https://crests.football-data.org/516.png",
+          "played": 14,
+          "goals": 11,
+          "assists": 4,
+          "penalties": 2
+        },
+        {
+          "name": "Lassine Sinayoko",
+          "nationality": "Mali",
+          "birth": "1999-12-08",
+          "team": "Paris FC",
+          "crest": "https://crests.football-data.org/1045.png",
+          "played": 14,
+          "goals": 9,
+          "assists": 5,
+          "penalties": 3
+        },
+        {
+          "name": "Sepe Elye Wahi",
+          "nationality": "Ivory Coast",
+          "birth": "2003-01-02",
+          "team": "Nice",
+          "crest": "https://crests.football-data.org/522.png",
+          "played": 13,
+          "goals": 9,
+          "assists": 2,
+          "penalties": 2
+        },
+        {
+          "name": "Cameron Archer",
+          "nationality": "England",
+          "birth": "2001-07-21",
+          "team": "Auxerre",
+          "crest": "https://crests.football-data.org/519.png",
+          "played": 12,
+          "goals": 7,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Boulaye Dia",
+          "nationality": "Senegal",
+          "birth": "1996-11-16",
+          "team": "Stade Rennais",
+          "crest": "https://crests.football-data.org/529.png",
+          "played": 12,
+          "goals": 7,
+          "assists": 0,
+          "penalties": 1
+        },
+        {
+          "name": "Louis Mafouta",
+          "nationality": "Central African Republic",
+          "birth": "1994-07-02",
+          "team": "Le Mans",
+          "crest": "https://crests.football-data.org/535.png",
+          "played": 14,
+          "goals": 6,
+          "assists": 0,
+          "penalties": 1
+        },
+        {
+          "name": "Ferrán Torres",
+          "nationality": "Spain",
+          "birth": "2000-02-29",
+          "team": "PSG",
+          "crest": "https://crests.football-data.org/524.png",
+          "played": 14,
+          "goals": 6,
+          "assists": 2,
+          "penalties": 0
+        },
+        {
+          "name": "Amine El Ouazzani",
+          "nationality": "France",
+          "birth": "2001-07-15",
+          "team": "Angers SCO",
+          "crest": "https://crests.football-data.org/532.png",
+          "played": 12,
+          "goals": 6,
+          "assists": 1,
+          "penalties": 1
+        },
+        {
+          "name": "Ludovic Ajorque",
+          "nationality": "France",
+          "birth": "1994-02-25",
+          "team": "Brest",
+          "crest": "https://crests.football-data.org/512.png",
+          "played": 14,
+          "goals": 6,
+          "assists": 2,
+          "penalties": 1
+        },
+        {
+          "name": "Casper Tengstedt",
+          "nationality": "Denmark",
+          "birth": "2000-06-01",
+          "team": "Toulouse",
+          "crest": "https://crests.football-data.org/511.png",
+          "played": 12,
+          "goals": 6,
+          "assists": 2,
+          "penalties": 3
+        },
+        {
+          "name": "Abdallah Sima",
+          "nationality": "Senegal",
+          "birth": "2001-06-17",
+          "team": "RC Lens",
+          "crest": "https://crests.football-data.org/546.png",
+          "played": 9,
+          "goals": 6,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Josh Maja",
+          "nationality": "Nigeria",
+          "birth": "1998-12-27",
+          "team": "Le Havre",
+          "crest": "https://crests.football-data.org/533.png",
+          "played": 14,
+          "goals": 6,
+          "assists": 0,
+          "penalties": 1
+        },
+        {
+          "name": "Florian Thauvin",
+          "nationality": "France",
+          "birth": "1993-01-26",
+          "team": "RC Lens",
+          "crest": "https://crests.football-data.org/546.png",
+          "played": 14,
+          "goals": 5,
+          "assists": 10,
+          "penalties": 3
+        },
+        {
+          "name": "Kamory Doumbia",
+          "nationality": "Mali",
+          "birth": "2003-02-18",
+          "team": "Brest",
+          "crest": "https://crests.football-data.org/512.png",
+          "played": 13,
+          "goals": 4,
+          "assists": 3,
+          "penalties": 1
+        },
+        {
+          "name": "Sebastian Szymański",
+          "nationality": "Poland",
+          "birth": "1999-05-10",
+          "team": "Stade Rennais",
+          "crest": "https://crests.football-data.org/529.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 2,
+          "penalties": 0
+        },
+        {
+          "name": "Gessime Yassine",
+          "nationality": "France",
+          "birth": "2005-11-22",
+          "team": "Strasbourg",
+          "crest": "https://crests.football-data.org/576.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 4,
+          "penalties": 0
+        },
+        {
+          "name": "Paris Brunner",
+          "nationality": "Germany",
+          "birth": "2006-02-15",
+          "team": "Monaco",
+          "crest": "https://crests.football-data.org/548.png",
+          "played": 9,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Ayase Ueda",
+          "nationality": "Japan",
+          "birth": "1998-08-28",
+          "team": "Lille",
+          "crest": "https://crests.football-data.org/521.png",
+          "played": 8,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 1
+        },
+        {
+          "name": "Ernest Nuamah",
+          "nationality": "Ghana",
+          "birth": "2003-11-01",
+          "team": "Olympique Lyon",
+          "crest": "https://crests.football-data.org/523.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Thomas Jørgensen",
+          "nationality": "Denmark",
+          "birth": "2005-09-30",
+          "team": "Toulouse",
+          "crest": "https://crests.football-data.org/511.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Matthis Abline",
+          "nationality": "France",
+          "birth": "2003-03-28",
+          "team": "Monaco",
+          "crest": "https://crests.football-data.org/548.png",
+          "played": 13,
+          "goals": 4,
+          "assists": 2,
+          "penalties": 0
+        },
+        {
+          "name": "Jonathan Clauss",
+          "nationality": "France",
+          "birth": "1992-09-25",
+          "team": "Nice",
+          "crest": "https://crests.football-data.org/522.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 4,
+          "penalties": 0
+        },
+        {
+          "name": "Igor Paixão",
+          "nationality": "Brazil",
+          "birth": "2000-06-28",
+          "team": "Marseille",
+          "crest": "https://crests.football-data.org/516.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 1,
+          "penalties": 1
+        },
+        {
+          "name": "Senny Mayulu",
+          "nationality": "France",
+          "birth": "2006-05-17",
+          "team": "PSG",
+          "crest": "https://crests.football-data.org/524.png",
+          "played": 9,
+          "goals": 4,
+          "assists": 2,
+          "penalties": 1
+        },
+        {
+          "name": "Folarin Balogun",
+          "nationality": "USA",
+          "birth": "2001-07-03",
+          "team": "Monaco",
+          "crest": "https://crests.football-data.org/548.png",
+          "played": 11,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Daniel Namaso",
+          "nationality": "Cameroon",
+          "birth": "2000-08-28",
+          "team": "Auxerre",
+          "crest": "https://crests.football-data.org/519.png",
+          "played": 11,
+          "goals": 3,
+          "assists": 2,
+          "penalties": 1
+        },
+        {
+          "name": "Olivier Giroud",
+          "nationality": "France",
+          "birth": "1986-09-30",
+          "team": "Lille",
+          "crest": "https://crests.football-data.org/521.png",
+          "played": 14,
+          "goals": 3,
+          "assists": 2,
+          "penalties": 1
+        },
+        {
+          "name": "Marquinhos",
+          "nationality": "Brazil",
+          "birth": "1994-05-14",
+          "team": "PSG",
+          "crest": "https://crests.football-data.org/524.png",
+          "played": 10,
+          "goals": 3,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Jacen Russell-Rowe",
+          "nationality": "Canada",
+          "birth": "2002-09-13",
+          "team": "Toulouse",
+          "crest": "https://crests.football-data.org/511.png",
+          "played": 14,
+          "goals": 3,
+          "assists": 0,
+          "penalties": 0
+        }
       ]
     },
     "CL": {
@@ -4277,10 +4609,5 @@
       ]
     }
   },
-  "errors": [
-    {
-      "code": "FL1",
-      "error": "FL1 oyuncu verisi HTTP 500"
-    }
-  ]
+  "errors": []
 }
