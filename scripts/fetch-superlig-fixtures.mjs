@@ -32,4 +32,13 @@ const matches = events.map((e) => {
   const status = completed ? "FINISHED" : state === "in" ? "IN_PLAY" : name === "STATUS_POSTPONED" ? "POSTPONED" : "SCHEDULED";
   const goals = (c) => (status === "FINISHED" || status === "IN_PLAY" ? Number(c.score) : null);
   return { id: "espn-" + e.id, utcDate: e.date, status, matchday: null, stage: null,
-    homeTeam: team(home),
+    homeTeam: team(home), awayTeam: team(away),
+    score: { home: goals(home), away: goals(away), halfTimeHome: null, halfTimeAway: null } };
+});
+if (!matches.length) throw new Error("ESPN maç döndürmedi");
+
+const data = JSON.parse(await fs.readFile(OUT, "utf8"));
+const { TSL: _, ...others } = data.leagues;
+data.leagues = { TSL: { code: "TSL", name: "Süper Lig", emblem: null, matches }, ...others };
+await fs.writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
+console.log("Süper Lig:", matches.length, "maç");
