@@ -98,6 +98,23 @@ async function main() {
     try {
       leagues[comp.code] = await fetchCompetitionStandings(baseUrl, comp);
       console.log(`OK: ${comp.code} (${leagues[comp.code].table.length} takım)`);
+      await sleep(15000);
+      const res = await fetch(`${baseUrl}/competitions/${comp.code}/scorers?limit=30`, {
+        headers: { "X-Auth-Token": token }
+      });
+      if (!res.ok) throw new Error(`${comp.code} oyuncu verisi HTTP ${res.status}`);
+      const json = await res.json();
+      leagues[comp.code].scorers = (json.scorers || []).map((x) => ({
+        name: x.player?.name || "-",
+        nationality: x.player?.nationality || "",
+        birth: x.player?.dateOfBirth || "",
+        team: x.team?.shortName || x.team?.name || "",
+        crest: x.team?.crest || "",
+        played: x.playedMatches ?? null,
+        goals: x.goals ?? 0,
+        assists: x.assists ?? 0,
+        penalties: x.penalties ?? 0
+      }));
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       errors.push({ code: comp.code, error: msg });
@@ -105,7 +122,7 @@ async function main() {
     }
 
     if (i < enabledComps.length - 1) {
-      await sleep(intervalMs);
+      await sleep(15000);
     }
   }
 
