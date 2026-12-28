@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-28T13:25:27.433Z",
+  "updatedAt": "2026-12-28T13:44:13.399Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -2083,6 +2083,338 @@
           "goalDifference": -18,
           "points": 11,
           "form": []
+        }
+      ],
+      "scorers": [
+        {
+          "name": "Donyell Malen",
+          "nationality": "Netherlands",
+          "birth": "1999-01-19",
+          "team": "Roma",
+          "crest": "https://crests.football-data.org/100.png",
+          "played": 15,
+          "goals": 14,
+          "assists": 3,
+          "penalties": 0
+        },
+        {
+          "name": "Gustavo Varela",
+          "nationality": "Portugal",
+          "birth": "2005-01-30",
+          "team": "Monza",
+          "crest": "https://crests.football-data.org/5911.png",
+          "played": 15,
+          "goals": 13,
+          "assists": 1,
+          "penalties": 3
+        },
+        {
+          "name": "Nikola Krstović",
+          "nationality": "Montenegro",
+          "birth": "2000-04-05",
+          "team": "Atalanta",
+          "crest": "https://crests.football-data.org/102.png",
+          "played": 16,
+          "goals": 11,
+          "assists": 2,
+          "penalties": 0
+        },
+        {
+          "name": "Marcus Thuram-Ulien",
+          "nationality": "France",
+          "birth": "1997-08-06",
+          "team": "Inter",
+          "crest": "https://crests.football-data.org/108.png",
+          "played": 16,
+          "goals": 10,
+          "assists": 3,
+          "penalties": 0
+        },
+        {
+          "name": "Francesco Esposito",
+          "nationality": "Italy",
+          "birth": "2005-06-28",
+          "team": "Inter",
+          "crest": "https://crests.football-data.org/108.png",
+          "played": 16,
+          "goals": 9,
+          "assists": 2,
+          "penalties": 0
+        },
+        {
+          "name": "Antonio Raimondo",
+          "nationality": "Italy",
+          "birth": "2004-03-18",
+          "team": "Frosinone",
+          "crest": "https://crests.football-data.org/470.png",
+          "played": 14,
+          "goals": 9,
+          "assists": 0,
+          "penalties": 1
+        },
+        {
+          "name": "Anastasios Douvikas",
+          "nationality": "Greece",
+          "birth": "1999-08-02",
+          "team": "Como 1907",
+          "crest": "https://crests.football-data.org/7397.png",
+          "played": 16,
+          "goals": 7,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Mateo Pellegrino",
+          "nationality": "Argentina",
+          "birth": "2001-10-22",
+          "team": "Fiorentina",
+          "crest": "https://crests.football-data.org/99.png",
+          "played": 16,
+          "goals": 7,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Lautaro Martínez",
+          "nationality": "Argentina",
+          "birth": "1997-08-22",
+          "team": "Inter",
+          "crest": "https://crests.football-data.org/108.png",
+          "played": 11,
+          "goals": 7,
+          "assists": 5,
+          "penalties": 0
+        },
+        {
+          "name": "Tijjani Noslin",
+          "nationality": "Netherlands",
+          "birth": "1999-07-07",
+          "team": "Lazio",
+          "crest": "https://crests.football-data.org/110.png",
+          "played": 16,
+          "goals": 7,
+          "assists": 5,
+          "penalties": 0
+        },
+        {
+          "name": "Christian Pulisic",
+          "nationality": "USA",
+          "birth": "1998-09-18",
+          "team": "Milan",
+          "crest": "https://crests.football-data.org/98.png",
+          "played": 16,
+          "goals": 7,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Alphadjo Cisse",
+          "nationality": "Italy",
+          "birth": "2006-10-22",
+          "team": "Milan",
+          "crest": "https://crests.football-data.org/98.png",
+          "played": 16,
+          "goals": 6,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Adrien Rabiot",
+          "nationality": "France",
+          "birth": "1995-04-03",
+          "team": "Milan",
+          "crest": "https://crests.football-data.org/98.png",
+          "played": 12,
+          "goals": 6,
+          "assists": 6,
+          "penalties": 0
+        },
+        {
+          "name": "Che Adams",
+          "nationality": "Scotland",
+          "birth": "1996-07-13",
+          "team": "Torino",
+          "crest": "https://crests.football-data.org/586.png",
+          "played": 14,
+          "goals": 6,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Davide Frattesi",
+          "nationality": "Italy",
+          "birth": "1999-09-22",
+          "team": "Lazio",
+          "crest": "https://crests.football-data.org/110.png",
+          "played": 16,
+          "goals": 6,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Milutin Osmajić",
+          "nationality": "Montenegro",
+          "birth": "1999-07-25",
+          "team": "Genoa",
+          "crest": "https://crests.football-data.org/107.png",
+          "played": 15,
+          "goals": 6,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Gustav Isaksen",
+          "nationality": "Denmark",
+          "birth": "2001-04-19",
+          "team": "Lazio",
+          "crest": "https://crests.football-data.org/110.png",
+          "played": 16,
+          "goals": 6,
+          "assists": 4,
+          "penalties": 0
+        },
+        {
+          "name": "Matias Soule",
+          "nationality": "Argentina",
+          "birth": "2003-04-15",
+          "team": "Roma",
+          "crest": "https://crests.football-data.org/100.png",
+          "played": 16,
+          "goals": 5,
+          "assists": 3,
+          "penalties": 0
+        },
+        {
+          "name": "Rodrigo Mora",
+          "nationality": "Portugal",
+          "birth": "2007-05-05",
+          "team": "Roma",
+          "crest": "https://crests.football-data.org/100.png",
+          "played": 16,
+          "goals": 5,
+          "assists": 1,
+          "penalties": 0
+        },
+        {
+          "name": "Nico Paz",
+          "nationality": "Argentina",
+          "birth": "2004-09-08",
+          "team": "Como 1907",
+          "crest": "https://crests.football-data.org/7397.png",
+          "played": 16,
+          "goals": 5,
+          "assists": 5,
+          "penalties": 0
+        },
+        {
+          "name": "Daniel Maldini",
+          "nationality": "Italy",
+          "birth": "2001-10-11",
+          "team": "Cagliari",
+          "crest": "https://crests.football-data.org/104.png",
+          "played": 16,
+          "goals": 5,
+          "assists": 1,
+          "penalties": 1
+        },
+        {
+          "name": "Mattia Zaccagni",
+          "nationality": "Italy",
+          "birth": "1995-06-16",
+          "team": "Lazio",
+          "crest": "https://crests.football-data.org/110.png",
+          "played": 14,
+          "goals": 5,
+          "assists": 7,
+          "penalties": 2
+        },
+        {
+          "name": "Giacomo Calò",
+          "nationality": "Italy",
+          "birth": "1997-02-05",
+          "team": "Frosinone",
+          "crest": "https://crests.football-data.org/470.png",
+          "played": 16,
+          "goals": 5,
+          "assists": 2,
+          "penalties": 1
+        },
+        {
+          "name": "Scott McTominay",
+          "nationality": "Scotland",
+          "birth": "1996-12-08",
+          "team": "Napoli",
+          "crest": "https://crests.football-data.org/113.png",
+          "played": 13,
+          "goals": 5,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Nick Woltemade",
+          "nationality": "Germany",
+          "birth": "2002-02-14",
+          "team": "Juventus",
+          "crest": "https://crests.football-data.org/109.png",
+          "played": 14,
+          "goals": 5,
+          "assists": 1,
+          "penalties": 1
+        },
+        {
+          "name": "Kevin De Bruyne",
+          "nationality": "Belgium",
+          "birth": "1991-06-28",
+          "team": "Napoli",
+          "crest": "https://crests.football-data.org/113.png",
+          "played": 13,
+          "goals": 4,
+          "assists": 2,
+          "penalties": 1
+        },
+        {
+          "name": "Rasmus Højlund",
+          "nationality": "Denmark",
+          "birth": "2003-02-04",
+          "team": "Napoli",
+          "crest": "https://crests.football-data.org/113.png",
+          "played": 15,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Franco Mastantuono",
+          "nationality": "Argentina",
+          "birth": "2007-08-14",
+          "team": "Fiorentina",
+          "crest": "https://crests.football-data.org/99.png",
+          "played": 16,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 0
+        },
+        {
+          "name": "Diego Moreira",
+          "nationality": "Belgium",
+          "birth": "2004-08-06",
+          "team": "Milan",
+          "crest": "https://crests.football-data.org/98.png",
+          "played": 14,
+          "goals": 4,
+          "assists": 4,
+          "penalties": 0
+        },
+        {
+          "name": "Jacobo Ramón",
+          "nationality": "Spain",
+          "birth": "2005-06-06",
+          "team": "Como 1907",
+          "crest": "https://crests.football-data.org/7397.png",
+          "played": 16,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 0
         }
       ]
     },
@@ -4277,10 +4609,5 @@
       ]
     }
   },
-  "errors": [
-    {
-      "code": "SA",
-      "error": "SA oyuncu verisi HTTP 500"
-    }
-  ]
+  "errors": []
 }
