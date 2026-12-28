@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
+  <meta name="theme-color" content="#090d12" />
   <title>90+SPORT</title>
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #121822;
-      --surface-2: #182130;
-      --border: #253247;
-      --text: #eef2f7;
-      --muted: #93a2b8;
+      --bg: #090d12;
+      --surface: #111824;
+      --surface-2: #182233;
+      --border: #26354d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #22c55e;
       --live: #ef4444;
       --warn: #f59e0b;
@@ -23,460 +23,397 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 76px;
+      padding-bottom: 84px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 15, 20, 0.92);
+      background: rgba(9, 13, 18, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand span {
-      background: var(--accent);
-      color: #06210f;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-weight: 900;
-    }
-    .updated {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-weight: 900; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .badge { background: var(--accent); color: #052e16; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 900; }
+    .status-pill { font-size: 11px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; margin-top: 10px; }
     select, input {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 9px 10px;
       font-size: 13px;
-      outline: none;
     }
-    select { flex: 0 0 auto; max-width: 46%; }
-    input { flex: 1 1 auto; min-width: 0; }
-    main { padding: 12px 14px; max-width: 780px; margin: 0 auto; }
-    .league-title {
+    select { max-width: 44%; }
+    input { flex: 1; min-width: 0; }
+    main { max-width: 820px; margin: 0 auto; padding: 12px 14px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 14px 0 8px;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 14px 0 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
-    .league-title img { width: 18px; height: 18px; object-fit: contain; }
-    .match-card {
+    .section-title img { width: 18px; height: 18px; object-fit: contain; }
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 12px;
       margin-bottom: 8px;
+    }
+    .match-card {
       display: grid;
-      grid-template-columns: 64px 1fr 64px;
-      align-items: center;
+      grid-template-columns: 62px 1fr 56px;
       gap: 8px;
+      align-items: center;
       cursor: pointer;
     }
     .match-card:active { background: var(--surface-2); }
-    .status-col {
-      font-size: 11px;
-      color: var(--muted);
-      text-align: left;
-      line-height: 1.3;
-    }
-    .status-live { color: var(--live); font-weight: 800; }
-    .status-ft { color: var(--accent); font-weight: 700; }
+    .time-col { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .live { color: var(--live); font-weight: 900; }
+    .ft { color: var(--accent); font-weight: 800; }
     .teams { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .team-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .team-row img { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
-    .team-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .score-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-    .table-wrap {
+    .team { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .team img { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
+    .team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .scores { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      overflow-x: auto;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
-    th { color: var(--muted); font-size: 11px; background: var(--surface-2); }
-    td.team-cell { text-align: left; display: flex; align-items: center; gap: 7px; max-width: 210px; overflow: hidden; }
-    td.team-cell span { overflow: hidden; text-overflow: ellipsis; }
-    td.pts { font-weight: 800; color: var(--accent); }
-    .empty {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: flex-end;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-radius: 18px 18px 0 0;
-      padding: 18px 16px 28px;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .close-btn {
-      background: var(--surface-2);
+      padding: 14px 12px;
+      text-align: left;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 13px;
-    }
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .detail-score { font-size: 28px; font-weight: 900; }
-    .meta-list { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
-    nav.bottom {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(11, 15, 20, 0.96);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      z-index: 30;
-    }
-    nav.bottom button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      padding: 13px 8px;
-      font-size: 13px;
-      font-weight: 700;
       cursor: pointer;
     }
-    nav.bottom button.active {
-      color: var(--accent);
-      box-shadow: inset 0 -2px 0 var(--accent);
+    .cat-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .cat-card small { color: var(--muted); font-size: 12px; }
+    .rumor-top { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--warn); font-weight: 800; margin-bottom: 6px; }
+    .rumor-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .rumor-sub { font-size: 12px; color: var(--muted); }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+    th { background: var(--surface-2); color: var(--muted); font-size: 11px; }
+    .pts { color: var(--accent); font-weight: 900; }
+    .diag { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: flex-end; z-index: 50;
     }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 820px; margin: 0 auto;
+      background: var(--surface); border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0; padding: 18px 16px 28px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 12px; }
+    nav.bottom {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(9, 13, 18, 0.97); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30;
+    }
+    nav.bottom button {
+      background: none; border: none; color: var(--muted);
+      padding: 11px 4px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    nav.bottom button.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
   </style>
 </head>
 <body>
   <header>
     <div class="topbar">
-      <div class="brand">90+SPORT <span>LIVE</span></div>
-      <div class="updated" id="updatedAt">Yükleniyor...</div>
+      <div class="brand">90+SPORT <span class="badge">PRO</span></div>
+      <div class="status-pill" id="metaStatus">Yükleniyor...</div>
     </div>
-    <div class="filters">
-      <select id="leagueFilter">
-        <option value="ALL">Tüm Ligler</option>
-      </select>
-      <input id="searchInput" type="search" placeholder="Takım ara..." />
+    <div class="controls">
+      <select id="leagueSelect"><option value="ALL">Tüm Ligler</option></select>
+      <input id="searchBox" type="search" placeholder="Takım / oyuncu ara..." />
     </div>
   </header>
 
-  <main id="content"></main>
+  <main id="app"></main>
 
-  <div class="modal-backdrop" id="detailModal">
+  <div class="modal-bg" id="modal">
     <div class="modal">
       <div class="modal-head">
-        <strong id="detailLeague">Maç Detayı</strong>
-        <button class="close-btn" id="closeModal">Kapat</button>
+        <strong id="modalTitle">Detay</strong>
+        <button class="btn" id="modalClose">Kapat</button>
       </div>
-      <div class="detail-grid">
-        <div>
-          <div id="detailHomeName" style="font-weight:700;"></div>
-        </div>
-        <div class="detail-score" id="detailScore">-</div>
-        <div>
-          <div id="detailAwayName" style="font-weight:700;"></div>
-        </div>
-      </div>
-      <div class="meta-list" id="detailMeta"></div>
+      <div id="modalBody" class="diag"></div>
     </div>
   </div>
 
   <nav class="bottom">
-    <button id="tabMatches" class="active">Maçlar / Fikstür</button>
-    <button id="tabStandings">Puan Durumu</button>
+    <button data-tab="matches" class="active">Maçlar</button>
+    <button data-tab="standings">Puan</button>
+    <button data-tab="categories">Kategoriler</button>
+    <button data-tab="transfers">Transfer</button>
   </nav>
 
   <script>
     const state = {
       tab: "matches",
+      filter: "ALL",
       league: "ALL",
-      query: "",
-      matchesData: null,
-      standingsData: null
+      q: "",
+      matches: null,
+      standings: null,
+      transfers: null,
+      errors: []
     };
 
     const $ = (id) => document.getElementById(id);
 
-    function formatStatus(status, utcDate) {
-      if (status === "FINISHED" || status === "FT") return { text: "MS", cls: "status-ft" };
-      if (status === "IN_PLAY" || status === "PAUSED" || status === "LIVE") return { text: "CANLI", cls: "status-live" };
-      if (!utcDate) return { text: status || "-", cls: "" };
-      const d = new Date(utcDate);
-      if (Number.isNaN(d.getTime())) return { text: status || "-", cls: "" };
-      const day = d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" });
-      const time = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-      return { text: `${day}\n${time}`, cls: "" };
+    const FALLBACK_TRANSFERS = [
+      { player: "Transfer Akışı Hazırlanıyor", from: "Kaynak", to: "90+SPORT", fee: "Yakında", status: "Söylenti", note: "www/data/transfers.json eklendiğinde otomatik canlı akışa geçer." },
+      { player: "Süper Lig & Avrupa Piyasası", from: "Kulüpler", to: "Kısa Liste", fee: "Takip", status: "Gündem", note: "Favori lig ve takımlarını Kategoriler sekmesinden filtreleyebilirsin." }
+    ];
+
+    async function fetchJson(url) {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+      return res.json();
     }
 
-    function openDetail(leagueName, m) {
-      $("detailLeague").textContent = leagueName || "Maç Detayı";
-      $("detailHomeName").textContent = m.homeTeam?.name || "Ev Sahibi";
-      $("detailAwayName").textContent = m.awayTeam?.name || "Deplasman";
-      const h = m.score?.home;
-      const a = m.score?.away;
-      $("detailScore").textContent = (h ?? "-") + " - " + (a ?? "-");
-      const htH = m.score?.halfTimeHome;
-      const htA = m.score?.halfTimeAway;
-      const dt = m.utcDate ? new Date(m.utcDate).toLocaleString("tr-TR") : "-";
-      $("detailMeta").innerHTML = `
-        <div>Durum: <strong>${m.status || "-"}</strong></div>
-        <div>İlk Yarı: <strong>${htH != null && htA != null ? `${htH} - ${htA}` : "-"}</strong></div>
-        <div>Hafta: <strong>${m.matchday ?? "-"}</strong></div>
-        <div>Tarih / Saat: <strong>${dt}</strong></div>
-      `;
-      $("detailModal").classList.add("open");
+    function normalizeLeagues(data) {
+      if (!data) return [];
+      if (Array.isArray(data.leagues)) return data.leagues;
+      if (data.leagues && typeof data.leagues === "object") {
+        return Object.entries(data.leagues).map(([code, v]) => ({ code, ...v }));
+      }
+      return [];
     }
 
-    async function loadData() {
-      const [mRes, sRes] = await Promise.allSettled([
-        fetch("./data/matches.json", { cache: "no-store" }),
-        fetch("./data/standings.json", { cache: "no-store" })
+    async function init() {
+      const results = await Promise.allSettled([
+        fetchJson("./data/matches.json"),
+        fetchJson("./data/standings.json"),
+        fetchJson("./data/transfers.json")
       ]);
+      if (results[0].status === "fulfilled") state.matches = results[0].value;
+      else state.errors.push(results[0].reason.message);
 
-      if (mRes.status === "fulfilled" && mRes.value.ok) {
-        state.matchesData = await mRes.value.json();
-      }
-      if (sRes.status === "fulfilled" && sRes.value.ok) {
-        state.standingsData = await sRes.value.json();
-      }
+      if (results[1].status === "fulfilled") state.standings = results[1].value;
+      else state.errors.push(results[1].reason.message);
 
-      const stamp = state.matchesData?.updatedAt || state.standingsData?.updatedAt;
-      $("updatedAt").textContent = stamp
+      if (results[2].status === "fulfilled") state.transfers = results[2].value;
+
+      const stamp = state.matches?.updatedAt || state.standings?.updatedAt;
+      $("metaStatus").textContent = stamp
         ? "Güncel: " + new Date(stamp).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-        : "Veri bekleniyor";
+        : "Veri kontrolü";
 
-      populateLeagues();
+      buildLeagueSelect();
       render();
     }
 
-    function populateLeagues() {
-      const select = $("leagueFilter");
-      const prev = state.league;
-      const codes = new Set();
-      const names = new Map();
-
-      const mLeagues = state.matchesData?.leagues || {};
-      const sLeagues = state.standingsData?.leagues || {};
-
-      for (const [code, obj] of Object.entries(mLeagues)) {
-        codes.add(code);
-        names.set(code, obj?.name || code);
+    function buildLeagueSelect() {
+      const map = new Map();
+      for (const l of [...normalizeLeagues(state.matches), ...normalizeLeagues(state.standings)]) {
+        if (l.code) map.set(l.code, l.name || l.code);
       }
-      for (const [code, obj] of Object.entries(sLeagues)) {
-        codes.add(code);
-        if (!names.has(code)) names.set(code, obj?.name || code);
-      }
+      $("leagueSelect").innerHTML = `<option value="ALL">Tüm Ligler</option>` +
+        [...map.entries()].map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
+    }
 
-      select.innerHTML = `<option value="ALL">Tüm Ligler</option>` +
-        Array.from(codes).map((c) => `<option value="${c}">${names.get(c)}</option>`).join("");
-      select.value = codes.has(prev) ? prev : "ALL";
-      state.league = select.value;
+    function statusInfo(m) {
+      const s = m.status || "";
+      if (s === "FINISHED" || s === "FT") return { label: "MS", cls: "ft" };
+      if (s === "IN_PLAY" || s === "PAUSED" || s === "LIVE") return { label: "CANLI", cls: "live" };
+      if (!m.utcDate) return { label: s || "-", cls: "" };
+      const d = new Date(m.utcDate);
+      return {
+        label: Number.isNaN(d.getTime()) ? s : `${d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" })}\n${d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`,
+        cls: ""
+      };
     }
 
     function renderMatches() {
-      const leagues = state.matchesData?.leagues || {};
-      const q = state.query.trim().toLowerCase();
-      let html = "";
-
-      for (const [code, league] of Object.entries(leagues)) {
-        if (state.league !== "ALL" && state.league !== code) continue;
-        const matches = (league?.matches || []).filter((m) => {
-          if (!q) return true;
-          const h = (m.homeTeam?.name || "").toLowerCase();
-          const a = (m.awayTeam?.name || "").toLowerCase();
-          return h.includes(q) || a.includes(q);
-        });
-        if (!matches.length) continue;
-
-        html += `<div class="league-title">
-          ${league.emblem ? `<img src="${league.emblem}" alt="" />` : ""}
-          <span>${league.name || code}</span>
+      const leagues = normalizeLeagues(state.matches);
+      const q = state.q.trim().toLowerCase();
+      let html = `
+        <div class="chips">
+          ${["ALL", "LIVE", "FINISHED", "SCHEDULED"].map((f) => {
+            const labels = { ALL: "Tümü", LIVE: "Canlı", FINISHED: "Biten", SCHEDULED: "Fikstür" };
+            return `<button class="chip ${state.filter === f ? "active" : ""}" data-filter="${f}">${labels[f]}</button>`;
+          }).join("")}
         </div>`;
 
-        for (const m of matches) {
-          const st = formatStatus(m.status, m.utcDate);
-          const hScore = m.score?.home ?? "-";
-          const aScore = m.score?.away ?? "-";
+      let count = 0;
+      for (const l of leagues) {
+        if (state.league !== "ALL" && l.code !== state.league) continue;
+        const list = (l.matches || []).filter((m) => {
+          const st = m.status || "";
+          if (state.filter === "LIVE" && !["IN_PLAY", "PAUSED", "LIVE"].includes(st)) return false;
+          if (state.filter === "FINISHED" && !["FINISHED", "FT"].includes(st)) return false;
+          if (state.filter === "SCHEDULED" && ["IN_PLAY", "PAUSED", "LIVE", "FINISHED", "FT"].includes(st)) return false;
+          if (!q) return true;
+          return (m.homeTeam?.name || "").toLowerCase().includes(q) || (m.awayTeam?.name || "").toLowerCase().includes(q);
+        });
+        if (!list.length) continue;
+        count += list.length;
+        html += `<div class="section-title">${l.emblem ? `<img src="${l.emblem}" alt="" />` : ""}${l.name || l.code}</div>`;
+        for (const m of list) {
+          const info = statusInfo(m);
           html += `
-            <div class="match-card" data-code="${code}" data-id="${m.id}">
-              <div class="status-col ${st.cls}">${st.text.replace("\n", "<br>")}</div>
+            <div class="card match-card" data-league="${l.code}" data-id="${m.id}">
+              <div class="time-col ${info.cls}">${info.label.replace("\n", "<br>")}</div>
               <div class="teams">
-                <div class="team-row">
-                  ${m.homeTeam?.crest ? `<img src="${m.homeTeam.crest}" alt="" />` : ""}
-                  <span class="team-name">${m.homeTeam?.name || "-"}</span>
-                </div>
-                <div class="team-row">
-                  ${m.awayTeam?.crest ? `<img src="${m.awayTeam.crest}" alt="" />` : ""}
-                  <span class="team-name">${m.awayTeam?.name || "-"}</span>
-                </div>
+                <div class="team">${m.homeTeam?.crest ? `<img src="${m.homeTeam.crest}" alt="" />` : ""}<span>${m.homeTeam?.name || "-"}</span></div>
+                <div class="team">${m.awayTeam?.crest ? `<img src="${m.awayTeam.crest}" alt="" />` : ""}<span>${m.awayTeam?.name || "-"}</span></div>
               </div>
-              <div class="score-col">
-                <span>${hScore}</span>
-                <span>${aScore}</span>
-              </div>
+              <div class="scores"><span>${m.score?.home ?? "-"}</span><span>${m.score?.away ?? "-"}</span></div>
             </div>`;
         }
       }
 
-      $("content").innerHTML = html || `<div class="empty">Gösterilecek maç bulunamadı.</div>`;
+      if (!count) {
+        html += `<div class="card diag">
+          <strong>Bu filtrede maç görünmüyor.</strong><br>
+          ${state.errors.length ? "Hata: " + state.errors.join(" | ") : "matches.json içinde seçili tarih aralığında kayıt olmayabilir."}
+        </div>`;
+      }
+      $("app").innerHTML = html;
 
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.onclick = () => { state.filter = btn.dataset.filter; render(); };
+      });
       document.querySelectorAll(".match-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          const code = card.dataset.code;
-          const id = String(card.dataset.id);
-          const league = state.matchesData?.leagues?.[code];
-          const match = (league?.matches || []).find((x) => String(x.id) === id);
-          if (match) openDetail(league?.name || code, match);
-        });
+        card.onclick = () => {
+          const l = leagues.find((x) => x.code === card.dataset.league);
+          const m = (l?.matches || []).find((x) => String(x.id) === String(card.dataset.id));
+          if (!m) return;
+          $("modalTitle").textContent = l?.name || "Maç Detayı";
+          $("modalBody").innerHTML = `
+            <div style="font-size:20px;font-weight:900;margin-bottom:10px;">
+              ${m.homeTeam?.name || "-"} ${m.score?.home ?? "-"} - ${m.score?.away ?? "-"} ${m.awayTeam?.name || "-"}
+            </div>
+            <div>Durum: <strong>${m.status || "-"}</strong></div>
+            <div>İlk Yarı: <strong>${m.score?.halfTimeHome ?? "-"} - ${m.score?.halfTimeAway ?? "-"}</strong></div>
+            <div>Hafta: <strong>${m.matchday ?? "-"}</strong></div>
+            <div>Tarih: <strong>${m.utcDate ? new Date(m.utcDate).toLocaleString("tr-TR") : "-"}</strong></div>
+          `;
+          $("modal").classList.add("open");
+        };
       });
     }
 
     function renderStandings() {
-      const leagues = state.standingsData?.leagues || {};
-      const q = state.query.trim().toLowerCase();
+      const leagues = normalizeLeagues(state.standings);
+      const q = state.q.trim().toLowerCase();
       let html = "";
-
-      for (const [code, league] of Object.entries(leagues)) {
-        if (state.league !== "ALL" && state.league !== code) continue;
-        const rows = (league?.table || []).filter((r) =>
-          !q || (r.teamName || "").toLowerCase().includes(q)
-        );
+      for (const l of leagues) {
+        if (state.league !== "ALL" && l.code !== state.league) continue;
+        const rows = (l.table || []).filter((r) => !q || (r.teamName || "").toLowerCase().includes(q));
         if (!rows.length) continue;
-
-        html += `<div class="league-title">
-          ${league.emblem ? `<img src="${league.emblem}" alt="" />` : ""}
-          <span>${league.name || code}</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>#</th><th style="text-align:left;">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr>
-            </thead>
-            <tbody>
-              ${rows.map((r) => `
-                <tr>
-                  <td>${r.position}</td>
-                  <td class="team-cell">
-                    ${r.crest ? `<img src="${r.crest}" alt="" width="16" height="16" />` : ""}
-                    <span>${r.teamName}</span>
-                  </td>
-                  <td>${r.playedGames}</td>
-                  <td>${r.won}</td>
-                  <td>${r.draw}</td>
-                  <td>${r.lost}</td>
-                  <td>${r.goalDifference}</td>
-                  <td class="pts">${r.points}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>`;
+        html += `<div class="section-title">${l.emblem ? `<img src="${l.emblem}" alt="" />` : ""}${l.name || l.code}</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th style="text-align:left">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead>
+            <tbody>${rows.map((r) => `
+              <tr>
+                <td>${r.position}</td>
+                <td style="text-align:left">${r.teamName}</td>
+                <td>${r.playedGames}</td><td>${r.won}</td><td>${r.draw}</td><td>${r.lost}</td><td>${r.goalDifference}</td>
+                <td class="pts">${r.points}</td>
+              </tr>`).join("")}</tbody>
+          </table></div>`;
       }
+      $("app").innerHTML = html || `<div class="card diag">Puan durumu verisi bulunamadı.</div>`;
+    }
 
-      $("content").innerHTML = html || `<div class="empty">Puan durumu verisi bulunamadı.</div>`;
+    function renderCategories() {
+      const leagues = normalizeLeagues(state.matches);
+      const items = [
+        { title: "Canlı Maçlar", sub: "Anlık oynanan karşılaşmalar", action: () => { state.tab = "matches"; state.filter = "LIVE"; } },
+        { title: "Bugün / Fikstür", sub: "Yaklaşan maç takvimi", action: () => { state.tab = "matches"; state.filter = "SCHEDULED"; } },
+        { title: "Puan Tabloları", sub: "Lig sıralamaları", action: () => { state.tab = "standings"; } },
+        { title: "Transfer Söylentileri", sub: "Piyasa ve iddialar", action: () => { state.tab = "transfers"; } }
+      ];
+      let html = `<div class="section-title">Kategoriler</div><div class="cat-grid">`;
+      items.forEach((it, idx) => {
+        html += `<button class="cat-card" data-cat="${idx}"><strong>${it.title}</strong><small>${it.sub}</small></button>`;
+      });
+      html += `</div><div class="section-title">Ligler</div><div class="cat-grid">`;
+      for (const l of leagues) {
+        html += `<button class="cat-card" data-code="${l.code}"><strong>${l.name || l.code}</strong><small>${(l.matches || []).length} maç</small></button>`;
+      }
+      html += `</div>`;
+      $("app").innerHTML = html;
+
+      document.querySelectorAll("[data-cat]").forEach((el) => {
+        el.onclick = () => { items[Number(el.dataset.cat)].action(); syncNav(); render(); };
+      });
+      document.querySelectorAll("[data-code]").forEach((el) => {
+        el.onclick = () => {
+          state.league = el.dataset.code;
+          $("leagueSelect").value = state.league;
+          state.tab = "matches";
+          syncNav();
+          render();
+        };
+      });
+    }
+
+    function renderTransfers() {
+      const q = state.q.trim().toLowerCase();
+      const list = (Array.isArray(state.transfers?.items) ? state.transfers.items : FALLBACK_TRANSFERS)
+        .filter((t) => !q || JSON.stringify(t).toLowerCase().includes(q));
+
+      $("app").innerHTML = `<div class="section-title">Transfer Söylentileri</div>` + list.map((t) => `
+        <div class="card">
+          <div class="rumor-top"><span>${t.status || "Söylenti"}</span><span>${t.fee || ""}</span></div>
+          <div class="rumor-title">${t.player || "-"} (${t.from || "?"} → ${t.to || "?"})</div>
+          <div class="rumor-sub">${t.note || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function syncNav() {
+      document.querySelectorAll("nav.bottom button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === state.tab);
+      });
     }
 
     function render() {
       if (state.tab === "matches") renderMatches();
-      else renderStandings();
+      else if (state.tab === "standings") renderStandings();
+      else if (state.tab === "categories") renderCategories();
+      else renderTransfers();
     }
 
-    $("tabMatches").addEventListener("click", () => {
-      state.tab = "matches";
-      $("tabMatches").classList.add("active");
-      $("tabStandings").classList.remove("active");
-      render();
+    document.querySelectorAll("nav.bottom button").forEach((b) => {
+      b.onclick = () => { state.tab = b.dataset.tab; syncNav(); render(); };
     });
-    $("tabStandings").addEventListener("click", () => {
-      state.tab = "standings";
-      $("tabStandings").classList.add("active");
-      $("tabMatches").classList.remove("active");
-      render();
-    });
-    $("leagueFilter").addEventListener("change", (e) => {
-      state.league = e.target.value;
-      render();
-    });
-    $("searchInput").addEventListener("input", (e) => {
-      state.query = e.target.value;
-      render();
-    });
-    $("closeModal").addEventListener("click", () => $("detailModal").classList.remove("open"));
-    $("detailModal").addEventListener("click", (e) => {
-      if (e.target === $("detailModal")) $("detailModal").classList.remove("open");
-    });
+    $("leagueSelect").onchange = (e) => { state.league = e.target.value; render(); };
+    $("searchBox").oninput = (e) => { state.q = e.target.value; render(); };
+    $("modalClose").onclick = () => $("modal").classList.remove("open");
+    $("modal").onclick = (e) => { if (e.target === $("modal")) $("modal").classList.remove("open"); };
 
-    loadData().catch(() => {
-      $("content").innerHTML = `<div class="empty">Veriler okunamadı.</div>`;
-    });
+    init();
   </script>
 </body>
 </html>
