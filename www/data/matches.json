@@ -1,0 +1,35 @@
+{
+  "provider": "football-data.org",
+  "updatedAt": "2026-12-28T06:57:18.286Z",
+  "range": {
+    "dateFrom": "2026-12-21",
+    "dateTo": "2027-01-11"
+  },
+  "leagues": {},
+  "errors": [
+    {
+      "code": "PL",
+      "error": "PL HTTP 400: {\"message\":\"Your API token is invalid.\",\"errorCode\":400}"
+    },
+    {
+      "code": "PD",
+      "error": "PD HTTP 400: {\"message\":\"Your API token is invalid.\",\"errorCode\":400}"
+    },
+    {
+      "code": "SA",
+      "error": "SA HTTP 400: {\"message\":\"Your API token is invalid.\",\"errorCode\":400}"
+    },
+    {
+      "code": "BL1",
+      "error": "BL1 HTTP 400: {\"message\":\"Your API token is invalid.\",\"errorCode\":400}"
+    },
+    {
+      "code": "FL1",
+      "error": "FL1 HTTP 400: {\"message\":\"Your API token is invalid.\",\"errorCode\":400}"
+    },
+    {
+      "code": "CL",
+      "error": "CL HTTP 400: {\"message\":\"Your API token is invalid.\",\"errorCode\":400}"
+    }
+  ]
+}
