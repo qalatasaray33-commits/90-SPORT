@@ -1,0 +1,20 @@
+{
+  "provider": "football-data.org",
+  "baseUrl": "https://api.football-data.org/v4",
+  "rateLimitPerMinute": 10,
+  "competitions": [
+    { "code": "PL", "name": "Premier League", "country": "İngiltere", "enabled": true },
+    { "code": "PD", "name": "La Liga", "country": "İspanya", "enabled": true },
+    { "code": "SA", "name": "Serie A", "country": "İtalya", "enabled": true },
+    { "code": "BL1", "name": "Bundesliga", "country": "Almanya", "enabled": true },
+    { "code": "FL1", "name": "Ligue 1", "country": "Fransa", "enabled": true },
+    { "code": "CL", "name": "UEFA Champions League", "country": "Avrupa", "enabled": true }
+  ],
+  "futureSources": {
+    "superLig": {
+      "enabled": false,
+      "provider": "custom-adapter",
+      "note": "İleride ayrı bir adapter scripti ile public/data/standings.json içine birleştirilecek."
+    }
+  }
+}
