@@ -1,57 +1,53 @@
 name: Build Android APK
-
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
     steps:
-      - name: Kodu cek
-        uses: actions/checkout@v4
-
-      - name: Node.js kur
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Java 17 kur
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Paketleri kur
-        run: npm install
-
-      - name: Android projesini olustur
+      - name: Puan ve oyuncular
+        run: node scripts/fetch-standings.mjs
+      - name: Bekle
+        run: sleep 65
+      - name: Maclar
+        run: node scripts/fetch-matches.mjs
+      - name: Veri kontrolu
         run: |
-          npx cap add android
-          npx cap sync android
-
-      - name: Uygulama ikonlarini kopyala
-        run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          ICON_SRC=$(find assets/icon -maxdepth 1 -type f -name "*.png" | head -n 1)
-          if [ -n "$ICON_SRC" ]; then
-            for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-              target="android/app/src/main/res/mipmap-$d"
-              mkdir -p "$target"
-              cp -f "$ICON_SRC" "$target/ic_launcher.png"
-              cp -f "$ICON_SRC" "$target/ic_launcher_round.png"
-            done
-          fi
-
+          node -e '
+          const f = n => Object.values(require("./www/data/" + n + ".json").leagues);
+          const mac = f("matches").reduce((t, l) => t + l.matches.length, 0);
+          const oyuncu = f("standings").reduce((t, l) => t + (l.scorers || []).length, 0);
+          console.log("Mac:", mac, "Oyuncu:", oyuncu);
+          if (!mac || !oyuncu) process.exit(1);
+          '
       - name: APK derle
         run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            t=android/app/src/main/res/mipmap-$d
+            mkdir -p $t
+            cp assets/icon/90plus_sport_1024.png $t/ic_launcher.png
+            cp assets/icon/90plus_sport_1024.png $t/ic_launcher_round.png
+          done
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-
-      - name: APK yukle
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: 90plus-sport-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
