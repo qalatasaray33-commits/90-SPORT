@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-28T10:38:32.684Z",
+  "updatedAt": "2026-12-28T12:18:35.541Z",
   "range": {
     "dateFrom": "2026-12-21",
     "dateTo": "2027-01-11"
@@ -198,7 +198,7 @@
         {
           "id": 560706,
           "utcDate": "2026-12-27T14:00:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 17,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -212,16 +212,16 @@
             "crest": "https://crests.football-data.org/61.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 1,
+            "away": 3,
+            "halfTimeHome": 0,
+            "halfTimeAway": 1
           }
         },
         {
           "id": 560703,
           "utcDate": "2026-12-27T16:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 17,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -235,16 +235,16 @@
             "crest": "https://crests.football-data.org/351.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 2,
+            "away": 0,
+            "halfTimeHome": 0,
+            "halfTimeAway": 0
           }
         },
         {
           "id": 560704,
           "utcDate": "2026-12-27T19:00:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 17,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -258,10 +258,10 @@
             "crest": "https://crests.football-data.org/57.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 1,
+            "away": 1,
+            "halfTimeHome": 0,
+            "halfTimeAway": 0
           }
         },
         {

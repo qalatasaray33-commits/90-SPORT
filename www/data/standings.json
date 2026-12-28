@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-28T10:36:49.395Z",
+  "updatedAt": "2026-12-28T12:16:52.660Z",
   "leagues": {
     "PL": {
       "code": "PL",
@@ -2843,7 +2843,7 @@
           "teamId": 535,
           "teamName": "Le Mans FC",
           "shortName": "Le Mans",
-          "crest": "https://crests.football-data.org/535.png",
+          "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "draw": 6,
