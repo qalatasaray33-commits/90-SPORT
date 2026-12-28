@@ -141,11 +141,29 @@
       padding: 11px 4px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     nav.bottom button.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+    :root{--bg:#0b0f0e;--surface:#151b19;--surface-2:#1e2725;--border:#26312e}
+    .menu{background:none;border:0;color:var(--text);font-size:24px;padding:0 6px 0 0}
+    .brand{margin-right:auto}
+    .chips{position:static}
+    .section-title{background:var(--surface-2);margin:14px 0 0;padding:10px 12px;border-radius:12px 12px 0 0;color:var(--text);text-transform:none;font-size:13px}
+    .section-title img,.row img,td img{background:#fff;border-radius:4px;padding:1px}
+    .match-card{border-radius:0;margin:0;border-width:0 0 1px}
+    .table-wrap{border-radius:0 0 12px 12px}
+    td img{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:6px}
+    tbody tr:nth-child(-n+4) td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+    .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);color:var(--text);border:0;border-bottom:1px solid var(--border);padding:13px 12px;font-size:14px}
+    .row img{width:26px;height:26px;object-fit:contain}
+    .shade{position:fixed;inset:0;background:#000a;z-index:40;display:none}
+    .drawer{position:fixed;top:0;bottom:0;left:0;width:78%;max-width:320px;background:var(--surface);z-index:41;transform:translateX(-100%);transition:transform .2s;overflow-y:auto;padding-top:env(safe-area-inset-top)}
+    .open-menu .drawer{transform:none}.open-menu .shade{display:block}
+    .drawer h2{margin:0;padding:22px 16px;background:linear-gradient(135deg,#166534,#0b0f0e);font-size:20px}
+    .modal{max-height:80vh;overflow-y:auto}
   </style>
 </head>
 <body>
   <header>
     <div class="topbar">
+      <button class="menu" id="menuBtn" aria-label="Menü">☰</button>
       <div class="brand">90+SPORT <span class="badge">PRO</span></div>
       <div class="status-pill" id="metaStatus">Yükleniyor...</div>
     </div>
@@ -155,6 +173,8 @@
     </div>
   </header>
 
+  <div class="shade" id="shade"></div>
+  <aside class="drawer"><h2>90+SPORT</h2><button class="row" data-go="matches">⚽ Maçlar ve Sonuçlar</button><button class="row" data-go="standings">📊 Puan Durumu</button><button class="row" data-go="categories">🏆 Ligler</button><button class="row" data-go="teams">🛡️ Takımlar</button><button class="row" data-go="players">👤 Oyuncular</button><button class="row" data-go="transfers">🔁 Transferler</button></aside>
   <main id="app"></main>
 
   <div class="modal-bg" id="modal">
@@ -170,14 +190,14 @@
   <nav class="bottom">
     <button data-tab="matches" class="active">Maçlar</button>
     <button data-tab="standings">Puan</button>
-    <button data-tab="categories">Kategoriler</button>
+    <button data-tab="categories">Ligler</button>
     <button data-tab="transfers">Transfer</button>
   </nav>
 
   <script>
     const state = {
       tab: "matches",
-      filter: "ALL",
+      filter: "FINISHED",
       league: "ALL",
       q: "",
       matches: null,
@@ -227,10 +247,6 @@
         ? "Güncel: " + new Date(stamp).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
         : "Veri kontrolü";
 
-      for (const d of [state.matches, state.standings]) {
-        for (const e of d?.errors || []) state.errors.push(e.error);
-      }
-
       buildLeagueSelect();
       render();
     }
@@ -261,8 +277,8 @@
       const q = state.q.trim().toLowerCase();
       let html = `
         <div class="chips">
-          ${["ALL", "LIVE", "FINISHED", "SCHEDULED"].map((f) => {
-            const labels = { ALL: "Tümü", LIVE: "Canlı", FINISHED: "Biten", SCHEDULED: "Fikstür" };
+          ${["FINISHED", "SCHEDULED", "ALL"].map((f) => {
+            const labels = { ALL: "Tümü", FINISHED: "Sonuçlar", SCHEDULED: "Fikstür" };
             return `<button class="chip ${state.filter === f ? "active" : ""}" data-filter="${f}">${labels[f]}</button>`;
           }).join("")}
         </div>`;
@@ -278,6 +294,7 @@
           if (!q) return true;
           return (m.homeTeam?.name || "").toLowerCase().includes(q) || (m.awayTeam?.name || "").toLowerCase().includes(q);
         });
+        if (state.filter === "FINISHED") list.sort((a, b) => String(b.utcDate).localeCompare(String(a.utcDate)));
         if (!list.length) continue;
         count += list.length;
         html += `<div class="section-title">${l.emblem ? `<img src="${l.emblem}" alt="" />` : ""}${l.name || l.code}</div>`;
@@ -340,46 +357,60 @@
             <tbody>${rows.map((r) => `
               <tr>
                 <td>${r.position}</td>
-                <td style="text-align:left">${r.teamName}</td>
+                <td style="text-align:left">${r.crest ? `<img src="${r.crest}" alt="">` : ""}${r.shortName || r.teamName}</td>
                 <td>${r.played}</td><td>${r.won}</td><td>${r.draw}</td><td>${r.lost}</td><td>${r.goalDifference}</td>
                 <td class="pts">${r.points}</td>
               </tr>`).join("")}</tbody>
           </table></div>`;
       }
-      $("app").innerHTML = html || `<div class="card diag">Puan durumu verisi bulunamadı.<br>${state.errors.join("<br>")}</div>`;
+      $("app").innerHTML = html || `<div class="card diag">Puan durumu verisi bulunamadı.</div>`;
     }
 
     function renderCategories() {
-      const leagues = normalizeLeagues(state.matches);
-      const items = [
-        { title: "Canlı Maçlar", sub: "Anlık oynanan karşılaşmalar", action: () => { state.tab = "matches"; state.filter = "LIVE"; } },
-        { title: "Bugün / Fikstür", sub: "Yaklaşan maç takvimi", action: () => { state.tab = "matches"; state.filter = "SCHEDULED"; } },
-        { title: "Puan Tabloları", sub: "Lig sıralamaları", action: () => { state.tab = "standings"; } },
-        { title: "Transfer Söylentileri", sub: "Piyasa ve iddialar", action: () => { state.tab = "transfers"; } }
-      ];
-      let html = `<div class="section-title">Kategoriler</div><div class="cat-grid">`;
-      items.forEach((it, idx) => {
-        html += `<button class="cat-card" data-cat="${idx}"><strong>${it.title}</strong><small>${it.sub}</small></button>`;
+      const all = new Map([...normalizeLeagues(state.matches), ...normalizeLeagues(state.standings)].map((l) => [l.code, l]));
+      $("app").innerHTML = `<div class="section-title">Ligler</div>` + [...all.values()].map((l) =>
+        `<button class="row" data-code="${l.code}">${l.emblem ? `<img src="${l.emblem}" alt="">` : ""}${l.name || l.code}</button>`).join("");
+      document.querySelectorAll("[data-code]").forEach((el) => el.onclick = () => {
+        state.league = el.dataset.code;
+        $("leagueSelect").value = state.league;
+        go("standings");
       });
-      html += `</div><div class="section-title">Ligler</div><div class="cat-grid">`;
-      for (const l of leagues) {
-        html += `<button class="cat-card" data-code="${l.code}"><strong>${l.name || l.code}</strong><small>${(l.matches || []).length} maç</small></button>`;
-      }
-      html += `</div>`;
-      $("app").innerHTML = html;
+    }
 
-      document.querySelectorAll("[data-cat]").forEach((el) => {
-        el.onclick = () => { items[Number(el.dataset.cat)].action(); syncNav(); render(); };
-      });
-      document.querySelectorAll("[data-code]").forEach((el) => {
-        el.onclick = () => {
-          state.league = el.dataset.code;
-          $("leagueSelect").value = state.league;
-          state.tab = "matches";
-          syncNav();
-          render();
-        };
-      });
+    function renderTeams() {
+      const q = state.q.trim().toLowerCase();
+      let html = "";
+      for (const l of normalizeLeagues(state.standings)) {
+        if (state.league !== "ALL" && l.code !== state.league) continue;
+        const rows = (l.table || []).filter((r) => (r.teamName || "").toLowerCase().includes(q));
+        if (!rows.length) continue;
+        html += `<div class="section-title">${l.name}</div>` + rows.map((r) =>
+          `<button class="row" data-team="${r.teamId}" data-l="${l.code}">${r.crest ? `<img src="${r.crest}" alt="">` : ""}${r.teamName}</button>`).join("");
+      }
+      $("app").innerHTML = html || `<div class="card diag">Takım bulunamadı.</div>`;
+      document.querySelectorAll("[data-team]").forEach((el) => el.onclick = () => openTeam(el.dataset.l, el.dataset.team));
+    }
+
+    function openTeam(code, id) {
+      const t = normalizeLeagues(state.standings).find((l) => l.code === code).table.find((r) => String(r.teamId) === id);
+      const games = normalizeLeagues(state.matches).flatMap((l) => l.matches || [])
+        .filter((m) => String(m.homeTeam.id) === id || String(m.awayTeam.id) === id);
+      $("modalTitle").textContent = t.teamName;
+      $("modalBody").innerHTML = `<p>Sıra: <b>${t.position}</b> · Puan: <b>${t.points}</b><br>${t.won} galibiyet, ${t.draw} beraberlik, ${t.lost} mağlubiyet</p>` +
+        games.map((m) => `<p>${new Date(m.utcDate).toLocaleDateString("tr-TR")} · ${m.homeTeam.name} <b>${m.score.home ?? ""} - ${m.score.away ?? ""}</b> ${m.awayTeam.name}</p>`).join("");
+      $("modal").classList.add("open");
+    }
+
+    function renderPlayers() {
+      $("app").innerHTML = `<div class="card diag">Oyuncu verisi henüz eklenmedi.</div>`;
+    }
+
+    function go(tab) {
+      state.tab = tab;
+      document.body.classList.remove("open-menu");
+      syncNav();
+      render();
+      scrollTo(0, 0);
     }
 
     function renderTransfers() {
@@ -406,6 +437,8 @@
       if (state.tab === "matches") renderMatches();
       else if (state.tab === "standings") renderStandings();
       else if (state.tab === "categories") renderCategories();
+      else if (state.tab === "teams") renderTeams();
+      else if (state.tab === "players") renderPlayers();
       else renderTransfers();
     }
 
@@ -416,6 +449,10 @@
     $("searchBox").oninput = (e) => { state.q = e.target.value; render(); };
     $("modalClose").onclick = () => $("modal").classList.remove("open");
     $("modal").onclick = (e) => { if (e.target === $("modal")) $("modal").classList.remove("open"); };
+
+    $("menuBtn").onclick = () => document.body.classList.add("open-menu");
+    $("shade").onclick = () => document.body.classList.remove("open-menu");
+    document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
 
     init();
   </script>
