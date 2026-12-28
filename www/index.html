@@ -250,6 +250,7 @@
         : "Veri kontrolü";
 
       buildLeagueSelect();
+      addLogos().catch(() => {});
       render();
     }
 
@@ -397,6 +398,7 @@
       const t = normalizeLeagues(state.standings).find((l) => l.code === code).table.find((r) => String(r.teamId) === id);
       const games = normalizeLeagues(state.matches).flatMap((l) => l.matches || [])
         .filter((m) => String(m.homeTeam.id) === id || String(m.awayTeam.id) === id);
+      openedPlayer = null;
       $("modalTitle").textContent = t.teamName;
       $("modalBody").innerHTML = `<p>Sıra: <b>${t.position}</b> · Puan: <b>${t.points}</b><br>${t.won} galibiyet, ${t.draw} beraberlik, ${t.lost} mağlubiyet</p>` +
         games.map((m) => `<p>${new Date(m.utcDate).toLocaleDateString("tr-TR")} · ${m.homeTeam.name} <b>${m.score.home ?? ""} - ${m.score.away ?? ""}</b> ${m.awayTeam.name}</p>`).join("");
@@ -415,12 +417,83 @@
           `<button class="row" data-player="${found.push(p) - 1}">${p.crest ? `<img src="${p.crest}" alt="">` : ""}<span style="flex:1">${p.name}<br><small style="color:var(--muted)">${p.team}</small></span><b>${p.goals} gol${p.assists == null ? "" : ` · ${p.assists} asist`}</b></button>`).join("");
       }
       $("app").innerHTML = html || `<div class="card diag">Oyuncu verisi bulunamadı.<br>${state.errors.join("<br>")}</div>`;
-      document.querySelectorAll("[data-player]").forEach((el) => el.onclick = () => {
-        const p = found[el.dataset.player];
-        $("modalTitle").textContent = p.name;
-        $("modalBody").innerHTML = `<p>Takım: <b>${p.team}</b><br>Ülke: <b>${p.nationality || "-"}</b><br>Doğum tarihi: <b>${p.birth || "-"}</b></p><p>Maç: <b>${p.played ?? "-"}</b><br>Gol: <b>${p.goals}</b> ${p.penalties == null ? "" : `(penaltı: ${p.penalties})`}<br>Asist: <b>${p.assists ?? "-"}</b></p><p><a style="color:var(--accent)" target="_blank" rel="noopener" href="https://www.transfermarkt.com.tr/schnellsuche/ergebnis/schnellsuche?query=${encodeURIComponent(p.name)}">Transfermarkt’ta gör ↗</a></p>`;
-        $("modal").classList.add("open");
-      });
+      document.querySelectorAll("[data-player]").forEach((el) => el.onclick = () => openPlayer(found[el.dataset.player]));
+    }
+
+    const TSL_WIKI = { "Galatasaray": "Galatasaray S.K. (football)", "Beşiktaş": "Beşiktaş J.K.", "Trabzonspor": "Trabzonspor", "Amedspor": "Amed S.F.K.", "Kocaelispor": "Kocaelispor", "Fenerbahçe": "Fenerbahçe S.K. (football)", "Kasımpaşa": "Kasımpaşa S.K.", "Başakşehir": "İstanbul Başakşehir F.K.", "Rizespor": "Çaykur Rizespor", "Göztepe": "Göztepe S.K.", "Gençlerbirliği": "Gençlerbirliği S.K.", "Konyaspor": "Konyaspor", "Çorum": "Çorum F.K.", "Erzurumspor": "Erzurumspor F.K.", "Alanyaspor": "Alanyaspor", "Samsunspor": "Samsunspor", "Gaziantep": "Gaziantep F.K.", "Eyüpspor": "Eyüpspor" };
+
+    async function wiki(host, params) {
+      const res = await fetch(`https://${host}/w/api.php?` + new URLSearchParams({ format: "json", origin: "*", ...params }));
+      return res.json();
+    }
+
+    async function addLogos() {
+      const l = normalizeLeagues(state.standings).find((x) => x.code === "TSL");
+      if (!l) return;
+      const q = (await wiki("en.wikipedia.org", { action: "query", titles: Object.values(TSL_WIKI).join("|"), redirects: 1, prop: "pageimages", piprop: "thumbnail", pithumbsize: 120, pilicense: "any", pilimit: 50 })).query;
+      const moved = Object.fromEntries([...(q.normalized || []), ...(q.redirects || [])].map((x) => [x.from, x.to]));
+      const img = Object.fromEntries(Object.values(q.pages).map((p) => [p.title, p.thumbnail?.source]));
+      const crest = (team) => { let t = TSL_WIKI[team]; t = moved[t] || t; t = moved[t] || t; return img[t] || null; };
+      l.table.forEach((x) => x.crest = crest(x.teamName));
+      (l.scorers || []).forEach((p) => p.crest = crest(p.team) || "");
+      render();
+    }
+
+    const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    async function playerInfo(name) {
+      const q = (await wiki("en.wikipedia.org", { action: "query", generator: "search", gsrsearch: `${name} footballer`, gsrlimit: 3, prop: "pageimages|pageprops", piprop: "thumbnail", pithumbsize: 240 })).query;
+      const last = name.split(" ").pop().toLowerCase();
+      const page = Object.values(q?.pages || {}).sort((a, b) => a.index - b.index).find((x) => x.title.toLowerCase().includes(last));
+      const id = page?.pageprops?.wikibase_item;
+      if (!id) return null;
+      const get = async (ids, props) => (await wiki("www.wikidata.org", { action: "wbgetentities", ids, props, languages: "tr|en" })).entities;
+      const c = (await get(id, "claims"))[id].claims;
+      const vals = (p) => (c[p] || []).map((x) => x.mainsnak.datavalue?.value).filter(Boolean);
+      if (!vals("P106").some((v) => v.id === "Q937857")) return null;
+      const best = (p) => ((c[p] || []).find((x) => x.rank === "preferred") || (c[p] || []).at(-1))?.mainsnak.datavalue?.value;
+      const year = (x, p) => x.qualifiers?.[p]?.[0]?.datavalue?.value.time.slice(1, 5) || "";
+      const teams = (c.P54 || []).map((x) => ({ id: x.mainsnak.datavalue?.value.id, from: year(x, "P580"), to: year(x, "P582") })).filter((x) => x.id).sort((a, b) => a.from.localeCompare(b.from));
+      const ids = [best("P19")?.id, best("P27")?.id, ...vals("P413").map((v) => v.id), ...teams.map((t) => t.id)].filter(Boolean);
+      const labels = ids.length ? await get([...new Set(ids)].slice(0, 50).join("|"), "labels") : {};
+      const label = (i) => labels[i]?.labels?.tr?.value || labels[i]?.labels?.en?.value || "";
+      let h = Number(best("P2048")?.amount || 0);
+      if (h && h < 3) h = Math.round(h * 100);
+      return {
+        photo: page.thumbnail?.source,
+        birth: best("P569")?.time.slice(1, 11),
+        place: label(best("P19")?.id),
+        country: label(best("P27")?.id),
+        height: h ? `${h} cm` : "",
+        weight: best("P2067") ? `${Number(best("P2067").amount)} kg` : "",
+        position: vals("P413").map((v) => label(v.id)).filter(Boolean).join(", "),
+        career: teams.map((t) => ({ name: label(t.id), years: `${t.from || "?"} – ${t.to || ""}` })).filter((t) => t.name)
+      };
+    }
+
+    function drawPlayer(p, w, tab) {
+      const birth = p.birth || w?.birth;
+      const age = birth ? Math.floor((Date.now() - new Date(birth)) / 31557600000) : null;
+      const box = (k, v) => `<div style="background:var(--surface-2);border-radius:12px;padding:12px"><small style="color:var(--muted)">${k}</small><br><b style="color:var(--text);font-size:15px">${esc(v || "-")}</b></div>`;
+      const grid = (a) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${a.join("")}</div>`;
+      let body = "";
+      if (tab === "Profil") body = grid([box("Uyruk", p.nationality || w?.country), box("Doğum yeri", w?.place), box("Doğum tarihi", birth ? `${birth.split("-").reverse().join(".")} (${age})` : ""), box("Boy", w?.height), box("Kilo", w?.weight), box("Mevki", w?.position)]);
+      if (tab === "İstatistik") body = grid([box("Gol", String(p.goals)), box("Asist", p.assists == null ? "" : String(p.assists)), box("Maç", p.played), box("Maç başı gol", p.played ? (p.goals / p.played).toFixed(2) : ""), box("Penaltı golü", p.penalties == null ? "" : String(p.penalties))]);
+      if (tab === "Kariyer") body = w?.career.length ? w.career.map((t) => `<div class="row" style="justify-content:space-between"><b>${esc(t.name)}</b><span>${esc(t.years)}</span></div>`).join("") : `<p>Kariyer bilgisi bulunamadı.</p>`;
+      $("modalBody").innerHTML = `<div style="text-align:center;padding:16px;border-radius:16px;background:linear-gradient(180deg,#14532d,transparent)">${w?.photo ? `<img src="${w.photo}" alt="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top">` : `<div style="font-size:72px">👤</div>`}<div style="color:var(--text);font-size:21px;font-weight:700">${esc(p.name)}</div>${p.crest ? `<img src="${p.crest}" alt="" style="width:22px;height:22px;object-fit:contain;vertical-align:middle"> ` : ""}${esc(p.team)}</div>
+        <div style="display:flex;gap:6px;margin:12px 0">${["Profil", "İstatistik", "Kariyer"].map((t) => `<button class="btn" data-pt="${t}" style="flex:1;${t === tab ? "background:var(--accent);color:#000" : ""}">${t}</button>`).join("")}</div>${body}
+        <p><a style="color:var(--accent)" target="_blank" rel="noopener" href="https://www.transfermarkt.com.tr/schnellsuche/ergebnis/schnellsuche?query=${encodeURIComponent(p.name)}">Piyasa değeri: Transfermarkt’ta gör ↗</a></p><small>Profil ve fotoğraf: Wikipedia / Wikidata</small>`;
+      document.querySelectorAll("[data-pt]").forEach((b) => b.onclick = () => drawPlayer(p, w, b.dataset.pt));
+    }
+
+    let openedPlayer;
+    async function openPlayer(p) {
+      openedPlayer = p;
+      $("modalTitle").textContent = "Oyuncu";
+      drawPlayer(p, null, "Profil");
+      $("modal").classList.add("open");
+      const w = await playerInfo(p.name).catch(() => null);
+      if (openedPlayer === p && w) drawPlayer(p, w, "Profil");
     }
 
     function go(tab) {
