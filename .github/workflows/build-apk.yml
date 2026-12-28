@@ -25,6 +25,9 @@ jobs:
           java-version: 17
       - name: Puan ve oyuncular
         run: node scripts/fetch-standings.mjs
+      - name: Super Lig
+        continue-on-error: true
+        run: node scripts/fetch-superlig.mjs
       - name: Bekle
         run: sleep 65
       - name: Maclar
