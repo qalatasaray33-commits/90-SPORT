@@ -3,7 +3,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const SOURCES_PATH = path.join(ROOT, "config/sources.json");
-const OUT_PATH = path.join(ROOT, "public/data/standings.json");
+const OUT_PATH = path.join(ROOT, "www/data/standings.json");
 
 const token = process.env.FOOTBALL_DATA_TOKEN?.trim();
 if (!token) {
@@ -87,7 +87,7 @@ async function main() {
 
   const baseUrl = config.baseUrl || "https://api.football-data.org/v4";
   const rateLimit = Number(config.rateLimitPerMinute) || 10;
-  const intervalMs = Math.ceil((60_000 / rateLimit) * 1.15); // Dakikada 10 istek sınırına güvenli pay
+  const intervalMs = Math.ceil((60_000 / rateLimit) * 1.15);
 
   const enabledComps = (config.competitions || []).filter((c) => c.enabled);
   const leagues = {};
@@ -109,7 +109,6 @@ async function main() {
     }
   }
 
-  // Mevcut başarılı lig verisi varsa ve tekil istek hata verdiyse eskisini koru
   let previousLeagues = {};
   try {
     const prevRaw = await fs.readFile(OUT_PATH, "utf8");
