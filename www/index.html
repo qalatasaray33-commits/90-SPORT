@@ -214,7 +214,9 @@
     ];
 
     async function fetchJson(url) {
-      const res = await fetch(url, { cache: "no-store" });
+      const online = "https://raw.githubusercontent.com/qalatasaray33-commits/90-SPORT/main/www/" + url.slice(2);
+      let res = await fetch(online, { cache: "no-store" }).catch(() => null);
+      if (!res || !res.ok) res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
       return res.json();
     }
