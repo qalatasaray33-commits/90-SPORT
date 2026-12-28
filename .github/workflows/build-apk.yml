@@ -32,6 +32,9 @@ jobs:
         run: sleep 65
       - name: Maclar
         run: node scripts/fetch-matches.mjs
+      - name: Super Lig maclari
+        continue-on-error: true
+        run: node scripts/fetch-superlig-fixtures.mjs
       - name: Veri kontrolu
         run: |
           node -e '
@@ -65,8 +68,4 @@ jobs:
           done
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: 90plus-sport-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          ./gradlew assemb
