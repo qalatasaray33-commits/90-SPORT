@@ -1,19 +1,506 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-28T09:40:49.532Z",
+  "updatedAt": "2026-12-28T09:49:07.466Z",
   "range": {
     "dateFrom": "2026-12-21",
     "dateTo": "2027-01-11"
   },
-  "leagues": {},
+  "leagues": {
+    "PD": {
+      "code": "PD",
+      "name": "Primera Division",
+      "emblem": "https://crests.football-data.org/laliga.png",
+      "matches": [
+        {
+          "id": 564788,
+          "utcDate": "2026-12-21T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 77,
+            "name": "Athletic",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "awayTeam": {
+            "id": 90,
+            "name": "Real Betis",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "score": {
+            "home": 2,
+            "away": 1,
+            "halfTimeHome": 0,
+            "halfTimeAway": 1
+          }
+        },
+        {
+          "id": 564807,
+          "utcDate": "2027-01-02T13:00:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 87,
+            "name": "Rayo Vallecano",
+            "crest": "https://crests.football-data.org/87.png"
+          },
+          "awayTeam": {
+            "id": 78,
+            "name": "Atleti",
+            "crest": "https://crests.football-data.org/78.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564800,
+          "utcDate": "2027-01-02T15:15:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 88,
+            "name": "Levante",
+            "crest": "https://crests.football-data.org/88.png"
+          },
+          "awayTeam": {
+            "id": 95,
+            "name": "Valencia",
+            "crest": "https://crests.football-data.org/95.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564799,
+          "utcDate": "2027-01-02T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 92,
+            "name": "Real Sociedad",
+            "crest": "https://crests.football-data.org/92.png"
+          },
+          "awayTeam": {
+            "id": 79,
+            "name": "Osasuna",
+            "crest": "https://crests.football-data.org/79.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564805,
+          "utcDate": "2027-01-02T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 80,
+            "name": "Espanyol",
+            "crest": "https://crests.football-data.org/80.png"
+          },
+          "awayTeam": {
+            "id": 81,
+            "name": "Barça",
+            "crest": "https://crests.football-data.org/81.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564806,
+          "utcDate": "2027-01-03T13:00:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 94,
+            "name": "Villarreal",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "awayTeam": {
+            "id": 559,
+            "name": "Sevilla FC",
+            "crest": "https://crests.football-data.org/559.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564798,
+          "utcDate": "2027-01-03T15:15:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 86,
+            "name": "Real Madrid",
+            "crest": "https://crests.football-data.org/86.png"
+          },
+          "awayTeam": {
+            "id": 82,
+            "name": "Getafe",
+            "crest": "https://crests.football-data.org/82.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564801,
+          "utcDate": "2027-01-03T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 5335,
+            "name": "Santander",
+            "crest": "https://crests.football-data.org/5335.png"
+          },
+          "awayTeam": {
+            "id": 77,
+            "name": "Athletic",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564802,
+          "utcDate": "2027-01-03T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 84,
+            "name": "Málaga",
+            "crest": "https://crests.football-data.org/84.png"
+          },
+          "awayTeam": {
+            "id": 285,
+            "name": "Elche",
+            "crest": "https://crests.football-data.org/285.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564804,
+          "utcDate": "2027-01-03T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 558,
+            "name": "Celta",
+            "crest": "https://crests.football-data.org/558.png"
+          },
+          "awayTeam": {
+            "id": 560,
+            "name": "Deportivo",
+            "crest": "https://crests.football-data.org/560.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564803,
+          "utcDate": "2027-01-04T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 90,
+            "name": "Real Betis",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "awayTeam": {
+            "id": 263,
+            "name": "Alavés",
+            "crest": "https://crests.football-data.org/263.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564809,
+          "utcDate": "2027-01-08T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 285,
+            "name": "Elche",
+            "crest": "https://crests.football-data.org/285.png"
+          },
+          "awayTeam": {
+            "id": 82,
+            "name": "Getafe",
+            "crest": "https://crests.football-data.org/82.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564813,
+          "utcDate": "2027-01-09T13:00:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 78,
+            "name": "Atleti",
+            "crest": "https://crests.football-data.org/78.png"
+          },
+          "awayTeam": {
+            "id": 5335,
+            "name": "Santander",
+            "crest": "https://crests.football-data.org/5335.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564812,
+          "utcDate": "2027-01-09T15:15:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 560,
+            "name": "Deportivo",
+            "crest": "https://crests.football-data.org/560.png"
+          },
+          "awayTeam": {
+            "id": 87,
+            "name": "Rayo Vallecano",
+            "crest": "https://crests.football-data.org/87.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564810,
+          "utcDate": "2027-01-09T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 86,
+            "name": "Real Madrid",
+            "crest": "https://crests.football-data.org/86.png"
+          },
+          "awayTeam": {
+            "id": 88,
+            "name": "Levante",
+            "crest": "https://crests.football-data.org/88.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564814,
+          "utcDate": "2027-01-10T13:00:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 263,
+            "name": "Alavés",
+            "crest": "https://crests.football-data.org/263.png"
+          },
+          "awayTeam": {
+            "id": 92,
+            "name": "Real Sociedad",
+            "crest": "https://crests.football-data.org/92.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564816,
+          "utcDate": "2027-01-10T15:15:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 80,
+            "name": "Espanyol",
+            "crest": "https://crests.football-data.org/80.png"
+          },
+          "awayTeam": {
+            "id": 90,
+            "name": "Real Betis",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564817,
+          "utcDate": "2027-01-10T15:15:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 95,
+            "name": "Valencia",
+            "crest": "https://crests.football-data.org/95.png"
+          },
+          "awayTeam": {
+            "id": 84,
+            "name": "Málaga",
+            "crest": "https://crests.football-data.org/84.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564808,
+          "utcDate": "2027-01-10T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 77,
+            "name": "Athletic",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "awayTeam": {
+            "id": 94,
+            "name": "Villarreal",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564811,
+          "utcDate": "2027-01-10T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 79,
+            "name": "Osasuna",
+            "crest": "https://crests.football-data.org/79.png"
+          },
+          "awayTeam": {
+            "id": 81,
+            "name": "Barça",
+            "crest": "https://crests.football-data.org/81.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564815,
+          "utcDate": "2027-01-11T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 559,
+            "name": "Sevilla FC",
+            "crest": "https://crests.football-data.org/559.png"
+          },
+          "awayTeam": {
+            "id": 558,
+            "name": "Celta",
+            "crest": "https://crests.football-data.org/558.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        }
+      ]
+    }
+  },
   "errors": [
     {
       "code": "PL",
       "error": "PL HTTP 500: {\"message\":\"This is my fault. Feel free to file a complain to daniel@football-data.org\",\"error\":500}"
-    },
-    {
-      "code": "PD",
-      "error": "PD HTTP 500: {\"message\":\"This is my fault. Feel free to file a complain to daniel@football-data.org\",\"error\":500}"
     },
     {
       "code": "SA",
