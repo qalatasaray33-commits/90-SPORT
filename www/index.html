@@ -412,13 +412,13 @@
         const list = (l.scorers || []).filter((p) => `${p.name} ${p.team}`.toLowerCase().includes(q));
         if (!list.length) continue;
         html += `<div class="section-title">${l.name} · Gol Krallığı</div>` + list.map((p) =>
-          `<button class="row" data-player="${found.push(p) - 1}">${p.crest ? `<img src="${p.crest}" alt="">` : ""}<span style="flex:1">${p.name}<br><small style="color:var(--muted)">${p.team}</small></span><b>${p.goals} gol · ${p.assists} asist</b></button>`).join("");
+          `<button class="row" data-player="${found.push(p) - 1}">${p.crest ? `<img src="${p.crest}" alt="">` : ""}<span style="flex:1">${p.name}<br><small style="color:var(--muted)">${p.team}</small></span><b>${p.goals} gol${p.assists == null ? "" : ` · ${p.assists} asist`}</b></button>`).join("");
       }
       $("app").innerHTML = html || `<div class="card diag">Oyuncu verisi bulunamadı.<br>${state.errors.join("<br>")}</div>`;
       document.querySelectorAll("[data-player]").forEach((el) => el.onclick = () => {
         const p = found[el.dataset.player];
         $("modalTitle").textContent = p.name;
-        $("modalBody").innerHTML = `<p>Takım: <b>${p.team}</b><br>Ülke: <b>${p.nationality || "-"}</b><br>Doğum tarihi: <b>${p.birth || "-"}</b></p><p>Maç: <b>${p.played ?? "-"}</b><br>Gol: <b>${p.goals}</b> (penaltı: ${p.penalties})<br>Asist: <b>${p.assists}</b></p>`;
+        $("modalBody").innerHTML = `<p>Takım: <b>${p.team}</b><br>Ülke: <b>${p.nationality || "-"}</b><br>Doğum tarihi: <b>${p.birth || "-"}</b></p><p>Maç: <b>${p.played ?? "-"}</b><br>Gol: <b>${p.goals}</b> ${p.penalties == null ? "" : `(penaltı: ${p.penalties})`}<br>Asist: <b>${p.assists ?? "-"}</b></p><p><a style="color:var(--accent)" target="_blank" rel="noopener" href="https://www.transfermarkt.com.tr/schnellsuche/ergebnis/schnellsuche?query=${encodeURIComponent(p.name)}">Transfermarkt’ta gör ↗</a></p>`;
         $("modal").classList.add("open");
       });
     }
