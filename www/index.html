@@ -249,6 +249,7 @@
         ? "Güncel: " + new Date(stamp).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
         : "Veri kontrolü";
 
+      for (const l of normalizeLeagues(state.standings)) if (l.code === "TSL") l.name = "Süper Lig · Wikipedia";
       buildLeagueSelect();
       addLogos().catch(() => {});
       render();
@@ -471,14 +472,57 @@
       };
     }
 
+    async function seasonStats(p) {
+      const club = TSL_WIKI[p.team];
+      if (!club || p.assists != null) return null;
+      const res = await wiki("en.wikipedia.org", { action: "parse", page: `2026–27 ${club.replace(" (football)", "")} season`, prop: "text", redirects: 1 });
+      if (!res.parse) return null;
+      const doc = new DOMParser().parseFromString(res.parse.text["*"], "text/html");
+      const plain = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").toLowerCase().trim();
+      const name = plain(p.name);
+      const out = {};
+      let heading = "";
+      for (const el of doc.querySelectorAll("h2,h3,h4,table.wikitable")) {
+        if (el.tagName !== "TABLE") { heading = plain(el.textContent); continue; }
+        const g = [];
+        [...el.rows].forEach((tr, y) => {
+          g[y] = g[y] || [];
+          let x = 0;
+          for (const c of tr.cells) {
+            while (g[y][x] !== undefined) x++;
+            const text = c.textContent.replace(/\[.*?\]/g, "").trim();
+            for (let i = 0; i < c.rowSpan; i++) for (let j = 0; j < c.colSpan; j++) (g[y + i] = g[y + i] || [])[x + j] = text;
+            x += c.colSpan;
+          }
+        });
+        const head = g[0] || [];
+        const player = head.findIndex((h) => h === "Player" || h === "Name");
+        const league = head.findIndex((h) => h === "Süper Lig");
+        if (player < 0 || league < 0) continue;
+        const row = g.slice(1).find((x) => plain(x[player] || "").includes(name));
+        const num = (i) => parseInt(row?.[i], 10) || 0;
+        const sub = plain(g[1]?.[league] || "");
+        if (sub.startsWith("app")) { if (row) { out.apps = String(row[league]); out.goals = num(league + 1); } }
+        else if (sub.startsWith("yellow")) { out.yellow = num(league); out.red = num(league + 1) + num(league + 2); }
+        else if (heading.includes("assist")) out.assists = num(league);
+      }
+      return out;
+    }
+
     function drawPlayer(p, w, tab) {
       const birth = p.birth || w?.birth;
       const age = birth ? Math.floor((Date.now() - new Date(birth)) / 31557600000) : null;
       const box = (k, v) => `<div style="background:var(--surface-2);border-radius:12px;padding:12px"><small style="color:var(--muted)">${k}</small><br><b style="color:var(--text);font-size:15px">${esc(v || "-")}</b></div>`;
-      const grid = (a) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${a.join("")}</div>`;
+      const grid = (a) => { const full = a.filter((h) => !h.includes(">-</b>")); return full.length ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${full.join("")}</div>` : `<p>Bilgi bulunamadı.</p>`; };
       let body = "";
       if (tab === "Profil") body = grid([box("Uyruk", p.nationality || w?.country), box("Doğum yeri", w?.place), box("Doğum tarihi", birth ? `${birth.split("-").reverse().join(".")} (${age})` : ""), box("Boy", w?.height), box("Kilo", w?.weight), box("Mevki", w?.position)]);
-      if (tab === "İstatistik") body = grid([box("Gol", String(p.goals)), box("Asist", p.assists == null ? "" : String(p.assists)), box("Maç", p.played), box("Maç başı gol", p.played ? (p.goals / p.played).toFixed(2) : ""), box("Penaltı golü", p.penalties == null ? "" : String(p.penalties))]);
+      if (tab === "İstatistik") {
+        const x = w?.season || {};
+        const apps = x.apps ?? p.played;
+        const goals = x.goals ?? p.goals;
+        const n = (v) => v == null ? "" : String(v);
+        body = grid([box("Gol", n(goals)), box("Asist", n(x.assists ?? p.assists)), box("Maç", n(apps)), box("Maç başı gol", parseInt(apps, 10) ? (goals / parseInt(apps, 10)).toFixed(2) : ""), box("Penaltı golü", n(p.penalties)), box("Sarı kart", n(x.yellow)), box("Kırmızı kart", n(x.red))]) + `<p><small>${w ? "Sadece bulunabilen lig verileri gösterilir." : "Yükleniyor…"}</small></p>`;
+      }
       if (tab === "Kariyer") body = w?.career.length ? w.career.map((t) => `<div class="row" style="justify-content:space-between"><b>${esc(t.name)}</b><span>${esc(t.years)}</span></div>`).join("") : `<p>Kariyer bilgisi bulunamadı.</p>`;
       $("modalBody").innerHTML = `<div style="text-align:center;padding:16px;border-radius:16px;background:linear-gradient(180deg,#14532d,transparent)">${w?.photo ? `<img src="${w.photo}" alt="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top">` : `<div style="font-size:72px">👤</div>`}<div style="color:var(--text);font-size:21px;font-weight:700">${esc(p.name)}</div>${p.crest ? `<img src="${p.crest}" alt="" style="width:22px;height:22px;object-fit:contain;vertical-align:middle"> ` : ""}${esc(p.team)}</div>
         <div style="display:flex;gap:6px;margin:12px 0">${["Profil", "İstatistik", "Kariyer"].map((t) => `<button class="btn" data-pt="${t}" style="flex:1;${t === tab ? "background:var(--accent);color:#000" : ""}">${t}</button>`).join("")}</div>${body}
@@ -492,8 +536,10 @@
       $("modalTitle").textContent = "Oyuncu";
       drawPlayer(p, null, "Profil");
       $("modal").classList.add("open");
-      const w = await playerInfo(p.name).catch(() => null);
-      if (openedPlayer === p && w) drawPlayer(p, w, "Profil");
+      const [info, season] = await Promise.all([playerInfo(p.name).catch(() => null), seasonStats(p).catch(() => null)]);
+      const w = { career: [], ...info, season };
+      const tab = document.querySelector('[data-pt][style*="--accent"]')?.dataset.pt || "Profil";
+      if (openedPlayer === p) drawPlayer(p, w, tab);
     }
 
     function go(tab) {
