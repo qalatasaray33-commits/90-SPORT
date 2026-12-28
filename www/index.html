@@ -227,6 +227,10 @@
         ? "Güncel: " + new Date(stamp).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
         : "Veri kontrolü";
 
+      for (const d of [state.matches, state.standings]) {
+        for (const e of d?.errors || []) state.errors.push(e.error);
+      }
+
       buildLeagueSelect();
       render();
     }
@@ -337,12 +341,12 @@
               <tr>
                 <td>${r.position}</td>
                 <td style="text-align:left">${r.teamName}</td>
-                <td>${r.playedGames}</td><td>${r.won}</td><td>${r.draw}</td><td>${r.lost}</td><td>${r.goalDifference}</td>
+                <td>${r.played}</td><td>${r.won}</td><td>${r.draw}</td><td>${r.lost}</td><td>${r.goalDifference}</td>
                 <td class="pts">${r.points}</td>
               </tr>`).join("")}</tbody>
           </table></div>`;
       }
-      $("app").innerHTML = html || `<div class="card diag">Puan durumu verisi bulunamadı.</div>`;
+      $("app").innerHTML = html || `<div class="card diag">Puan durumu verisi bulunamadı.<br>${state.errors.join("<br>")}</div>`;
     }
 
     function renderCategories() {
