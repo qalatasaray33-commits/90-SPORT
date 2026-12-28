@@ -5,10 +5,6 @@ on:
     - cron: "0 */3 * * *"
   push:
     branches: [ "main" ]
-    paths:
-      - ".github/workflows/fetch-matches.yml"
-      - "scripts/fetch-matches.mjs"
-      - "config/sources.json"
   workflow_dispatch:
 
 permissions:
@@ -31,11 +27,14 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: node scripts/fetch-matches.mjs
 
+      - name: Debug files
+        run: ls -la scripts config www/data || true
+
       - name: Commit updated matches.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add www/data/matches.json
+          git add -f www/data/matches.json
           if git diff --staged --quiet; then
             echo "Değişiklik yok."
           else
