@@ -158,6 +158,19 @@
     .open-menu .drawer{transform:none}.open-menu .shade{display:block}
     .drawer h2{margin:0;padding:22px 16px;background:linear-gradient(135deg,#166534,#0b0f0e);font-size:20px}
     .modal{max-height:80vh;overflow-y:auto}
+    :root{--bg:#090d12;--surface:#121821;--surface-2:#1b2330;--border:#232d3b}
+    body{background:var(--bg)}
+    body.home #leagueSelect,body.home #searchBox{display:none}
+    nav.bottom button{font-size:12px}
+    .h{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px;color:var(--text);font-size:16px;font-weight:800}
+    .h button{background:none;border:0;color:var(--accent);font-weight:700}
+    .hs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+    .card2{flex:0 0 auto;width:150px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;color:var(--text);text-align:left;font-size:13px}
+    .line{display:flex;align-items:center;gap:8px;margin:4px 0}.line b{margin-left:auto}
+    .logo{width:20px;height:20px;object-fit:contain;background:#fff;border-radius:50%;padding:1px}
+    .hero{width:100%;background:linear-gradient(135deg,#15803d,#0f1f3d);border:0;border-radius:20px;padding:18px;color:#fff;text-align:left}
+    .list{border-radius:16px;overflow:hidden}
+    .drawer .grp{padding:14px 16px 4px;color:var(--muted);font-size:11px;letter-spacing:1px}
   </style>
 </head>
 <body>
@@ -174,7 +187,7 @@
   </header>
 
   <div class="shade" id="shade"></div>
-  <aside class="drawer"><h2>90+SPORT</h2><button class="row" data-go="matches">⚽ Maçlar ve Sonuçlar</button><button class="row" data-go="standings">📊 Puan Durumu</button><button class="row" data-go="categories">🏆 Ligler</button><button class="row" data-go="teams">🛡️ Takımlar</button><button class="row" data-go="players">👤 Oyuncular</button><button class="row" data-go="transfers">🔁 Transferler</button></aside>
+  <aside class="drawer"><h2>90+SPORT</h2><button class="row" data-go="home">🏠 Ana Sayfa</button><div class="grp">MAÇ MERKEZİ</div><button class="row" data-go="matches">⚽ Maçlar</button><button class="row" data-go="standings">📊 Puan Durumu</button><button class="row" data-go="categories">🏆 Ligler</button><div class="grp">TAKIM VE OYUNCU</div><button class="row" data-go="teams">🛡️ Takımlar</button><button class="row" data-go="players">👤 Oyuncular</button><button class="row" data-go="stats">📈 İstatistikler</button><div class="grp">HABER</div><button class="row" data-go="transfers">🔁 Transferler</button></aside>
   <main id="app"></main>
 
   <div class="modal-bg" id="modal">
@@ -187,16 +200,11 @@
     </div>
   </div>
 
-  <nav class="bottom">
-    <button data-tab="matches" class="active">Maçlar</button>
-    <button data-tab="standings">Puan</button>
-    <button data-tab="categories">Ligler</button>
-    <button data-tab="transfers">Transfer</button>
-  </nav>
+  <nav class="bottom"><button data-tab="home" class="active">🏠<br>Ana Sayfa</button><button data-tab="matches">⚽<br>Maçlar</button><button data-tab="standings">📊<br>Puan</button><button data-tab="teams">🛡️<br>Takımlar</button></nav>
 
   <script>
     const state = {
-      tab: "matches",
+      tab: "home",
       filter: "FINISHED",
       league: "ALL",
       q: "",
@@ -420,11 +428,15 @@
         ${title("Son maçlar")}${done.slice(0, 5).map(row).join("") || "<p>Sonuç bulunamadı.</p>"}
         <div id="squad"></div>`;
       $("modal").classList.add("open");
+      const key = `${code}|${id}`;
+      $("modalBody").insertAdjacentHTML("afterbegin", `<button class="btn" id="favBtn" style="width:100%;margin-bottom:8px">${favKey() === key ? "★ Takımım" : "☆ Takımım yap"}</button>`);
+      $("favBtn").onclick = () => { try { localStorage.setItem("fav", key); } catch {} $("favBtn").textContent = "★ Takımım"; render(); };
 
-      const squad = await teamSquad(league, t).catch(() => []);
+      let squadError = "";
+      const squad = await teamSquad(league, t).catch((e) => { squadError = e.message; return []; });
       if (openedTeam !== id || openedPlayer || !$("squad")) return;
       $("squad").innerHTML = title("Kadro") + (squad.map((p, i) =>
-        `<button class="row" data-squad="${i}" style="justify-content:space-between"><span><small style="color:var(--muted)">${esc(p.no)} ${esc(p.pos)}</small> ${esc(p.name)}</span><b>${p.goals == null ? "" : `${p.played ?? "-"} maç · ${p.goals} gol`}</b></button>`).join("") || "<p>Kadro bulunamadı.</p>");
+        `<button class="row" data-squad="${i}" style="justify-content:space-between"><span><small style="color:var(--muted)">${esc(p.no)} ${esc(p.pos)}</small> ${esc(p.name)}</span><b>${p.goals == null ? "" : `${p.played ?? "-"} maç · ${p.goals} gol`}</b></button>`).join("") || `<p>Kadro bulunamadı. ${esc(squadError)}</p>`);
       document.querySelectorAll("[data-squad]").forEach((el) => el.onclick = () => openPlayer(squad[el.dataset.squad]));
     }
 
@@ -432,6 +444,20 @@
       if (league.code === "TSL") return TSL_WIKI[t.teamName]?.replace(" (football)", "") === "Galatasaray S.K." ? "Galatasaray S.K. (football)" : TSL_WIKI[t.teamName];
       const q = (await wiki("en.wikipedia.org", { action: "query", list: "search", srsearch: `${t.teamName} football club`, srlimit: 5 })).query;
       return q.search.map((x) => x.title).find((x) => !/season|women|reserve|academy|under|history|list of|stadium/i.test(x));
+    }
+
+    function fsPlayers(text) {
+      const out = [];
+      let skip = false;
+      for (const line of text.split("\n")) {
+        const head = /^=+\s*(.*?)\s*=+\s*$/.exec(line);
+        if (head) { skip = /loan|reserve|academy|youth|under|former|notable|retired/i.test(head[1]); continue; }
+        if (skip || !/\{\{\s*(fs player|football squad player)\s*\|/i.test(line)) continue;
+        const flat = line.replace(/\{\{\s*sortname\s*\|([^|}]*)\|([^|}]*)[^}]*\}\}/gi, "$1 $2").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1");
+        const get = (k) => new RegExp("\\|\\s*" + k + "\\s*=\\s*([^|}<{]*)", "i").exec(flat)?.[1].trim() || "";
+        if (get("name")) out.push({ name: get("name"), no: get("no"), pos: get("pos") });
+      }
+      return out;
     }
 
     async function teamSquad(league, t) {
@@ -446,27 +472,13 @@
         });
       }
       const page = await clubTitle(league, t);
-      if (!page) return [];
-      const res = await wiki("en.wikipedia.org", { action: "parse", page, prop: "text", redirects: 1 });
-      if (!res.parse) return [];
-      const doc = new DOMParser().parseFromString(res.parse.text["*"], "text/html");
       const plain = (v) => String(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").toLowerCase();
-      let heading = "", found = "";
-      const players = [];
-      for (const el of doc.querySelectorAll("h2,h3,h4,table")) {
-        if (el.tagName !== "TABLE") { heading = plain(el.textContent); continue; }
-        if (!/squad|players|first.team/.test(heading) || /loan|reserve|academy|youth|under|former|notable/.test(heading)) continue;
-        if (found && found !== heading) break;
-        if (el.querySelector("table")) continue;
-        const g = tableGrid(el);
-        const head = (g[0] || []).map(plain);
-        const name = head.indexOf("player"), pos = head.findIndex((h) => h.startsWith("pos")), no = head.findIndex((h) => h.startsWith("no"));
-        if (name < 0 || pos < 0) continue;
-        found = heading;
-        g.slice(1).forEach((r) => {
-          if (r[name] && r[pos]) players.push({ name: r[name].replace(/\s*\(.*?\)/g, ""), pos: r[pos], no: r[no] || "",
-            team: t.teamName, crest: t.crest || "", nationality: "", birth: "", played: null, goals: null, assists: null, penalties: null });
-        });
+      const wikitext = async (title) => (await wiki("en.wikipedia.org", { action: "parse", page: title, prop: "wikitext", redirects: 1 })).parse?.wikitext["*"] || "";
+      let players = [];
+      for (const title of page ? [page, `Template:${page} squad`] : []) {
+        players = fsPlayers(await wikitext(title).catch(() => "")).map((p) => ({ ...p, team: t.teamName, crest: t.crest || "",
+          nationality: "", birth: "", played: null, goals: null, assists: null, penalties: null }));
+        if (players.length) break;
       }
 
       // Bulunan maç/gol sayılarını kadroya ekle
@@ -482,6 +494,8 @@
           break;
         }
       }
+      if (!players.length) players = stats.filter((y) => y.name).map((y) => ({ ...y, pos: "", no: "", team: t.teamName,
+        crest: t.crest || "", nationality: "", birth: "", assists: y.assists ?? null, penalties: y.penalties ?? null }));
       for (const p of players) {
         const x = stats.find((y) => plain(y.name).includes(plain(p.name)));
         if (x) Object.assign(p, { played: x.played, goals: x.goals, assists: x.assists ?? null, penalties: x.penalties ?? null });
@@ -663,8 +677,51 @@
       });
     }
 
+    const crestOf = (id) => normalizeLeagues(state.standings).flatMap((l) => l.table || []).find((t) => String(t.teamId) === String(id))?.crest;
+    const logo = (src) => src ? `<img class="logo" src="${src}" alt="">` : "";
+    const favKey = () => { try { return localStorage.getItem("fav") || ""; } catch { return ""; } };
+
+    function renderHome() {
+      const leagues = normalizeLeagues(state.standings);
+      const all = normalizeLeagues(state.matches).flatMap((l) => (l.matches || []).map((m) => ({ ...m, code: l.code, league: l.code === "TSL" ? "Süper Lig" : l.name })));
+      const date = (m) => new Date(m.utcDate).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+      const done = all.filter((m) => m.status === "FINISHED").sort((a, b) => String(b.utcDate).localeCompare(String(a.utcDate)));
+      const next = all.filter((m) => m.status !== "FINISHED" && new Date(m.utcDate) > new Date()).sort((a, b) => String(a.utcDate).localeCompare(String(b.utcDate)));
+      const card = (m) => { const fin = m.status === "FINISHED"; return `<button class="card2" data-t="${m.code}|${m.homeTeam.id}"><small style="color:var(--muted)">${date(m)} · ${m.league}</small>${[["homeTeam", "home"], ["awayTeam", "away"]].map(([t, k]) => `<div class="line">${logo(m[t].crest || crestOf(m[t].id))}${m[t].shortName || m[t].name}<b>${fin ? m.score[k] : ""}</b></div>`).join("")}</button>`; };
+      const head = (t, go) => `<div class="h">${t}${go ? `<button data-h="${go}">Tümü ›</button>` : ""}</div>`;
+      const sl = leagues.find((l) => l.code === "TSL");
+      const [fc, fid] = favKey().split("|");
+      const fav = leagues.find((l) => l.code === fc)?.table.find((t) => String(t.teamId) === fid);
+      const nm = fav && next.find((m) => [String(m.homeTeam.id), String(m.awayTeam.id)].includes(fid));
+      $("app").innerHTML = (fav
+        ? `<button class="hero" data-t="${fc}|${fid}"><small>TAKIMIM</small><div class="line" style="font-size:22px;font-weight:800">${logo(fav.crest)}${fav.teamName}</div>${fav.position}. sıra · ${fav.points} puan<br><small>${nm ? `Sıradaki: ${nm.homeTeam.name} - ${nm.awayTeam.name}, ${date(nm)}` : "Sıradaki maç henüz açıklanmadı"}</small></button>`
+        : `<button class="hero" data-h="teams"><b style="font-size:20px">⭐ Takımını seç</b><br><small>Takım sayfasındaki yıldıza bas, burada görünsün.</small></button>`)
+        + head("Son sonuçlar", "matches") + `<div class="hs">${[...done.filter((m) => m.code === "TSL").slice(0, 9), ...done.filter((m) => m.code !== "TSL").slice(0, 6)].map(card).join("")}</div>`
+        + (next.length ? head("Yaklaşan maçlar", "matches") + `<div class="hs">${next.slice(0, 10).map(card).join("")}</div>` : "")
+        + (sl ? head("Süper Lig", "standings") + `<div class="list">${sl.table.slice(0, 5).map((t) => `<button class="row" data-t="TSL|${t.teamId}">${t.position}. ${logo(t.crest)}<span style="flex:1">${t.teamName}</span><small>${t.played} maç</small><b>${t.points}</b></button>`).join("")}</div>` : "")
+        + (sl?.scorers ? head("Gol krallığı", "players") + `<div class="hs">${sl.scorers.slice(0, 8).map((p, i) => `<button class="card2" data-p="${i}"><b style="font-size:26px;color:var(--accent)">${p.goals}</b><br>${p.name}<div class="line">${logo(p.crest)}<small>${p.team}</small></div></button>`).join("")}</div>` : "")
+        + head("Ligler") + `<div class="hs">${leagues.map((l) => `<button class="card2" data-l="${l.code}">${logo(l.emblem)} ${l.code === "TSL" ? "Süper Lig" : l.name}</button>`).join("")}</div>`;
+      document.querySelectorAll("[data-h]").forEach((el) => el.onclick = () => go(el.dataset.h));
+      document.querySelectorAll("[data-t]").forEach((el) => el.onclick = () => { const [c, i] = el.dataset.t.split("|"); if (leagues.find((l) => l.code === c)?.table.some((t) => String(t.teamId) === i)) openTeam(c, i); });
+      document.querySelectorAll("[data-p]").forEach((el) => el.onclick = () => openPlayer(sl.scorers[el.dataset.p]));
+      document.querySelectorAll("[data-l]").forEach((el) => el.onclick = () => { state.league = el.dataset.l; $("leagueSelect").value = state.league; go("standings"); });
+    }
+
+    let statKey = "goals";
+    function renderStats() {
+      const val = (p) => statKey === "total" ? p.goals + (p.assists || 0) : p[statKey] || 0;
+      const list = normalizeLeagues(state.standings).filter((l) => state.league === "ALL" || l.code === state.league)
+        .flatMap((l) => l.code === "CL" ? [] : l.scorers || []).sort((a, b) => val(b) - val(a)).slice(0, 20);
+      $("app").innerHTML = `<div class="hs">${[["goals", "Gol"], ["assists", "Asist"], ["total", "Gol + Asist"]].map(([k, v]) => `<button class="card2" style="width:auto;${k === statKey ? "background:var(--accent);color:#000" : ""}" data-s="${k}">${v}</button>`).join("")}</div><p><small>Gol krallığı listesindeki oyuncular arasında.</small></p><div class="list">${list.map((p, i) => `<button class="row" data-p="${i}">${i + 1}. ${logo(p.crest)}<span style="flex:1">${p.name}</span><b>${val(p)}</b></button>`).join("")}</div>`;
+      document.querySelectorAll("[data-s]").forEach((el) => el.onclick = () => { statKey = el.dataset.s; renderStats(); });
+      document.querySelectorAll("[data-p]").forEach((el) => el.onclick = () => openPlayer(list[el.dataset.p]));
+    }
+
     function render() {
-      if (state.tab === "matches") renderMatches();
+      document.body.classList.toggle("home", state.tab === "home");
+      if (state.tab === "home") renderHome();
+      else if (state.tab === "stats") renderStats();
+      else if (state.tab === "matches") renderMatches();
       else if (state.tab === "standings") renderStandings();
       else if (state.tab === "categories") renderCategories();
       else if (state.tab === "teams") renderTeams();
