@@ -171,6 +171,51 @@
     .hero{width:100%;background:linear-gradient(135deg,#15803d,#0f1f3d);border:0;border-radius:20px;padding:18px;color:#fff;text-align:left}
     .list{border-radius:16px;overflow:hidden}
     .drawer .grp{padding:14px 16px 4px;color:var(--muted);font-size:11px;letter-spacing:1px}
+
+    /* 90+ SPORT | Premium home visual refresh */
+    :root{--bg:#080b10;--surface:#111722;--surface-2:#192231;--border:#283448;--text:#f4f6fa;--muted:#8996a8;--accent:#f5c400;--live:#ff4658;--warn:#ffbf36;}
+    body{background:radial-gradient(ellipse at 50% -18%,#263044 0%,#080b10 54%);padding-bottom:94px}
+    header{background:rgba(8,11,16,.96);border-bottom:1px solid rgba(245,196,0,.2);backdrop-filter:blur(14px)}
+    .brand{color:#fff;font-weight:950;letter-spacing:-.7px}
+    .badge{background:var(--accent);color:#111;border-radius:5px}
+    main{max-width:920px;padding:15px 15px 28px}
+    .home-topline{display:flex;justify-content:space-between;align-items:center;margin:2px 1px 13px}
+    .home-date{font-size:12px;color:var(--muted);font-weight:700;text-transform:capitalize}
+    .home-live-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,70,88,.12);border:1px solid rgba(255,70,88,.28);padding:6px 10px;border-radius:30px;color:#ff7581;font-size:10px;font-weight:900;letter-spacing:.5px}
+    .home-live-dot{width:6px;height:6px;border-radius:50%;background:#ff4658;box-shadow:0 0 0 4px rgba(255,70,88,.13)}
+    .home-title{font-size:25px;font-weight:950;letter-spacing:-1px;margin:0 0 4px;color:#fff}
+    .home-subtitle{font-size:12px;color:var(--muted);margin-bottom:16px}
+    .home-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+    .home-quick button{border:1px solid var(--border);background:linear-gradient(150deg,#172131,#101620);color:#e8edf5;border-radius:13px;padding:11px 4px;text-align:center;font-size:10px;font-weight:850}
+    .home-quick b{display:block;font-size:19px;color:var(--accent);margin-bottom:4px}
+    .hero{position:relative;overflow:hidden;width:100%;background:linear-gradient(112deg,#352b0c 0%,#1b2028 52%,#111722 100%);border:1px solid rgba(245,196,0,.32);border-radius:18px;padding:17px;color:#fff;text-align:left;box-shadow:0 12px 28px #0004}
+    .hero:after{content:"90+";position:absolute;right:12px;bottom:-25px;font-size:92px;font-weight:1000;color:#ffffff09;letter-spacing:-8px;pointer-events:none}
+    .hero small{color:#d2c071;font-weight:800;letter-spacing:.7px}
+    .hero .line{position:relative;z-index:1}
+    .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 1px 10px;color:#f4f6fa;font-size:16px;font-weight:900;letter-spacing:-.3px}
+    .h button{background:none;border:0;color:var(--accent);font-size:11px;font-weight:850}
+    .hs{display:flex;gap:9px;overflow-x:auto;padding:1px 1px 7px;scrollbar-width:none}
+    .hs::-webkit-scrollbar{display:none}
+    .card2{flex:0 0 auto;width:174px;background:linear-gradient(145deg,#172131,#101620);border:1px solid #283548;border-radius:14px;padding:12px;color:#f4f6fa;text-align:left;font-size:12px;box-shadow:0 5px 15px #0002}
+    .card2 .line{font-size:12px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px;margin:8px 0}
+    .card2 .line img{width:20px;height:20px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;flex:none}
+    .home-match-state{display:flex;justify-content:space-between;gap:5px;font-size:9px;font-weight:900;color:var(--muted);margin-bottom:8px}
+    .home-match-state.live{color:#ff7581}
+    .home-match-state.live:before{content:"";width:5px;height:5px;border-radius:50%;background:#ff4658;align-self:center}
+    .home-match-state .league-name{color:#8491a3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .home-empty{padding:16px;border:1px dashed #334155;border-radius:13px;color:var(--muted);font-size:12px;text-align:center}
+    .home-panel{background:linear-gradient(145deg,#141d2a,#0f151f);border:1px solid var(--border);border-radius:15px;overflow:hidden}
+    .home-panel .row{background:transparent;border-color:#263244;padding:12px 13px}
+    .home-panel .row:last-child{border-bottom:0}
+    .home-panel .row b{color:var(--accent)}
+    .home-panel .row img{background:#fff;border-radius:50%;padding:2px}
+    .home-leagues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .league-tile{display:flex;align-items:center;gap:9px;background:#131b27;border:1px solid var(--border);border-radius:12px;padding:11px;color:#f4f6fa;text-align:left;font-size:12px;font-weight:800}
+    .league-tile img{width:25px;height:25px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+    nav.bottom{background:rgba(8,11,16,.97);border-top:1px solid #263244;backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
+    nav.bottom button.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+    @media(min-width:650px){main{padding-left:22px;padding-right:22px}.home-leagues{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
   </style>
 </head>
 <body>
@@ -728,64 +773,10 @@
     function renderHome() {
       const leagues = normalizeLeagues(state.standings);
       const all = normalizeLeagues(state.matches).flatMap((l) => (l.matches || []).map((m) => ({ ...m, code: l.code, league: l.code === "TSL" ? "Süper Lig" : l.name })));
-      const date = (m) => new Date(m.utcDate).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
-      const done = all.filter((m) => m.status === "FINISHED").sort((a, b) => String(b.utcDate).localeCompare(String(a.utcDate)));
-      const next = all.filter((m) => m.status !== "FINISHED" && new Date(m.utcDate) > new Date()).sort((a, b) => String(a.utcDate).localeCompare(String(b.utcDate)));
-      const card = (m) => { const fin = m.status === "FINISHED"; return `<button class="card2" data-t="${m.code}|${m.homeTeam.id}"><small style="color:var(--muted)">${date(m)} · ${m.league}</small>${[["homeTeam", "home"], ["awayTeam", "away"]].map(([t, k]) => `<div class="line">${logo(m[t].crest || crestOf(m[t].id))}${m[t].shortName || m[t].name}<b>${fin ? m.score[k] : ""}</b></div>`).join("")}</button>`; };
-      const head = (t, go) => `<div class="h">${t}${go ? `<button data-h="${go}">Tümü ›</button>` : ""}</div>`;
-      const sl = leagues.find((l) => l.code === "TSL");
-      const [fc, fid] = favKey().split("|");
-      const fav = leagues.find((l) => l.code === fc)?.table.find((t) => String(t.teamId) === fid);
-      const nm = fav && next.find((m) => [String(m.homeTeam.id), String(m.awayTeam.id)].includes(fid));
-      $("app").innerHTML = (fav
-        ? `<button class="hero" data-t="${fc}|${fid}"><small>TAKIMIM</small><div class="line" style="font-size:22px;font-weight:800">${logo(fav.crest)}${fav.teamName}</div>${fav.position}. sıra · ${fav.points} puan<br><small>${nm ? `Sıradaki: ${nm.homeTeam.name} - ${nm.awayTeam.name}, ${date(nm)}` : "Sıradaki maç henüz açıklanmadı"}</small></button>`
-        : `<button class="hero" data-h="teams"><b style="font-size:20px">⭐ Takımını seç</b><br><small>Takım sayfasındaki yıldıza bas, burada görünsün.</small></button>`)
-        + head("Son sonuçlar", "matches") + `<div class="hs">${[...done.filter((m) => m.code === "TSL").slice(0, 9), ...done.filter((m) => m.code !== "TSL").slice(0, 6)].map(card).join("")}</div>`
-        + (next.length ? head("Yaklaşan maçlar", "matches") + `<div class="hs">${next.slice(0, 10).map(card).join("")}</div>` : "")
-        + (sl ? head("Süper Lig", "standings") + `<div class="list">${sl.table.slice(0, 5).map((t) => `<button class="row" data-t="TSL|${t.teamId}">${t.position}. ${logo(t.crest)}<span style="flex:1">${t.teamName}</span><small>${t.played} maç</small><b>${t.points}</b></button>`).join("")}</div>` : "")
-        + (sl?.scorers ? head("Gol krallığı", "players") + `<div class="hs">${sl.scorers.slice(0, 8).map((p, i) => `<button class="card2" data-p="${i}"><b style="font-size:26px;color:var(--accent)">${p.goals}</b><br>${p.name}<div class="line">${logo(p.crest)}<small>${p.team}</small></div></button>`).join("")}</div>` : "")
-        + head("Ligler") + `<div class="hs">${leagues.map((l) => `<button class="card2" data-l="${l.code}">${logo(l.emblem)} ${l.code === "TSL" ? "Süper Lig" : l.name}</button>`).join("")}</div>`;
-      document.querySelectorAll("[data-h]").forEach((el) => el.onclick = () => go(el.dataset.h));
-      document.querySelectorAll("[data-t]").forEach((el) => el.onclick = () => { const [c, i] = el.dataset.t.split("|"); if (leagues.find((l) => l.code === c)?.table.some((t) => String(t.teamId) === i)) openTeam(c, i); });
-      document.querySelectorAll("[data-p]").forEach((el) => el.onclick = () => openPlayer(sl.scorers[el.dataset.p]));
-      document.querySelectorAll("[data-l]").forEach((el) => el.onclick = () => { state.league = el.dataset.l; $("leagueSelect").value = state.league; go("standings"); });
-    }
-
-    let statKey = "goals";
-    function renderStats() {
-      const val = (p) => statKey === "total" ? p.goals + (p.assists || 0) : p[statKey] || 0;
-      const list = normalizeLeagues(state.standings).filter((l) => state.league === "ALL" || l.code === state.league)
-        .flatMap((l) => l.code === "CL" ? [] : l.scorers || []).sort((a, b) => val(b) - val(a)).slice(0, 20);
-      $("app").innerHTML = `<div class="hs">${[["goals", "Gol"], ["assists", "Asist"], ["total", "Gol + Asist"]].map(([k, v]) => `<button class="card2" style="width:auto;${k === statKey ? "background:var(--accent);color:#000" : ""}" data-s="${k}">${v}</button>`).join("")}</div><p><small>Gol krallığı listesindeki oyuncular arasında.</small></p><div class="list">${list.map((p, i) => `<button class="row" data-p="${i}">${i + 1}. ${logo(p.crest)}<span style="flex:1">${p.name}</span><b>${val(p)}</b></button>`).join("")}</div>`;
-      document.querySelectorAll("[data-s]").forEach((el) => el.onclick = () => { statKey = el.dataset.s; renderStats(); });
-      document.querySelectorAll("[data-p]").forEach((el) => el.onclick = () => openPlayer(list[el.dataset.p]));
-    }
-
-    function render() {
-      document.body.classList.toggle("home", state.tab === "home");
-      if (state.tab === "home") renderHome();
-      else if (state.tab === "stats") renderStats();
-      else if (state.tab === "matches") renderMatches();
-      else if (state.tab === "standings") renderStandings();
-      else if (state.tab === "categories") renderCategories();
-      else if (state.tab === "teams") renderTeams();
-      else if (state.tab === "players") renderPlayers();
-      else renderNews();
-    }
-
-    document.querySelectorAll("nav.bottom button").forEach((b) => {
-      b.onclick = () => { state.tab = b.dataset.tab; syncNav(); render(); };
-    });
-    $("leagueSelect").onchange = (e) => { state.league = e.target.value; render(); };
-    $("searchBox").oninput = (e) => { state.q = e.target.value; render(); };
-    $("modalClose").onclick = () => $("modal").classList.remove("open");
-    $("modal").onclick = (e) => { if (e.target === $("modal")) $("modal").classList.remove("open"); };
-
-    $("menuBtn").onclick = () => document.body.classList.add("open-menu");
-    $("shade").onclick = () => document.body.classList.remove("open-menu");
-    document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
-
-    init();
-  </script>
-</body>
-</html>
+      const now = new Date();
+      const date = (m) => m.utcDate && !Number.isNaN(new Date(m.utcDate).getTime()) ? new Date(m.utcDate).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) : "";
+      const time = (m) => m.utcDate && !Number.isNaN(new Date(m.utcDate).getTime()) ? new Date(m.utcDate).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
+      const liveStatuses = ["IN_PLAY", "PAUSED", "LIVE", "1H", "2H", "HT", "EXTRA_TIME", "PENALTY_SHOOTOUT"];
+      const done = all.filter((m) => ["FINISHED", "FT"].includes(m.status)).sort((a, b) => String(b.utcDate).localeCompare(String(a.utcDate)));
+      const live = all.filter((m) => liveStatuses.includes(m.status));
+      const next = all.filter((m) => ![...liveStatuses, "FINISHED", "FT", "POSTPONED", "CANCELLED"].includes(m.status) && m.utcDate && new Date(m.utcDate) >= now).sort((a, b) => String(a.utcDate).localeCompare(String(b.utcDate)));
