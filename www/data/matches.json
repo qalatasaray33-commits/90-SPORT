@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-29T19:17:17.918Z",
+  "updatedAt": "2026-12-29T22:00:32.172Z",
   "range": {
     "dateFrom": "2026-12-22",
     "dateTo": "2027-01-12"
@@ -3131,7 +3131,7 @@
         {
           "id": 560716,
           "utcDate": "2026-12-29T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3145,16 +3145,16 @@
             "crest": "https://crests.football-data.org/341.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 0,
+            "away": 5,
+            "halfTimeHome": 0,
+            "halfTimeAway": 3
           }
         },
         {
           "id": 560719,
           "utcDate": "2026-12-29T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3168,16 +3168,16 @@
             "crest": "https://crests.football-data.org/397.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 1,
+            "away": 1,
+            "halfTimeHome": 1,
+            "halfTimeAway": 1
           }
         },
         {
           "id": 560720,
           "utcDate": "2026-12-29T20:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3191,10 +3191,10 @@
             "crest": "https://crests.football-data.org/65.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 0,
+            "away": 0,
+            "halfTimeHome": 0,
+            "halfTimeAway": 0
           }
         },
         {
