@@ -35,6 +35,9 @@ jobs:
       - name: Super Lig maclari
         continue-on-error: true
         run: node scripts/fetch-superlig-fixtures.mjs
+      - name: Haberler
+        continue-on-error: true
+        run: node scripts/fetch-news.mjs
       - name: Veri kontrolu
         run: |
           node -e '
@@ -51,7 +54,7 @@ jobs:
           cp -r www/data /tmp/veri
           git fetch origin main
           git reset --hard origin/main
-          cp /tmp/veri/matches.json /tmp/veri/standings.json www/data/
+          cp /tmp/veri/*.json www/data/
           git add www/data
           git diff --staged --quiet || (git commit -m "veri guncelle" && git push)
       - name: APK derle
