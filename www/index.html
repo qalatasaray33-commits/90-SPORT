@@ -435,6 +435,16 @@
     }
 
     async function teamSquad(league, t) {
+      const api = league.squads?.[t.teamId];
+      if (api) {
+        const mevki = { Goalkeeper: "KL", Defence: "DF", Midfield: "OS", Offence: "FV" };
+        return api.map((p) => {
+          const x = (league.scorers || []).find((y) => y.name === p.name);
+          return { name: p.name, pos: mevki[p.position] || p.position, no: "", team: t.teamName, crest: t.crest || "",
+            nationality: p.nationality, birth: p.birth, played: x?.played ?? null, goals: x?.goals ?? null,
+            assists: x?.assists ?? null, penalties: x?.penalties ?? null };
+        });
+      }
       const page = await clubTitle(league, t);
       if (!page) return [];
       const res = await wiki("en.wikipedia.org", { action: "parse", page, prop: "text", redirects: 1 });
