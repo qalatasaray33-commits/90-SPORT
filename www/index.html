@@ -395,15 +395,74 @@
       document.querySelectorAll("[data-team]").forEach((el) => el.onclick = () => openTeam(el.dataset.l, el.dataset.team));
     }
 
-    function openTeam(code, id) {
-      const t = normalizeLeagues(state.standings).find((l) => l.code === code).table.find((r) => String(r.teamId) === id);
-      const games = normalizeLeagues(state.matches).flatMap((l) => l.matches || [])
-        .filter((m) => String(m.homeTeam.id) === id || String(m.awayTeam.id) === id);
+    let openedTeam;
+    async function openTeam(code, id) {
+      const league = normalizeLeagues(state.standings).find((l) => l.code === code);
+      const t = league.table.find((r) => String(r.teamId) === id);
       openedPlayer = null;
-      $("modalTitle").textContent = t.teamName;
-      $("modalBody").innerHTML = `<p>Sıra: <b>${t.position}</b> · Puan: <b>${t.points}</b><br>${t.won} galibiyet, ${t.draw} beraberlik, ${t.lost} mağlubiyet</p>` +
-        games.map((m) => `<p>${new Date(m.utcDate).toLocaleDateString("tr-TR")} · ${m.homeTeam.name} <b>${m.score.home ?? ""} - ${m.score.away ?? ""}</b> ${m.awayTeam.name}</p>`).join("");
+      openedTeam = id;
+      const games = normalizeLeagues(state.matches).flatMap((l) => l.matches || [])
+        .filter((m) => String(m.homeTeam.id) === id || String(m.awayTeam.id) === id)
+        .sort((x, y) => String(x.utcDate).localeCompare(String(y.utcDate)));
+      const done = games.filter((m) => m.status === "FINISHED").reverse();
+      const next = games.filter((m) => m.status !== "FINISHED" && new Date(m.utcDate) > new Date());
+      const result = (m) => {
+        const d = (m.score.home - m.score.away) * (String(m.homeTeam.id) === id ? 1 : -1);
+        return d > 0 ? ["G", "#22c55e"] : d < 0 ? ["M", "#ef4444"] : ["B", "#a3a3a3"];
+      };
+      const row = (m) => `<div class="row" style="justify-content:space-between;gap:8px"><small>${new Date(m.utcDate).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" })}</small><span style="flex:1;text-align:right">${m.homeTeam.name}</span><b>${m.status === "FINISHED" ? `${m.score.home} - ${m.score.away}` : "v"}</b><span style="flex:1">${m.awayTeam.name}</span></div>`;
+      const box = (k, v) => `<div style="background:var(--surface-2);border-radius:12px;padding:10px;text-align:center"><small style="color:var(--muted)">${k}</small><br><b style="color:var(--text)">${v ?? "-"}</b></div>`;
+      const title = (v) => `<div class="section-title">${v}</div>`;
+      $("modalTitle").textContent = "Takım";
+      $("modalBody").innerHTML = `<div style="text-align:center;padding:16px;border-radius:16px;background:linear-gradient(180deg,#14532d,transparent)">${t.crest ? `<img src="${t.crest}" alt="" style="width:80px;height:80px;object-fit:contain">` : ""}<div style="color:var(--text);font-size:21px;font-weight:700">${t.teamName}</div>${done.slice(0, 5).map((m) => { const [k, c] = result(m); return `<b style="display:inline-block;width:24px;line-height:24px;margin:8px 2px 0;border-radius:6px;background:${c};color:#000">${k}</b>`; }).join("")}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${box("Sıra", t.position)}${box("Puan", t.points)}${box("Maç", t.played)}${box("G / B / M", `${t.won} / ${t.draw} / ${t.lost}`)}${box("Atılan", t.goalsFor)}${box("Yenen", t.goalsAgainst)}</div>
+        ${title("Sıradaki maçlar")}${next.slice(0, 5).map(row).join("") || "<p>Henüz açıklanmış maç verisi yok.</p>"}
+        ${title("Son maçlar")}${done.slice(0, 5).map(row).join("") || "<p>Sonuç bulunamadı.</p>"}
+        <div id="squad"></div>`;
       $("modal").classList.add("open");
+
+      const squad = await teamSquad(league, t).catch(() => []);
+      if (openedTeam !== id || openedPlayer || !$("squad") || !squad.length) return;
+      $("squad").innerHTML = title(code === "TSL" ? "Kadro (maç / gol)" : "Öne çıkan golcüler") + squad.map((p, i) =>
+        `<button class="row" data-squad="${i}" style="justify-content:space-between"><span>${esc(p.name)}</span><b>${p.played ?? "-"} / ${p.goals}</b></button>`).join("");
+      document.querySelectorAll("[data-squad]").forEach((el) => el.onclick = () => openPlayer(squad[el.dataset.squad]));
+    }
+
+    async function teamSquad(league, t) {
+      if (league.code !== "TSL") return (league.scorers || []).filter((p) => p.team === t.shortName || p.team === t.teamName);
+      const doc = await seasonPage(t.teamName);
+      for (const el of doc?.querySelectorAll("table.wikitable") || []) {
+        const g = tableGrid(el);
+        const player = g[0].findIndex((h) => h === "Player" || h === "Name");
+        const col = g[0].findIndex((h) => h === "Süper Lig");
+        if (player < 0 || col < 0 || !/^app/i.test(g[1]?.[col] || "")) continue;
+        return g.slice(2).filter((r) => r[player] && /^\d/.test(r[col] || "")).map((r) => ({
+          name: r[player].replace(/\s*\(.*?\)/g, ""), team: t.teamName, crest: t.crest || "", nationality: "", birth: "",
+          played: String(r[col]), goals: parseInt(r[col + 1], 10) || 0, assists: null, penalties: null }));
+      }
+      return [];
+    }
+
+    async function seasonPage(team) {
+      const club = TSL_WIKI[team];
+      if (!club) return null;
+      const res = await wiki("en.wikipedia.org", { action: "parse", page: `2026–27 ${club.replace(" (football)", "")} season`, prop: "text", redirects: 1 });
+      return res.parse ? new DOMParser().parseFromString(res.parse.text["*"], "text/html") : null;
+    }
+
+    function tableGrid(el) {
+      const g = [];
+      [...el.rows].forEach((tr, y) => {
+        g[y] = g[y] || [];
+        let x = 0;
+        for (const c of tr.cells) {
+          while (g[y][x] !== undefined) x++;
+          const text = c.textContent.replace(/\[.*?\]/g, "").trim();
+          for (let i = 0; i < c.rowSpan; i++) for (let j = 0; j < c.colSpan; j++) (g[y + i] = g[y + i] || [])[x + j] = text;
+          x += c.colSpan;
+        }
+      });
+      return g;
     }
 
     function renderPlayers() {
@@ -473,28 +532,16 @@
     }
 
     async function seasonStats(p) {
-      const club = TSL_WIKI[p.team];
-      if (!club || p.assists != null) return null;
-      const res = await wiki("en.wikipedia.org", { action: "parse", page: `2026–27 ${club.replace(" (football)", "")} season`, prop: "text", redirects: 1 });
-      if (!res.parse) return null;
-      const doc = new DOMParser().parseFromString(res.parse.text["*"], "text/html");
+      if (p.assists != null) return null;
+      const doc = await seasonPage(p.team);
+      if (!doc) return null;
       const plain = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").toLowerCase().trim();
       const name = plain(p.name);
       const out = {};
       let heading = "";
       for (const el of doc.querySelectorAll("h2,h3,h4,table.wikitable")) {
         if (el.tagName !== "TABLE") { heading = plain(el.textContent); continue; }
-        const g = [];
-        [...el.rows].forEach((tr, y) => {
-          g[y] = g[y] || [];
-          let x = 0;
-          for (const c of tr.cells) {
-            while (g[y][x] !== undefined) x++;
-            const text = c.textContent.replace(/\[.*?\]/g, "").trim();
-            for (let i = 0; i < c.rowSpan; i++) for (let j = 0; j < c.colSpan; j++) (g[y + i] = g[y + i] || [])[x + j] = text;
-            x += c.colSpan;
-          }
-        });
+        const g = tableGrid(el);
         const head = g[0] || [];
         const player = head.findIndex((h) => h === "Player" || h === "Name");
         const league = head.findIndex((h) => h === "Süper Lig");
