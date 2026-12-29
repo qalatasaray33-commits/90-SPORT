@@ -34,9 +34,25 @@ const matches = lines.map((line, i) => {
 }).filter(Boolean);
 if (!matches.length) throw new Error("CSV içinde maç bulunamadı");
 
+// Yaklaşan maçlar (kaynak sadece birkaç gün önceden yayınlar)
+const fx = await fetch("https://football-data.co.uk/fixtures.csv");
+if (fx.ok) {
+  const [h, ...rows] = (await fx.text()).replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+  const c = h.split(",");
+  rows.map((r) => r.split(",")).forEach((v, i) => {
+    const get = (n) => v[c.indexOf(n)];
+    if (get("Div") !== "T1" || get("FTHG")) return;
+    const [d, m, y] = get("Date").split("/");
+    const utc = new Date(`${y.length === 2 ? "20" + y : y}-${m}-${d}T${get("Time") || "12:00"}:00Z`);
+    if (utc < new Date()) return;
+    matches.push({ id: "TSL-F" + i, utcDate: utc.toISOString(), status: "SCHEDULED", matchday: null,
+      homeTeam: fix(get("HomeTeam")), awayTeam: fix(get("AwayTeam")), score: { home: null, away: null } });
+  });
+} else console.warn("Fikstür dosyası alınamadı: HTTP " + fx.status);
+
 const data = JSON.parse(await fs.readFile(OUT, "utf8"));
 const TSL = { code: "TSL", name: "Süper Lig", emblem: null, matches };
 const { TSL: _, ...others } = data.leagues;
 data.leagues = { TSL, ...others };
 await fs.writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
-console.log("Süper Lig maç:", matches.length, "son:", matches.at(-1).utcDate);
+console.log("Süper Lig maç:", matches.length, matches.filter((m) => m.status === "SCHEDULED").length, "tanesi fikstür");
