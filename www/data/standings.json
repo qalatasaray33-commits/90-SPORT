@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-29T07:15:48.895Z",
+  "updatedAt": "2026-12-29T07:42:06.509Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -5098,7 +5098,3181 @@
           "assists": 1,
           "penalties": 1
         }
-      ]
+      ],
+      "squads": {
+        "77": [
+          {
+            "name": "Unai Simón",
+            "position": "Goalkeeper",
+            "birth": "1997-06-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álex Padilla",
+            "position": "Goalkeeper",
+            "birth": "2003-09-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aymeric Laporte",
+            "position": "Defence",
+            "birth": "1994-05-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yuri Berchiche",
+            "position": "Defence",
+            "birth": "1990-02-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yeray Álvarez",
+            "position": "Defence",
+            "birth": "1995-01-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Daniel Vivian",
+            "position": "Defence",
+            "birth": "1999-07-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jesús Areso",
+            "position": "Defence",
+            "birth": "1999-07-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aitor Paredes Casamichana",
+            "position": "Defence",
+            "birth": "2000-04-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Johaneko Louis-Jean",
+            "position": "Defence",
+            "birth": "2004-06-28",
+            "nationality": "France"
+          },
+          {
+            "name": "Hugo Rincón",
+            "position": "Defence",
+            "birth": "2003-01-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Unai Egiluz",
+            "position": "Defence",
+            "birth": "2002-03-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ruiz de Galarreta",
+            "position": "Midfield",
+            "birth": "1993-08-06",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Oihan Sancet",
+            "position": "Midfield",
+            "birth": "2000-04-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Benat Prados",
+            "position": "Midfield",
+            "birth": "2001-02-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mikel Jauregizar",
+            "position": "Midfield",
+            "birth": "2003-11-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Peio Canales",
+            "position": "Midfield",
+            "birth": "2005-01-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Alejandro Rego",
+            "position": "Midfield",
+            "birth": "2003-06-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Beñat Gerenabarrena",
+            "position": "Midfield",
+            "birth": "2003-03-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álex Berenguer",
+            "position": "Offence",
+            "birth": "1995-07-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iñaki Williams",
+            "position": "Offence",
+            "birth": "1994-06-15",
+            "nationality": "Ghana"
+          },
+          {
+            "name": "Gorka Guruzeta",
+            "position": "Offence",
+            "birth": "1996-09-12",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Roberto Navarro",
+            "position": "Offence",
+            "birth": "2002-04-12",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nico Williams",
+            "position": "Offence",
+            "birth": "2002-07-12",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nico Serrano",
+            "position": "Offence",
+            "birth": "2003-03-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro Djaló",
+            "position": "Offence",
+            "birth": "1999-08-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Sannadi",
+            "position": "Offence",
+            "birth": "2001-02-01",
+            "nationality": "Spain"
+          }
+        ],
+        "78": [
+          {
+            "name": "Jan Oblak",
+            "position": "Goalkeeper",
+            "birth": "1993-01-07",
+            "nationality": "Slovenia"
+          },
+          {
+            "name": "Juan Musso",
+            "position": "Goalkeeper",
+            "birth": "1994-05-06",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Salvi Esquivel",
+            "position": "Goalkeeper",
+            "birth": "2005-09-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marcos Llorente",
+            "position": "Defence",
+            "birth": "1995-01-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Dávid Hancko",
+            "position": "Defence",
+            "birth": "1997-12-13",
+            "nationality": "Slovakia"
+          },
+          {
+            "name": "Alejandro Grimaldo",
+            "position": "Defence",
+            "birth": "1995-09-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Christian Romero",
+            "position": "Defence",
+            "birth": "1998-04-27",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Robin Le Normand",
+            "position": "Defence",
+            "birth": "1996-11-11",
+            "nationality": "France"
+          },
+          {
+            "name": "Marc Pubill",
+            "position": "Defence",
+            "birth": "2003-06-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Daniel Martínez",
+            "position": "Defence",
+            "birth": "2004-05-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jorge Domínguez",
+            "position": "Defence",
+            "birth": "2009-12-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Koke",
+            "position": "Midfield",
+            "birth": "1992-01-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Morten Hjulmand",
+            "position": "Midfield",
+            "birth": "1999-06-25",
+            "nationality": "Denmark"
+          },
+          {
+            "name": "Johnny",
+            "position": "Midfield",
+            "birth": "2001-09-20",
+            "nationality": "USA"
+          },
+          {
+            "name": "Obed Vargas",
+            "position": "Midfield",
+            "birth": "2005-08-05",
+            "nationality": "USA"
+          },
+          {
+            "name": "Pablo Barrios",
+            "position": "Midfield",
+            "birth": "2003-06-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rodrigo Mendoza",
+            "position": "Midfield",
+            "birth": "2005-03-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Kang-in Lee",
+            "position": "Midfield",
+            "birth": "2001-02-19",
+            "nationality": "South Korea"
+          },
+          {
+            "name": "Alexander Sørloth",
+            "position": "Offence",
+            "birth": "1995-12-05",
+            "nationality": "Norway"
+          },
+          {
+            "name": "Jonathan David",
+            "position": "Offence",
+            "birth": "2000-01-14",
+            "nationality": "Canada"
+          },
+          {
+            "name": "Ademola Lookman",
+            "position": "Offence",
+            "birth": "1997-10-20",
+            "nationality": "England"
+          },
+          {
+            "name": "Julián Álvarez",
+            "position": "Offence",
+            "birth": "2000-01-31",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Alejandro Baena",
+            "position": "Offence",
+            "birth": "2001-07-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Giuliano Simeone",
+            "position": "Offence",
+            "birth": "2002-12-18",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Arnau Ortiz",
+            "position": "Offence",
+            "birth": "2001-10-29",
+            "nationality": "Spain"
+          }
+        ],
+        "79": [
+          {
+            "name": "Sergio Herrera",
+            "position": "Goalkeeper",
+            "birth": "1993-06-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aitor Fernández",
+            "position": "Goalkeeper",
+            "birth": "1991-05-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Diego Rico",
+            "position": "Defence",
+            "birth": "1993-02-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Valentin Rosier",
+            "position": "Defence",
+            "birth": "1996-08-19",
+            "nationality": "France"
+          },
+          {
+            "name": "Catena",
+            "position": "Defence",
+            "birth": "1994-10-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Flavien Boyomo",
+            "position": "Defence",
+            "birth": "2001-10-07",
+            "nationality": "Cameroon"
+          },
+          {
+            "name": "Jorge Herrando",
+            "position": "Defence",
+            "birth": "2001-02-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Abel Bretones",
+            "position": "Defence",
+            "birth": "2000-08-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rockson Yeboah",
+            "position": "Defence",
+            "birth": "2004-08-02",
+            "nationality": "Ghana"
+          },
+          {
+            "name": "Iñigo Arguibide",
+            "position": "Defence",
+            "birth": "2005-04-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Unai Santos",
+            "position": "Defence",
+            "birth": "2005-11-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Lucas Torró",
+            "position": "Midfield",
+            "birth": "1994-07-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Moi Gómez",
+            "position": "Midfield",
+            "birth": "1994-06-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jon Moncayola",
+            "position": "Midfield",
+            "birth": "1998-05-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aimar Oroz",
+            "position": "Midfield",
+            "birth": "2001-11-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iker Munoz",
+            "position": "Midfield",
+            "birth": "2002-11-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Asier Osambela",
+            "position": "Midfield",
+            "birth": "2004-02-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mauro Echegoyen",
+            "position": "Midfield",
+            "birth": "2005-03-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Romain Del Castillo",
+            "position": "Offence",
+            "birth": "1996-03-29",
+            "nationality": "France"
+          },
+          {
+            "name": "Ante Budimir",
+            "position": "Offence",
+            "birth": "1991-07-22",
+            "nationality": "Croatia"
+          },
+          {
+            "name": "Kike Barja",
+            "position": "Offence",
+            "birth": "1997-04-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rubén García",
+            "position": "Offence",
+            "birth": "1993-07-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Raúl",
+            "position": "Offence",
+            "birth": "2000-11-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Raúl Moro",
+            "position": "Offence",
+            "birth": "2002-12-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jonathan Dubasin",
+            "position": "Offence",
+            "birth": "2000-02-02",
+            "nationality": "Spain"
+          }
+        ],
+        "80": [
+          {
+            "name": "Marko Dmitrović",
+            "position": "Goalkeeper",
+            "birth": "1992-01-24",
+            "nationality": "Serbia"
+          },
+          {
+            "name": "Ángel Fortuño Viñas",
+            "position": "Goalkeeper",
+            "birth": "2001-10-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Leandro Cabrera",
+            "position": "Defence",
+            "birth": "1991-06-17",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Unai Núñez",
+            "position": "Defence",
+            "birth": "1997-01-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Andoni Gorosabel",
+            "position": "Defence",
+            "birth": "1996-08-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Vanja Drkušič",
+            "position": "Defence",
+            "birth": "1999-10-30",
+            "nationality": "Slovenia"
+          },
+          {
+            "name": "Omar El Hilali",
+            "position": "Defence",
+            "birth": "2003-09-12",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Clemens Riedel",
+            "position": "Defence",
+            "birth": "2003-07-19",
+            "nationality": "Germany"
+          },
+          {
+            "name": "Quilindschy Hartman",
+            "position": "Defence",
+            "birth": "2001-11-14",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Roger Hinojo",
+            "position": "Defence",
+            "birth": "2005-02-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Edu Expósito",
+            "position": "Midfield",
+            "birth": "1996-08-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pol Lozano",
+            "position": "Midfield",
+            "birth": "1999-10-06",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Urko González",
+            "position": "Midfield",
+            "birth": "2001-03-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Moscardo",
+            "position": "Midfield",
+            "birth": "2005-09-28",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Álex Calatrava",
+            "position": "Midfield",
+            "birth": "2000-06-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rafael Bauzà",
+            "position": "Midfield",
+            "birth": "2005-01-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pere Milla",
+            "position": "Offence",
+            "birth": "1992-09-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Kike García",
+            "position": "Offence",
+            "birth": "1989-11-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Javi Puado",
+            "position": "Offence",
+            "birth": "1998-05-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Tyrhys Dolan",
+            "position": "Offence",
+            "birth": "2001-12-28",
+            "nationality": "England"
+          },
+          {
+            "name": "Jofre Carreras Pagès",
+            "position": "Offence",
+            "birth": "2001-06-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Bryan Zaragoza",
+            "position": "Offence",
+            "birth": "2001-04-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Roberto Fernández",
+            "position": "Offence",
+            "birth": "2002-07-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marcos Fernández",
+            "position": "Offence",
+            "birth": "2003-05-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Alejandro Santiago",
+            "position": "Offence",
+            "birth": "2007-05-26",
+            "nationality": "Spain"
+          }
+        ],
+        "81": [
+          {
+            "name": "Wojciech Szczęsny",
+            "position": "Goalkeeper",
+            "birth": "1990-04-18",
+            "nationality": "Poland"
+          },
+          {
+            "name": "Dominik Livaković",
+            "position": "Goalkeeper",
+            "birth": "1995-01-09",
+            "nationality": "Croatia"
+          },
+          {
+            "name": "Joan García",
+            "position": "Goalkeeper",
+            "birth": "2001-05-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "João Cancelo",
+            "position": "Defence",
+            "birth": "1994-05-27",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Andreas Christensen",
+            "position": "Defence",
+            "birth": "1996-04-10",
+            "nationality": "Denmark"
+          },
+          {
+            "name": "Jules Koundé",
+            "position": "Defence",
+            "birth": "1998-11-12",
+            "nationality": "France"
+          },
+          {
+            "name": "Eric García",
+            "position": "Defence",
+            "birth": "2001-01-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álex Balde",
+            "position": "Defence",
+            "birth": "2003-10-18",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pau Cubarsí",
+            "position": "Defence",
+            "birth": "2007-01-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Gerard Martín",
+            "position": "Defence",
+            "birth": "2002-02-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Xavi Espart",
+            "position": "Defence",
+            "birth": "2007-05-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rodri",
+            "position": "Midfield",
+            "birth": "1996-06-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Frenkie de Jong",
+            "position": "Midfield",
+            "birth": "1997-05-12",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Dani Olmo",
+            "position": "Midfield",
+            "birth": "1998-05-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pedri",
+            "position": "Midfield",
+            "birth": "2002-11-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pablo Gavira",
+            "position": "Midfield",
+            "birth": "2004-08-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Fermín López",
+            "position": "Midfield",
+            "birth": "2003-05-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marc Bernal",
+            "position": "Midfield",
+            "birth": "2007-05-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Brian Fariñas",
+            "position": "Midfield",
+            "birth": "2006-02-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Gabriel Jesus",
+            "position": "Offence",
+            "birth": "1997-04-03",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Anthony Gordon",
+            "position": "Offence",
+            "birth": "2001-02-24",
+            "nationality": "England"
+          },
+          {
+            "name": "Raphinha",
+            "position": "Offence",
+            "birth": "1996-12-14",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Karim Adeyemi",
+            "position": "Offence",
+            "birth": "2002-01-18",
+            "nationality": "Germany"
+          },
+          {
+            "name": "Roony Bardghji",
+            "position": "Offence",
+            "birth": "2005-11-15",
+            "nationality": "Sweden"
+          },
+          {
+            "name": "Lamine Yamal",
+            "position": "Offence",
+            "birth": "2007-07-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Hamza Abdelkarim",
+            "position": "Offence",
+            "birth": "2008-01-01",
+            "nationality": "Egypt"
+          },
+          {
+            "name": "Jesse Bisiwu",
+            "position": "Offence",
+            "birth": "2008-01-22",
+            "nationality": "Belgium"
+          }
+        ],
+        "82": [
+          {
+            "name": "David Soria",
+            "position": "Goalkeeper",
+            "birth": "1993-04-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jiří Letáček",
+            "position": "Goalkeeper",
+            "birth": "1999-01-09",
+            "nationality": "Czech Republic"
+          },
+          {
+            "name": "Dakonam Djené",
+            "position": "Defence",
+            "birth": "1991-12-31",
+            "nationality": "Togo"
+          },
+          {
+            "name": "Dani Carvajal",
+            "position": "Defence",
+            "birth": "1992-01-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Johan Mojica",
+            "position": "Defence",
+            "birth": "1992-08-21",
+            "nationality": "Colombia"
+          },
+          {
+            "name": "Femenía Far",
+            "position": "Defence",
+            "birth": "1991-02-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Abdelkabir Abqar",
+            "position": "Defence",
+            "birth": "1999-03-10",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Saba Sazonov",
+            "position": "Defence",
+            "birth": "2002-02-01",
+            "nationality": "Georgia"
+          },
+          {
+            "name": "Zaid Romero",
+            "position": "Defence",
+            "birth": "1999-12-15",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Andrés Garcia",
+            "position": "Defence",
+            "birth": "2003-02-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Sebastián Boselli",
+            "position": "Defence",
+            "birth": "2003-12-04",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Davinchi",
+            "position": "Defence",
+            "birth": "2007-10-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Valou",
+            "position": "Defence",
+            "birth": "2005-12-22",
+            "nationality": "Ivory Coast"
+          },
+          {
+            "name": "Orel Mangala",
+            "position": "Midfield",
+            "birth": "1998-03-18",
+            "nationality": "Belgium"
+          },
+          {
+            "name": "Nemanja Gudelj",
+            "position": "Midfield",
+            "birth": "1991-11-16",
+            "nationality": "Serbia"
+          },
+          {
+            "name": "Francho Serrano",
+            "position": "Midfield",
+            "birth": "2001-10-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "RamónTerrats Espacio",
+            "position": "Midfield",
+            "birth": "2000-10-18",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mario Martin",
+            "position": "Midfield",
+            "birth": "2004-03-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Alberto Risco",
+            "position": "Midfield",
+            "birth": "2005-08-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Juanmi",
+            "position": "Offence",
+            "birth": "1993-05-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Borja Mayoral",
+            "position": "Offence",
+            "birth": "1997-04-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Enes Ünal",
+            "position": "Offence",
+            "birth": "1997-05-10",
+            "nationality": "Turkey"
+          },
+          {
+            "name": "Martin Satriano",
+            "position": "Offence",
+            "birth": "2001-02-20",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Ivan Azón",
+            "position": "Offence",
+            "birth": "2002-12-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Chrisantus",
+            "position": "Offence",
+            "birth": "2003-05-19",
+            "nationality": "Nigeria"
+          }
+        ],
+        "84": [
+          {
+            "name": "Alfonso Herrero",
+            "position": "Goalkeeper",
+            "birth": "1994-04-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Lopez Nogueras",
+            "position": "Goalkeeper",
+            "birth": "2004-11-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Fernando Calero",
+            "position": "Defence",
+            "birth": "1995-09-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Juan Berrocal",
+            "position": "Defence",
+            "birth": "1999-02-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Alex Pastor Carayol",
+            "position": "Defence",
+            "birth": "1999-10-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "José Salinas",
+            "position": "Defence",
+            "birth": "2000-09-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ángel Recio",
+            "position": "Defence",
+            "birth": "2003-01-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Diego Murillo",
+            "position": "Defence",
+            "birth": "2001-03-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Einar Galilea",
+            "position": "Defence",
+            "birth": "1994-05-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rafa Garrido",
+            "position": "Defence",
+            "birth": "2004-01-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Adam Aznou",
+            "position": "Defence",
+            "birth": "2006-06-02",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Puga",
+            "position": "Defence",
+            "birth": "2000-11-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jens Cajuste",
+            "position": "Midfield",
+            "birth": "1999-08-10",
+            "nationality": "Sweden"
+          },
+          {
+            "name": "Pablo Martínez",
+            "position": "Midfield",
+            "birth": "1998-02-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ramón Enríquez Rodríguez",
+            "position": "Midfield",
+            "birth": "2001-04-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Dani Lorenzo",
+            "position": "Midfield",
+            "birth": "2003-04-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Carlos Dotor",
+            "position": "Midfield",
+            "birth": "2001-03-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rafa Rodriguez",
+            "position": "Midfield",
+            "birth": "2003-07-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Izan Merino",
+            "position": "Midfield",
+            "birth": "2006-04-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aarón Ochoa",
+            "position": "Midfield",
+            "birth": "2007-04-18",
+            "nationality": "Ireland"
+          },
+          {
+            "name": "Eneko Jauregi Escobar",
+            "position": "Offence",
+            "birth": "1996-07-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Juan Cruz",
+            "position": "Offence",
+            "birth": "2000-04-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Joaquín Muñoz",
+            "position": "Offence",
+            "birth": "1999-03-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Julen Lobete",
+            "position": "Offence",
+            "birth": "2000-09-18",
+            "nationality": "Spain"
+          },
+          {
+            "name": "David Larrubia",
+            "position": "Offence",
+            "birth": "2002-04-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Haitam Abaida",
+            "position": "Offence",
+            "birth": "2002-06-01",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Adrián Niño",
+            "position": "Offence",
+            "birth": "2004-06-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Chupete",
+            "position": "Offence",
+            "birth": "2004-08-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Adri López",
+            "position": "",
+            "birth": "2005-02-23",
+            "nationality": "Spain"
+          }
+        ],
+        "86": [
+          {
+            "name": "Thibaut Courtois",
+            "position": "Goalkeeper",
+            "birth": "1992-05-11",
+            "nationality": "Belgium"
+          },
+          {
+            "name": "Andriy Lunin",
+            "position": "Goalkeeper",
+            "birth": "1999-02-11",
+            "nationality": "Ukraine"
+          },
+          {
+            "name": "Éder Militão",
+            "position": "Defence",
+            "birth": "1998-01-18",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Antonio Rüdiger",
+            "position": "Defence",
+            "birth": "1993-03-03",
+            "nationality": "Germany"
+          },
+          {
+            "name": "Denzel Dumfries",
+            "position": "Defence",
+            "birth": "1996-04-18",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Trent Alexander-Arnold",
+            "position": "Defence",
+            "birth": "1998-10-07",
+            "nationality": "England"
+          },
+          {
+            "name": "Ferland Mendy",
+            "position": "Defence",
+            "birth": "1995-06-08",
+            "nationality": "France"
+          },
+          {
+            "name": "Ibrahima Konaté",
+            "position": "Defence",
+            "birth": "1999-05-25",
+            "nationality": "France"
+          },
+          {
+            "name": "Cucurella",
+            "position": "Defence",
+            "birth": "1998-07-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro Carreras",
+            "position": "Defence",
+            "birth": "2003-03-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Dean Huijsen",
+            "position": "Defence",
+            "birth": "2005-04-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Raúl",
+            "position": "Defence",
+            "birth": "2003-02-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Federico Valverde",
+            "position": "Midfield",
+            "birth": "1998-07-22",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Bernardo Silva",
+            "position": "Midfield",
+            "birth": "1994-08-10",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Aurélien Tchouameni",
+            "position": "Midfield",
+            "birth": "2000-01-27",
+            "nationality": "France"
+          },
+          {
+            "name": "Eduardo Camavinga",
+            "position": "Midfield",
+            "birth": "2002-11-10",
+            "nationality": "France"
+          },
+          {
+            "name": "Jude Bellingham",
+            "position": "Midfield",
+            "birth": "2003-06-29",
+            "nationality": "England"
+          },
+          {
+            "name": "Arda Guler",
+            "position": "Midfield",
+            "birth": "2005-02-25",
+            "nationality": "Turkey"
+          },
+          {
+            "name": "Thiago Pitarch",
+            "position": "Midfield",
+            "birth": "2007-08-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Rodrygo",
+            "position": "Offence",
+            "birth": "2001-01-09",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Vinicius Junior",
+            "position": "Offence",
+            "birth": "2000-07-12",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Kylian Mbappé",
+            "position": "Offence",
+            "birth": "1998-12-20",
+            "nationality": "France"
+          },
+          {
+            "name": "Brahim Diaz",
+            "position": "Offence",
+            "birth": "1999-08-03",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Endrick",
+            "position": "Offence",
+            "birth": "2006-07-21",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Carlos Espí",
+            "position": "Offence",
+            "birth": "2005-07-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yan Diomandé",
+            "position": "Offence",
+            "birth": "2006-11-14",
+            "nationality": "Ivory Coast"
+          }
+        ],
+        "87": [
+          {
+            "name": "Emil Audero",
+            "position": "Goalkeeper",
+            "birth": "1997-01-18",
+            "nationality": "Indonesia"
+          },
+          {
+            "name": "Augusto Batalla",
+            "position": "Goalkeeper",
+            "birth": "1996-04-30",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Dani Cárdenas",
+            "position": "Goalkeeper",
+            "birth": "1997-03-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Luiz Felipe",
+            "position": "Defence",
+            "birth": "1997-03-22",
+            "nationality": "Italy"
+          },
+          {
+            "name": "Marash Kumbulla",
+            "position": "Defence",
+            "birth": "2000-02-08",
+            "nationality": "Italy"
+          },
+          {
+            "name": "Florian Lejeune",
+            "position": "Defence",
+            "birth": "1991-05-20",
+            "nationality": "France"
+          },
+          {
+            "name": "Iván Balliu",
+            "position": "Defence",
+            "birth": "1992-01-01",
+            "nationality": "Albania"
+          },
+          {
+            "name": "Mujaid Sadick",
+            "position": "Defence",
+            "birth": "2000-03-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pedrosa",
+            "position": "Defence",
+            "birth": "1998-05-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Andrei Rațiu",
+            "position": "Defence",
+            "birth": "1998-06-20",
+            "nationality": "Romania"
+          },
+          {
+            "name": "Jozhua Vertrouwd",
+            "position": "Defence",
+            "birth": "2004-08-21",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Pelayo Fernández",
+            "position": "Defence",
+            "birth": "2003-04-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Óscar Valentín",
+            "position": "Midfield",
+            "birth": "1994-08-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Unai López",
+            "position": "Midfield",
+            "birth": "1995-10-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pedro Díaz",
+            "position": "Midfield",
+            "birth": "1998-06-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Isi Palazón",
+            "position": "Midfield",
+            "birth": "1994-12-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pathé Ciss",
+            "position": "Midfield",
+            "birth": "1994-03-16",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Randy Ntekja",
+            "position": "Midfield",
+            "birth": "1997-12-06",
+            "nationality": "Angola"
+          },
+          {
+            "name": "Rayane Belaid",
+            "position": "Midfield",
+            "birth": "2005-11-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Gnangoro Bouare",
+            "position": "Midfield",
+            "birth": "2004-06-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Raúl de Tomás",
+            "position": "Offence",
+            "birth": "1994-10-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro García",
+            "position": "Offence",
+            "birth": "1992-10-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Alexandre Alemão",
+            "position": "Offence",
+            "birth": "1998-04-01",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Sergio Camello",
+            "position": "Offence",
+            "birth": "2001-02-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jorge de Frutos",
+            "position": "Offence",
+            "birth": "1997-02-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Fran Perez",
+            "position": "Offence",
+            "birth": "2002-09-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Georgiy Tsitaishvili",
+            "position": "Offence",
+            "birth": "2000-11-18",
+            "nationality": "Georgia"
+          }
+        ],
+        "88": [
+          {
+            "name": "Maty Ryan",
+            "position": "Goalkeeper",
+            "birth": "1992-04-08",
+            "nationality": "Australia"
+          },
+          {
+            "name": "Pablo Cuñat",
+            "position": "Goalkeeper",
+            "birth": "2002-04-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aïssa Mandi",
+            "position": "Defence",
+            "birth": "1991-10-22",
+            "nationality": "Algeria"
+          },
+          {
+            "name": "Jeremy Toljan",
+            "position": "Defence",
+            "birth": "1994-08-08",
+            "nationality": "Germany"
+          },
+          {
+            "name": "Adrián de la Fuente",
+            "position": "Defence",
+            "birth": "1999-02-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Manuel Sánchez",
+            "position": "Defence",
+            "birth": "2000-08-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jorge Cabello",
+            "position": "Defence",
+            "birth": "2004-04-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Axel Tape",
+            "position": "Defence",
+            "birth": "2007-08-10",
+            "nationality": "France"
+          },
+          {
+            "name": "Ifeanyi Ndukwe",
+            "position": "Defence",
+            "birth": "2008-03-03",
+            "nationality": "Austria"
+          },
+          {
+            "name": "Nacho Pérez",
+            "position": "Defence",
+            "birth": "2008-08-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marc Santos",
+            "position": "Defence",
+            "birth": "2010-11-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Oriol Rey",
+            "position": "Midfield",
+            "birth": "1998-02-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jon Olasagasti",
+            "position": "Midfield",
+            "birth": "2000-08-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Hugo Sotelo",
+            "position": "Midfield",
+            "birth": "2003-12-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Enzo Bardeli",
+            "position": "Midfield",
+            "birth": "2001-04-11",
+            "nationality": "France"
+          },
+          {
+            "name": "Dani Requena",
+            "position": "Midfield",
+            "birth": "2004-02-12",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Roger Brugué",
+            "position": "Offence",
+            "birth": "1996-11-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Víctor García",
+            "position": "Offence",
+            "birth": "1997-01-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iván Romero",
+            "position": "Offence",
+            "birth": "2001-04-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Thiago Fernandez",
+            "position": "Offence",
+            "birth": "2004-04-03",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Karl Etta Eyong",
+            "position": "Offence",
+            "birth": "2003-10-14",
+            "nationality": "Cameroon"
+          },
+          {
+            "name": "Petar Ratkov",
+            "position": "Offence",
+            "birth": "2003-08-18",
+            "nationality": "Serbia"
+          },
+          {
+            "name": "Paco Cortés",
+            "position": "Offence",
+            "birth": "2007-08-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yanis Musuayi",
+            "position": "Offence",
+            "birth": "2007-06-26",
+            "nationality": "Belgium"
+          }
+        ],
+        "90": [
+          {
+            "name": "Álvaro Vallés Rosa",
+            "position": "Goalkeeper",
+            "birth": "1997-07-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Diego Conde",
+            "position": "Goalkeeper",
+            "birth": "1998-10-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Diego Llorente",
+            "position": "Defence",
+            "birth": "1993-08-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Héctor Bellerín",
+            "position": "Defence",
+            "birth": "1995-03-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Júnior Firpo",
+            "position": "Defence",
+            "birth": "1996-05-10",
+            "nationality": "Dominican Republic"
+          },
+          {
+            "name": "Bartra",
+            "position": "Defence",
+            "birth": "1991-01-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Francisco Garcia",
+            "position": "Defence",
+            "birth": "1999-08-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Natan",
+            "position": "Defence",
+            "birth": "2001-02-06",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Valentín Gómez",
+            "position": "Defence",
+            "birth": "2003-06-26",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Ángel Ortiz",
+            "position": "Defence",
+            "birth": "2004-07-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Isco",
+            "position": "Midfield",
+            "birth": "1992-04-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Dani Ceballos",
+            "position": "Midfield",
+            "birth": "1996-08-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Giovani Lo Celso",
+            "position": "Midfield",
+            "birth": "1996-04-09",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Marc Roca",
+            "position": "Midfield",
+            "birth": "1996-11-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pablo Fornals",
+            "position": "Midfield",
+            "birth": "1996-02-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro Fidalgo",
+            "position": "Midfield",
+            "birth": "1997-04-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iker Losada",
+            "position": "Midfield",
+            "birth": "2001-08-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nelson Deossa",
+            "position": "Midfield",
+            "birth": "2000-02-06",
+            "nationality": "Colombia"
+          },
+          {
+            "name": "Facundo Bernal",
+            "position": "Midfield",
+            "birth": "2003-08-21",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Cucho Hernández",
+            "position": "Offence",
+            "birth": "1999-04-20",
+            "nationality": "Colombia"
+          },
+          {
+            "name": "Aitor Ruibal",
+            "position": "Offence",
+            "birth": "1996-03-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Antony",
+            "position": "Offence",
+            "birth": "2000-02-24",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Rodrigo Riquelme",
+            "position": "Offence",
+            "birth": "2000-04-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Troy Parrott",
+            "position": "Offence",
+            "birth": "2002-02-04",
+            "nationality": "Ireland"
+          },
+          {
+            "name": "Abdessamad Ezzalzouli",
+            "position": "Offence",
+            "birth": "2001-12-17",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "José Antonio Morante",
+            "position": "Offence",
+            "birth": "2007-06-28",
+            "nationality": "Spain"
+          }
+        ],
+        "92": [
+          {
+            "name": "Álex Remiro",
+            "position": "Goalkeeper",
+            "birth": "1995-03-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Unai Marrero",
+            "position": "Goalkeeper",
+            "birth": "2001-10-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro Odriozola",
+            "position": "Defence",
+            "birth": "1995-12-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Igor Zubeldía",
+            "position": "Defence",
+            "birth": "1997-03-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Sergio Gómez",
+            "position": "Defence",
+            "birth": "2000-09-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aihen Muñoz",
+            "position": "Defence",
+            "birth": "1997-08-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jon Aramburu",
+            "position": "Defence",
+            "birth": "2002-07-23",
+            "nationality": "Venezuela"
+          },
+          {
+            "name": "Jon Pacheco",
+            "position": "Defence",
+            "birth": "2001-01-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mamadou Sarr",
+            "position": "Defence",
+            "birth": "2005-08-29",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Héctor Fort",
+            "position": "Defence",
+            "birth": "2006-08-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jon Martín",
+            "position": "Defence",
+            "birth": "2006-04-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Luken Beitia",
+            "position": "Defence",
+            "birth": "2004-06-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Carlos Soler",
+            "position": "Midfield",
+            "birth": "1997-01-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yangel Herrera",
+            "position": "Midfield",
+            "birth": "1998-01-07",
+            "nationality": "Venezuela"
+          },
+          {
+            "name": "Luka Sučić",
+            "position": "Midfield",
+            "birth": "2002-09-08",
+            "nationality": "Croatia"
+          },
+          {
+            "name": "Beñat Turrientes",
+            "position": "Midfield",
+            "birth": "2002-01-31",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Arsen Zakharyan",
+            "position": "Midfield",
+            "birth": "2003-05-26",
+            "nationality": "Russia"
+          },
+          {
+            "name": "Pablo Marin",
+            "position": "Midfield",
+            "birth": "2003-07-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jon Gorrotxategi",
+            "position": "Midfield",
+            "birth": "2002-02-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Gonçalo Guedes",
+            "position": "Offence",
+            "birth": "1996-11-29",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Takefusa Kubo",
+            "position": "Offence",
+            "birth": "2001-06-04",
+            "nationality": "Japan"
+          },
+          {
+            "name": "Ander Barrenetxea",
+            "position": "Offence",
+            "birth": "2001-12-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mikel Oyarzabal",
+            "position": "Offence",
+            "birth": "1997-04-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Orri Steinn Óskarsson",
+            "position": "Offence",
+            "birth": "2004-08-29",
+            "nationality": "Iceland"
+          },
+          {
+            "name": "Alex Marchal",
+            "position": "Offence",
+            "birth": "2007-09-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ochieng",
+            "position": "Offence",
+            "birth": "2003-01-17",
+            "nationality": "Kenya"
+          }
+        ],
+        "94": [
+          {
+            "name": "Péter Gulácsi",
+            "position": "Goalkeeper",
+            "birth": "1990-05-06",
+            "nationality": "Hungary"
+          },
+          {
+            "name": "Luiz Lúcio Reis Júnior",
+            "position": "Goalkeeper",
+            "birth": "2001-01-14",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Ruben Gomez",
+            "position": "Goalkeeper",
+            "birth": "2002-01-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Logan Costa",
+            "position": "Defence",
+            "birth": "2001-04-01",
+            "nationality": "Cape Verde Islands"
+          },
+          {
+            "name": "Juan Foyth",
+            "position": "Defence",
+            "birth": "1998-01-12",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Alex Freeman",
+            "position": "Defence",
+            "birth": "2004-08-09",
+            "nationality": "USA"
+          },
+          {
+            "name": "Renato Veiga",
+            "position": "Defence",
+            "birth": "2003-07-29",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Sergi Cardona",
+            "position": "Defence",
+            "birth": "1999-07-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Carlos Romero",
+            "position": "Defence",
+            "birth": "2001-10-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Santiago Mouriño",
+            "position": "Defence",
+            "birth": "2002-02-13",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Pau Navarro",
+            "position": "Defence",
+            "birth": "2005-04-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pape Gueye",
+            "position": "Midfield",
+            "birth": "1999-01-24",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Santiago Comesaña",
+            "position": "Midfield",
+            "birth": "1996-10-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nathan-Dylan Saliba",
+            "position": "Midfield",
+            "birth": "2004-02-07",
+            "nationality": "Canada"
+          },
+          {
+            "name": "Alassane Diatta",
+            "position": "Midfield",
+            "birth": "2005-05-14",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Carlos Macià",
+            "position": "Midfield",
+            "birth": "2008-09-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ayoze Pérez",
+            "position": "Offence",
+            "birth": "1993-07-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nicolas Pépé",
+            "position": "Offence",
+            "birth": "1995-05-29",
+            "nationality": "Ivory Coast"
+          },
+          {
+            "name": "Gerard Moreno",
+            "position": "Offence",
+            "birth": "1992-04-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Tajon Buchanan",
+            "position": "Offence",
+            "birth": "1999-02-08",
+            "nationality": "Canada"
+          },
+          {
+            "name": "Georges Mikautadze",
+            "position": "Offence",
+            "birth": "2000-10-31",
+            "nationality": "Georgia"
+          },
+          {
+            "name": "Alberto Moleiro",
+            "position": "Offence",
+            "birth": "2003-09-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ilias Akhomach",
+            "position": "Offence",
+            "birth": "2004-04-16",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Tani Oluwaseyi",
+            "position": "Offence",
+            "birth": "2000-05-15",
+            "nationality": "Canada"
+          },
+          {
+            "name": "Nízar El Jmili",
+            "position": "Offence",
+            "birth": "2004-11-30",
+            "nationality": "Spain"
+          }
+        ],
+        "95": [
+          {
+            "name": "Cristian",
+            "position": "Goalkeeper",
+            "birth": "1998-03-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Stole Dimitrievski",
+            "position": "Goalkeeper",
+            "birth": "1993-12-25",
+            "nationality": "North Macedonia"
+          },
+          {
+            "name": "Kayne van Oevelen",
+            "position": "Goalkeeper",
+            "birth": "2003-08-08",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Mouctar Diakhaby",
+            "position": "Defence",
+            "birth": "1996-12-19",
+            "nationality": "Guinea"
+          },
+          {
+            "name": "Dimitri Foulquier",
+            "position": "Defence",
+            "birth": "1993-03-23",
+            "nationality": "Guadeloupe"
+          },
+          {
+            "name": "Gaya",
+            "position": "Defence",
+            "birth": "1995-05-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pablo Maffeo",
+            "position": "Defence",
+            "birth": "1997-07-12",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Justin de Haas",
+            "position": "Defence",
+            "birth": "2000-02-01",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Arnau Martinez",
+            "position": "Defence",
+            "birth": "2003-04-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jesus Vazquez Alcalde",
+            "position": "Defence",
+            "birth": "2003-01-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Copete",
+            "position": "Defence",
+            "birth": "1999-10-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Cesar Tarrega",
+            "position": "Defence",
+            "birth": "2002-02-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iker Córdoba",
+            "position": "Defence",
+            "birth": "2005-11-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Filip Ugrinic",
+            "position": "Midfield",
+            "birth": "1999-01-05",
+            "nationality": "Switzerland"
+          },
+          {
+            "name": "Pepelu",
+            "position": "Midfield",
+            "birth": "1998-08-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Guido Rodríguez",
+            "position": "Midfield",
+            "birth": "1994-04-12",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Harvey Elliott",
+            "position": "Midfield",
+            "birth": "2003-04-04",
+            "nationality": "England"
+          },
+          {
+            "name": "Javier Guerra",
+            "position": "Midfield",
+            "birth": "2003-05-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aliou Dieng",
+            "position": "Midfield",
+            "birth": "1997-10-16",
+            "nationality": "Mali"
+          },
+          {
+            "name": "Aaron Mayol",
+            "position": "Midfield",
+            "birth": "2008-03-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Sergi Canós",
+            "position": "Offence",
+            "birth": "1997-02-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Umar Sadiq",
+            "position": "Offence",
+            "birth": "1997-02-02",
+            "nationality": "Nigeria"
+          },
+          {
+            "name": "Arnaut Danjuma",
+            "position": "Offence",
+            "birth": "1997-01-31",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Hugo Duro",
+            "position": "Offence",
+            "birth": "1999-11-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Dani Raba",
+            "position": "Offence",
+            "birth": "1995-10-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Luis Rioja",
+            "position": "Offence",
+            "birth": "1993-10-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Diego López",
+            "position": "Offence",
+            "birth": "2002-05-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ryunosuke Sato",
+            "position": "Offence",
+            "birth": "2006-10-16",
+            "nationality": "Japan"
+          },
+          {
+            "name": "David Otorbi",
+            "position": "Offence",
+            "birth": "2007-10-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aimar Blázquez",
+            "position": "Offence",
+            "birth": "2006-03-19",
+            "nationality": "Spain"
+          }
+        ],
+        "263": [
+          {
+            "name": "Sivera",
+            "position": "Goalkeeper",
+            "birth": "1996-08-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Adrian Rodriguez",
+            "position": "Goalkeeper",
+            "birth": "2000-12-12",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Jonny Otto",
+            "position": "Defence",
+            "birth": "1994-03-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Facundo Garcés",
+            "position": "Defence",
+            "birth": "1999-09-05",
+            "nationality": "Malaysia"
+          },
+          {
+            "name": "Nahuel Tenaglia",
+            "position": "Defence",
+            "birth": "1996-02-21",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Ville Koski",
+            "position": "Defence",
+            "birth": "2002-01-27",
+            "nationality": "Finland"
+          },
+          {
+            "name": "Hugo Novoa",
+            "position": "Defence",
+            "birth": "2003-01-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nicolas Valentini",
+            "position": "Defence",
+            "birth": "2001-04-06",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Yusi",
+            "position": "Defence",
+            "birth": "2005-10-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Xanet Oláiz",
+            "position": "Defence",
+            "birth": "2005-07-18",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aleñà",
+            "position": "Midfield",
+            "birth": "1998-01-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Denís Suárez",
+            "position": "Midfield",
+            "birth": "1994-01-06",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Carlos Benavidez",
+            "position": "Midfield",
+            "birth": "1998-03-30",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Ander Guevara",
+            "position": "Midfield",
+            "birth": "1997-07-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Antonio Blanco",
+            "position": "Midfield",
+            "birth": "2000-07-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pablo Ibáñez Tébar",
+            "position": "Midfield",
+            "birth": "1998-09-20",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Selu Diallo",
+            "position": "Midfield",
+            "birth": "2003-10-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mikel Rodríguez",
+            "position": "Midfield",
+            "birth": "2002-04-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Mariano Díaz",
+            "position": "Offence",
+            "birth": "1993-08-01",
+            "nationality": "Dominican Republic"
+          },
+          {
+            "name": "Lucas Boyé",
+            "position": "Offence",
+            "birth": "1996-02-28",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Toni Martínez",
+            "position": "Offence",
+            "birth": "1997-06-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Miguel Rodríguez",
+            "position": "Offence",
+            "birth": "2003-04-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Abde Rebbach",
+            "position": "Offence",
+            "birth": "1998-08-11",
+            "nationality": "Algeria"
+          },
+          {
+            "name": "Aitor Mañas",
+            "position": "Offence",
+            "birth": "2003-01-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ángel Pérez",
+            "position": "Offence",
+            "birth": "2002-06-08",
+            "nationality": "Spain"
+          }
+        ],
+        "285": [
+          {
+            "name": "Matías Dituro",
+            "position": "Goalkeeper",
+            "birth": "1987-05-08",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Alejandro Iturbe",
+            "position": "Goalkeeper",
+            "birth": "2003-09-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pedro Bigas",
+            "position": "Defence",
+            "birth": "1990-05-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Bambo Diaby",
+            "position": "Defence",
+            "birth": "1997-12-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Víctor Chust",
+            "position": "Defence",
+            "birth": "2000-03-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Kevin Lomónaco",
+            "position": "Defence",
+            "birth": "2002-01-08",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Ruben Sanchez",
+            "position": "Defence",
+            "birth": "2001-02-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Roy Revivo",
+            "position": "Defence",
+            "birth": "2003-05-22",
+            "nationality": "Israel"
+          },
+          {
+            "name": "Buba",
+            "position": "Defence",
+            "birth": "2007-08-06",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Matia Barzic",
+            "position": "Defence",
+            "birth": "2004-05-31",
+            "nationality": "Croatia"
+          },
+          {
+            "name": "Thomas Lemar",
+            "position": "Midfield",
+            "birth": "1995-11-12",
+            "nationality": "Guadeloupe"
+          },
+          {
+            "name": "Gonzalo Villar",
+            "position": "Midfield",
+            "birth": "1998-03-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marc Aguado",
+            "position": "Midfield",
+            "birth": "2000-02-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Martim Neto",
+            "position": "Midfield",
+            "birth": "2003-01-14",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Federico Redondo",
+            "position": "Midfield",
+            "birth": "2003-01-18",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Facundo Buonanotte",
+            "position": "Midfield",
+            "birth": "2004-12-23",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Javi Morcillo",
+            "position": "Midfield",
+            "birth": "2006-03-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Grady Diangana",
+            "position": "Offence",
+            "birth": "1998-04-19",
+            "nationality": "DR Congo"
+          },
+          {
+            "name": "Ezequiel Ponce",
+            "position": "Offence",
+            "birth": "1997-03-29",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Josán Fernández",
+            "position": "Offence",
+            "birth": "1989-12-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Tete Morente",
+            "position": "Offence",
+            "birth": "1996-12-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Germán Valera",
+            "position": "Offence",
+            "birth": "2002-03-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Fernando Niño",
+            "position": "Offence",
+            "birth": "2000-10-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Lucas Cepeda",
+            "position": "Offence",
+            "birth": "2002-10-31",
+            "nationality": "Chile"
+          },
+          {
+            "name": "Abiel Osorio",
+            "position": "Offence",
+            "birth": "2002-06-13",
+            "nationality": "Argentina"
+          },
+          {
+            "name": "Yago Santiago",
+            "position": "Offence",
+            "birth": "2003-04-15",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ali Houary",
+            "position": "Offence",
+            "birth": "2005-08-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Adam",
+            "position": "Offence",
+            "birth": "2005-10-13",
+            "nationality": "Spain"
+          }
+        ],
+        "558": [
+          {
+            "name": "Ionuț Radu",
+            "position": "Goalkeeper",
+            "birth": "1997-05-28",
+            "nationality": "Romania"
+          },
+          {
+            "name": "Altay Bayındır",
+            "position": "Goalkeeper",
+            "birth": "1998-04-14",
+            "nationality": "Turkey"
+          },
+          {
+            "name": "Iván Villar",
+            "position": "Goalkeeper",
+            "birth": "1997-07-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marcos Alonso",
+            "position": "Defence",
+            "birth": "1990-12-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Sebastían Cáceres",
+            "position": "Defence",
+            "birth": "1999-08-18",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Carl Starfelt",
+            "position": "Defence",
+            "birth": "1995-06-01",
+            "nationality": "Sweden"
+          },
+          {
+            "name": "Javier Galán",
+            "position": "Defence",
+            "birth": "1994-11-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Abdoulaye Fayé",
+            "position": "Defence",
+            "birth": "1978-02-26",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Sergio Carreira",
+            "position": "Defence",
+            "birth": "2000-10-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro Núñez",
+            "position": "Defence",
+            "birth": "2000-07-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Javi Rodríguez",
+            "position": "Defence",
+            "birth": "2003-06-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yoel Lago",
+            "position": "Defence",
+            "birth": "2004-03-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Javi Rueda",
+            "position": "Defence",
+            "birth": "2002-05-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aleix Febas",
+            "position": "Midfield",
+            "birth": "1996-02-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ilaix Moriba",
+            "position": "Midfield",
+            "birth": "2003-01-19",
+            "nationality": "Guinea"
+          },
+          {
+            "name": "Miguel Román",
+            "position": "Midfield",
+            "birth": "2002-12-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Hugo Burcio",
+            "position": "Midfield",
+            "birth": "2006-10-31",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iago Aspas",
+            "position": "Offence",
+            "birth": "1987-08-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Borja Iglesias",
+            "position": "Offence",
+            "birth": "1993-01-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ferran Jutglà",
+            "position": "Offence",
+            "birth": "1999-02-01",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Couhaib Driouech",
+            "position": "Offence",
+            "birth": "2002-04-17",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Williot Swedberg",
+            "position": "Offence",
+            "birth": "2004-02-01",
+            "nationality": "Sweden"
+          },
+          {
+            "name": "Hugo Alvarez",
+            "position": "Offence",
+            "birth": "2003-07-02",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Hugo Gonzalez",
+            "position": "Offence",
+            "birth": "2003-02-07",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jones El-Abdellaoui",
+            "position": "Offence",
+            "birth": "2006-01-12",
+            "nationality": "Norway"
+          },
+          {
+            "name": "Pablo Duran",
+            "position": "Offence",
+            "birth": "2001-05-25",
+            "nationality": "Spain"
+          }
+        ],
+        "559": [
+          {
+            "name": "Odisseas Vlachodimos",
+            "position": "Goalkeeper",
+            "birth": "1994-04-26",
+            "nationality": "Greece"
+          },
+          {
+            "name": "Fran Gonzalez",
+            "position": "Goalkeeper",
+            "birth": "2005-06-24",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Gabriel Suazo",
+            "position": "Defence",
+            "birth": "1997-08-09",
+            "nationality": "Chile"
+          },
+          {
+            "name": "Fábio Cardoso",
+            "position": "Defence",
+            "birth": "1994-04-19",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Marcão",
+            "position": "Defence",
+            "birth": "1996-06-05",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Juan Iglesias",
+            "position": "Defence",
+            "birth": "1998-07-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Arouna Sangante",
+            "position": "Defence",
+            "birth": "2002-04-12",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Jose Angel Carmona",
+            "position": "Defence",
+            "birth": "2002-01-29",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Kike Salas",
+            "position": "Defence",
+            "birth": "2002-04-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Castrin",
+            "position": "Defence",
+            "birth": "2003-05-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Julio Díaz",
+            "position": "Defence",
+            "birth": "2005-01-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jon Guridi",
+            "position": "Midfield",
+            "birth": "1995-02-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Youssouf Fofana",
+            "position": "Midfield",
+            "birth": "1999-01-10",
+            "nationality": "France"
+          },
+          {
+            "name": "Lucien Agoume",
+            "position": "Midfield",
+            "birth": "2002-02-09",
+            "nationality": "France"
+          },
+          {
+            "name": "Giorgi Kochorashvili",
+            "position": "Midfield",
+            "birth": "1999-06-29",
+            "nationality": "Georgia"
+          },
+          {
+            "name": "Manu Bueno",
+            "position": "Midfield",
+            "birth": "2004-07-27",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nicolás Guillén",
+            "position": "Midfield",
+            "birth": "2008-01-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ruben Vargas",
+            "position": "Offence",
+            "birth": "1998-08-05",
+            "nationality": "Switzerland"
+          },
+          {
+            "name": "Alfonso González",
+            "position": "Offence",
+            "birth": "1999-05-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Chidera Ejuke",
+            "position": "Offence",
+            "birth": "1998-01-02",
+            "nationality": "Nigeria"
+          },
+          {
+            "name": "Félix Correia",
+            "position": "Offence",
+            "birth": "2001-01-22",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Peque",
+            "position": "Offence",
+            "birth": "2002-10-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Robbie Ure",
+            "position": "Offence",
+            "birth": "2004-02-26",
+            "nationality": "Scotland"
+          },
+          {
+            "name": "Lucas Stassin",
+            "position": "Offence",
+            "birth": "2004-11-29",
+            "nationality": "Belgium"
+          },
+          {
+            "name": "Isaac",
+            "position": "Offence",
+            "birth": "2000-05-18",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Miguel Ángel Sierra",
+            "position": "Offence",
+            "birth": "2004-07-14",
+            "nationality": "Spain"
+          }
+        ],
+        "560": [
+          {
+            "name": "Álvaro Fernández",
+            "position": "Goalkeeper",
+            "birth": "1998-04-13",
+            "nationality": "Spain"
+          },
+          {
+            "name": "German Parreno",
+            "position": "Goalkeeper",
+            "birth": "1993-02-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Leo Román",
+            "position": "Goalkeeper",
+            "birth": "2000-07-06",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ximo Navarro",
+            "position": "Defence",
+            "birth": "1990-01-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Angeliño",
+            "position": "Defence",
+            "birth": "1997-01-04",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Giacomo Quagliata",
+            "position": "Defence",
+            "birth": "2000-02-19",
+            "nationality": "Italy"
+          },
+          {
+            "name": "Arnau Comas",
+            "position": "Defence",
+            "birth": "2000-04-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Lucas Noubi",
+            "position": "Defence",
+            "birth": "2005-01-15",
+            "nationality": "Belgium"
+          },
+          {
+            "name": "Adrià Altimira",
+            "position": "Defence",
+            "birth": "2001-03-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Miguel Loureiro",
+            "position": "Defence",
+            "birth": "1996-11-21",
+            "nationality": "Spain"
+          },
+          {
+            "name": "José Giménez",
+            "position": "Defence",
+            "birth": "1995-01-20",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Dani Barcia",
+            "position": "Defence",
+            "birth": "2003-01-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Ede Bright",
+            "position": "Defence",
+            "birth": "2007-02-18",
+            "nationality": "Poland"
+          },
+          {
+            "name": "Mario Soriano",
+            "position": "Midfield",
+            "birth": "2002-04-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Riki Rodríguez",
+            "position": "Midfield",
+            "birth": "1997-09-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Marc Casado",
+            "position": "Midfield",
+            "birth": "2003-09-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Lorenzo Amatucci",
+            "position": "Midfield",
+            "birth": "2004-02-05",
+            "nationality": "Italy"
+          },
+          {
+            "name": "Diego Villares",
+            "position": "Midfield",
+            "birth": "1996-06-17",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jonathan Asp-Jensen",
+            "position": "Midfield",
+            "birth": "2006-01-14",
+            "nationality": "Denmark"
+          },
+          {
+            "name": "Noé Carrillo",
+            "position": "Midfield",
+            "birth": "2006-12-28",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Adama Traoré",
+            "position": "Offence",
+            "birth": "1996-01-25",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pierre-Emerick Aubameyang",
+            "position": "Offence",
+            "birth": "1989-06-18",
+            "nationality": "Gabon"
+          },
+          {
+            "name": "Zakaria Eddahchouri",
+            "position": "Offence",
+            "birth": "2000-05-11",
+            "nationality": "Netherlands"
+          },
+          {
+            "name": "Luismi Cruz",
+            "position": "Offence",
+            "birth": "2001-05-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "David Mella",
+            "position": "Offence",
+            "birth": "2005-05-23",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Peke",
+            "position": "Offence",
+            "birth": "2002-12-10",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Nsongo Tonfack",
+            "position": "Offence",
+            "birth": "2004-09-21",
+            "nationality": "Cameroon"
+          }
+        ],
+        "5335": [
+          {
+            "name": "Julen Agirrezabala",
+            "position": "Goalkeeper",
+            "birth": "2000-12-26",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Simon Eriksson",
+            "position": "Goalkeeper",
+            "birth": "2006-04-24",
+            "nationality": "Sweden"
+          },
+          {
+            "name": "José Manuel",
+            "position": "Defence",
+            "birth": "1998-07-19",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Aaron Martín",
+            "position": "Defence",
+            "birth": "1997-04-22",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pablo Ramon",
+            "position": "Defence",
+            "birth": "2001-06-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Pablo García",
+            "position": "Defence",
+            "birth": "2000-06-05",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Álvaro Mantilla",
+            "position": "Defence",
+            "birth": "2000-05-09",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Jeanuel Belocian",
+            "position": "Defence",
+            "birth": "2005-02-17",
+            "nationality": "France"
+          },
+          {
+            "name": "Facundo González",
+            "position": "Defence",
+            "birth": "2003-06-06",
+            "nationality": "Uruguay"
+          },
+          {
+            "name": "Pedro Felipe",
+            "position": "Defence",
+            "birth": "2004-05-23",
+            "nationality": "Brazil"
+          },
+          {
+            "name": "Salinas",
+            "position": "Defence",
+            "birth": "2007-04-03",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Canales",
+            "position": "Midfield",
+            "birth": "1991-02-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "André Almeida",
+            "position": "Midfield",
+            "birth": "2000-05-30",
+            "nationality": "Portugal"
+          },
+          {
+            "name": "Iván Martín",
+            "position": "Midfield",
+            "birth": "1999-02-14",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Íñigo Sainz Maza",
+            "position": "Midfield",
+            "birth": "1998-06-16",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Matteo Prati",
+            "position": "Midfield",
+            "birth": "2003-12-28",
+            "nationality": "Italy"
+          },
+          {
+            "name": "Maguette Gueye",
+            "position": "Midfield",
+            "birth": "2002-12-30",
+            "nationality": "Senegal"
+          },
+          {
+            "name": "Andrés Martín",
+            "position": "Offence",
+            "birth": "1999-07-11",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Asier Villalibre",
+            "position": "Offence",
+            "birth": "1997-09-30",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Iñigo Vicente",
+            "position": "Offence",
+            "birth": "1998-01-06",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Giorgi Guliashvili",
+            "position": "Offence",
+            "birth": "2001-09-05",
+            "nationality": "Georgia"
+          },
+          {
+            "name": "Arana",
+            "position": "Offence",
+            "birth": "2000-02-08",
+            "nationality": "Spain"
+          },
+          {
+            "name": "Yassir Zabiri",
+            "position": "Offence",
+            "birth": "2005-02-23",
+            "nationality": "Morocco"
+          },
+          {
+            "name": "Iker Luque",
+            "position": "Offence",
+            "birth": "2005-06-05",
+            "nationality": "Spain"
+          }
+        ]
+      }
     },
     "SA": {
       "code": "SA",
@@ -23473,10 +26647,5 @@
       }
     }
   },
-  "errors": [
-    {
-      "code": "PD",
-      "error": "PD HTTP 500: {\"message\":\"This is my fault. Feel free to file a complain to daniel@football-data.org\",\"error\":500}"
-    }
-  ]
+  "errors": []
 }
