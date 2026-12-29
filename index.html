@@ -115,7 +115,7 @@ function matchCard(m){
  const h=m.homeTeam||m.home||{},a=m.awayTeam||m.away||{},st=status(m);
  return `<article class="match"><div class="matchtop"><span class="yellow">${esc(matchLeague(m))}</span><span>${esc(matchDate(m.utcDate||m.date))}</span></div><div class="matchbody"><div class="club"><img src="${esc(crest(h))}" onerror="this.style.visibility='hidden'">${esc(teamName(h))}</div><div><div class="score">${isDone(m)||isLive(m)?esc(goals(m,"home"))+" - "+esc(goals(m,"away")):"VS"}</div><div class="status ${isLive(m)?"live":isDone(m)?"finished":""}">${st}</div></div><div class="club"><img src="${esc(crest(a))}" onerror="this.style.visibility='hidden'">${esc(teamName(a))}</div></div><div class="matchbottom"><span>${esc(m.matchday?"Hafta "+m.matchday:"90+SPORT")}</span><span>Maç detayları</span></div></article>`;
 }
-function allMatches(){return state.matches.flatMap(x=>Array.isArray(x.matches)?x.matches.map(m=>({...m,competition:m.competition||{name:x.name||x.league||"Lig"}}):[x])}
+function allMatches(){return state.matches.flatMap(x=>Array.isArray(x.matches)?x.matches.map(m=>({...m,competition:m.competition||{name:x.name||x.league||"Lig"}})):[x])}
 function filteredMatches(){
  let a=allMatches();
  if(state.league!=="ALL")a=a.filter(m=>matchLeague(m)===state.league);
