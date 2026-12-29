@@ -422,25 +422,61 @@
       $("modal").classList.add("open");
 
       const squad = await teamSquad(league, t).catch(() => []);
-      if (openedTeam !== id || openedPlayer || !$("squad") || !squad.length) return;
-      $("squad").innerHTML = title(code === "TSL" ? "Kadro (maç / gol)" : "Öne çıkan golcüler") + squad.map((p, i) =>
-        `<button class="row" data-squad="${i}" style="justify-content:space-between"><span>${esc(p.name)}</span><b>${p.played ?? "-"} / ${p.goals}</b></button>`).join("");
+      if (openedTeam !== id || openedPlayer || !$("squad")) return;
+      $("squad").innerHTML = title("Kadro") + (squad.map((p, i) =>
+        `<button class="row" data-squad="${i}" style="justify-content:space-between"><span><small style="color:var(--muted)">${esc(p.no)} ${esc(p.pos)}</small> ${esc(p.name)}</span><b>${p.goals == null ? "" : `${p.played ?? "-"} maç · ${p.goals} gol`}</b></button>`).join("") || "<p>Kadro bulunamadı.</p>");
       document.querySelectorAll("[data-squad]").forEach((el) => el.onclick = () => openPlayer(squad[el.dataset.squad]));
     }
 
+    async function clubTitle(league, t) {
+      if (league.code === "TSL") return TSL_WIKI[t.teamName]?.replace(" (football)", "") === "Galatasaray S.K." ? "Galatasaray S.K. (football)" : TSL_WIKI[t.teamName];
+      const q = (await wiki("en.wikipedia.org", { action: "query", list: "search", srsearch: `${t.teamName} football club`, srlimit: 5 })).query;
+      return q.search.map((x) => x.title).find((x) => !/season|women|reserve|academy|under|history|list of|stadium/i.test(x));
+    }
+
     async function teamSquad(league, t) {
-      if (league.code !== "TSL") return (league.scorers || []).filter((p) => p.team === t.shortName || p.team === t.teamName);
-      const doc = await seasonPage(t.teamName);
-      for (const el of doc?.querySelectorAll("table.wikitable") || []) {
+      const page = await clubTitle(league, t);
+      if (!page) return [];
+      const res = await wiki("en.wikipedia.org", { action: "parse", page, prop: "text", redirects: 1 });
+      if (!res.parse) return [];
+      const doc = new DOMParser().parseFromString(res.parse.text["*"], "text/html");
+      const plain = (v) => String(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").toLowerCase();
+      let heading = "", found = "";
+      const players = [];
+      for (const el of doc.querySelectorAll("h2,h3,h4,table")) {
+        if (el.tagName !== "TABLE") { heading = plain(el.textContent); continue; }
+        if (!/squad|players|first.team/.test(heading) || /loan|reserve|academy|youth|under|former|notable/.test(heading)) continue;
+        if (found && found !== heading) break;
+        if (el.querySelector("table")) continue;
         const g = tableGrid(el);
-        const player = g[0].findIndex((h) => h === "Player" || h === "Name");
-        const col = g[0].findIndex((h) => h === "Süper Lig");
-        if (player < 0 || col < 0 || !/^app/i.test(g[1]?.[col] || "")) continue;
-        return g.slice(2).filter((r) => r[player] && /^\d/.test(r[col] || "")).map((r) => ({
-          name: r[player].replace(/\s*\(.*?\)/g, ""), team: t.teamName, crest: t.crest || "", nationality: "", birth: "",
-          played: String(r[col]), goals: parseInt(r[col + 1], 10) || 0, assists: null, penalties: null }));
+        const head = (g[0] || []).map(plain);
+        const name = head.indexOf("player"), pos = head.findIndex((h) => h.startsWith("pos")), no = head.findIndex((h) => h.startsWith("no"));
+        if (name < 0 || pos < 0) continue;
+        found = heading;
+        g.slice(1).forEach((r) => {
+          if (r[name] && r[pos]) players.push({ name: r[name].replace(/\s*\(.*?\)/g, ""), pos: r[pos], no: r[no] || "",
+            team: t.teamName, crest: t.crest || "", nationality: "", birth: "", played: null, goals: null, assists: null, penalties: null });
+        });
       }
-      return [];
+
+      // Bulunan maç/gol sayılarını kadroya ekle
+      let stats = (league.scorers || []).filter((p) => p.team === t.shortName || p.team === t.teamName);
+      if (league.code === "TSL") {
+        const season = await seasonPage(t.teamName).catch(() => null);
+        for (const el of season?.querySelectorAll("table.wikitable") || []) {
+          const g = tableGrid(el);
+          const player = g[0].findIndex((h) => h === "Player" || h === "Name");
+          const col = g[0].findIndex((h) => h === "Süper Lig");
+          if (player < 0 || col < 0 || !/^app/i.test(g[1]?.[col] || "")) continue;
+          stats = g.slice(2).map((r) => ({ name: r[player] || "", played: String(r[col]), goals: parseInt(r[col + 1], 10) || 0 }));
+          break;
+        }
+      }
+      for (const p of players) {
+        const x = stats.find((y) => plain(y.name).includes(plain(p.name)));
+        if (x) Object.assign(p, { played: x.played, goals: x.goals, assists: x.assists ?? null, penalties: x.penalties ?? null });
+      }
+      return players;
     }
 
     async function seasonPage(team) {
