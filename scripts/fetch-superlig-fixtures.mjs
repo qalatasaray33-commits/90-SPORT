@@ -1,128 +1,42 @@
-// Süper Lig maçları (ESPN, resmi olmayan anahtarsız servis) -> matches.json içine TSL olarak eklenir
 import fs from "node:fs/promises";
 
+// Kaynak: football-data.co.uk (ücretsiz CSV)
+const URL_CSV = "https://football-data.co.uk/mmz4281/2627/T1.csv";
 const OUT = "www/data/matches.json";
-const HEADERS = {
-  "User-Agent": "Mozilla/5.0 (compatible; 90SportBot/1.0)",
-  "Accept": "application/json"
+
+const res = await fetch(URL_CSV);
+if (!res.ok) throw new Error("football-data.co.uk HTTP " + res.status);
+const [head, ...lines] = (await res.text()).replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+const cols = head.split(",");
+
+const standings = JSON.parse(await fs.readFile("www/data/standings.json", "utf8"));
+const teams = (standings.leagues.TSL?.table || []).map((t) => t.teamName);
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").toLowerCase();
+const alias = { buyuksehyr: "basaksehir", goztep: "goztepe", ad: "alanyaspor" };
+const fix = (name) => {
+  const key = alias[plain(name)] || plain(name).split(" ")[0];
+  const team = teams.find((t) => plain(t).startsWith(key.slice(0, 5)));
+  if (!team) console.warn("Eşleşmeyen takım:", name);
+  return { id: "TSL-" + (team || name), name: team || name, crest: null };
 };
 
-const day = (offset) =>
-  new Date(Date.now() + offset * 864e5).toISOString().slice(0, 10).replaceAll("-", "");
-
-const key = (s = "") =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/ı/g, "i")
-    .toLowerCase()
-    .replace(/[^a-z]/g, "")
-    .replace(/(spor|sk|fk)$/, "");
-
-let teams = [];
-try {
-  const standings = JSON.parse(await fs.readFile("www/data/standings.json", "utf8"));
-  teams = standings?.leagues?.TSL?.table || [];
-} catch {
-  console.warn("standings.json okunamadı, eşleştirme ham isimle devam edecek.");
-}
-
-function team(c) {
-  const name = c?.team?.displayName || "Bilinmeyen";
-  const k = key(name);
-  const hit = teams.find((t) => k.includes(key(t.teamName)) || key(t.teamName).includes(k));
-  if (!hit) console.warn("Eşleşmeyen takım:", name);
+const matches = lines.map((line, i) => {
+  const v = line.split(",");
+  const get = (n) => v[cols.indexOf(n)];
+  if (!get("Date") || !get("FTHG")) return null;
+  const [d, m, y] = get("Date").split("/");
+  const utc = new Date(`${y.length === 2 ? "20" + y : y}-${m}-${d}T${get("Time") || "12:00"}:00Z`);
   return {
-    id: hit?.teamId ?? "TSL-" + name,
-    name: hit?.teamName ?? name,
-    crest: c?.team?.logo || null
+    id: "TSL-" + i, utcDate: utc.toISOString(), status: "FINISHED", matchday: null,
+    homeTeam: fix(get("HomeTeam")), awayTeam: fix(get("AwayTeam")),
+    score: { home: Number(get("FTHG")), away: Number(get("FTAG")) }
   };
-}
+}).filter(Boolean);
+if (!matches.length) throw new Error("CSV içinde maç bulunamadı");
 
-function mapEvents(events = []) {
-  return events.map((e) => {
-    const comp = e.competitions?.[0] || {};
-    const competitors = comp.competitors || [];
-    const home = competitors.find((c) => c.homeAway === "home") || {};
-    const away = competitors.find((c) => c.homeAway === "away") || {};
-    const { state, completed, name } = e.status?.type || {};
-    const status = completed
-      ? "FINISHED"
-      : state === "in"
-        ? "IN_PLAY"
-        : name === "STATUS_POSTPONED"
-          ? "POSTPONED"
-          : "SCHEDULED";
-    const goals = (c) => (status === "FINISHED" || status === "IN_PLAY" ? Number(c?.score ?? 0) : null);
-
-    return {
-      id: "espn-" + e.id,
-      utcDate: e.date,
-      status,
-      matchday: e.week?.number ?? null,
-      stage: null,
-      homeTeam: team(home),
-      awayTeam: team(away),
-      score: {
-        home: goals(home),
-        away: goals(away),
-        halfTimeHome: null,
-        halfTimeAway: null
-      }
-    };
-  });
-}
-
-async function fetchRange(startOffset, endOffset) {
-  const range = `${day(startOffset)}-${day(endOffset)}`;
-  const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=${range}`;
-  const res = await fetch(url, { headers: HEADERS });
-  if (!res.ok) {
-    console.warn(`ESPN ${range} HTTP ${res.status}`);
-    return [];
-  }
-  const json = await res.json();
-  return mapEvents(json?.events || []);
-}
-
-const byId = new Map();
-
-// Önce parametresiz güncel pencereyi dene
-try {
-  const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard", {
-    headers: HEADERS
-  });
-  if (res.ok) {
-    const json = await res.json();
-    for (const m of mapEvents(json?.events || [])) byId.set(m.id, m);
-  }
-} catch (err) {
-  console.warn("Varsayılan scoreboard hatası:", err?.message || err);
-}
-
-// -28 ile +42 arasını 7 günlük bloklarla çek
-for (let start = -28; start <= 35; start += 7) {
-  const chunk = await fetchRange(start, start + 6);
-  for (const m of chunk) byId.set(m.id, m);
-}
-
-const matches = [...byId.values()].sort((a, b) => new Date(a.utcDate) - new Date(b.utcDate));
-if (!matches.length) throw new Error("ESPN maç döndürmedi (tüm pencereler boş/hatalı)");
-
-let data = { updatedAt: new Date().toISOString(), leagues: {} };
-try {
-  data = JSON.parse(await fs.readFile(OUT, "utf8"));
-} catch {
-  console.warn("matches.json bulunamadı, sıfırdan oluşturuluyor.");
-}
-
-const currentLeagues = data.leagues && typeof data.leagues === "object" ? data.leagues : {};
-const { TSL: _, ...others } = currentLeagues;
-data.leagues = {
-  TSL: { code: "TSL", name: "Süper Lig", emblem: null, matches },
-  ...others
-};
-data.updatedAt = new Date().toISOString();
-
+const data = JSON.parse(await fs.readFile(OUT, "utf8"));
+const TSL = { code: "TSL", name: "Süper Lig", emblem: null, matches };
+const { TSL: _, ...others } = data.leagues;
+data.leagues = { TSL, ...others };
 await fs.writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
-console.log("Süper Lig:", matches.length, "maç");
+console.log("Süper Lig maç:", matches.length, "son:", matches.at(-1).utcDate);
