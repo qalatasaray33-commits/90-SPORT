@@ -115,6 +115,20 @@ async function main() {
         assists: x.assists ?? 0,
         penalties: x.penalties ?? 0
       }));
+      try {
+        await sleep(15000);
+        const tr = await fetch(`${baseUrl}/competitions/${comp.code}/teams`, { headers: { "X-Auth-Token": token } });
+        if (!tr.ok) throw new Error("HTTP " + tr.status);
+        const squads = {};
+        for (const team of (await tr.json()).teams || []) {
+          if (team.squad?.length) squads[team.id] = team.squad.map((p) => ({
+            name: p.name, position: p.position || "", birth: p.dateOfBirth || "", nationality: p.nationality || "" }));
+        }
+        leagues[comp.code].squads = squads;
+        console.log(`Kadro: ${comp.code} (${Object.keys(squads).length} takım)`);
+      } catch (e) {
+        console.warn(`Kadro alınamadı: ${comp.code} ${e.message}`);
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       errors.push({ code: comp.code, error: msg });
