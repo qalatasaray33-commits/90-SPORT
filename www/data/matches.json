@@ -1,11 +1,2898 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-29T05:14:02.438Z",
+  "updatedAt": "2026-12-29T05:28:43.592Z",
   "range": {
     "dateFrom": "2026-12-22",
     "dateTo": "2027-01-12"
   },
   "leagues": {
+    "TSL": {
+      "code": "TSL",
+      "name": "Süper Lig",
+      "emblem": null,
+      "matches": [
+        {
+          "id": "TSL-0",
+          "utcDate": "2026-08-14T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-1",
+          "utcDate": "2026-08-15T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-2",
+          "utcDate": "2026-08-15T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-3",
+          "utcDate": "2026-08-15T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-4",
+          "utcDate": "2026-08-15T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-5",
+          "utcDate": "2026-08-16T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-6",
+          "utcDate": "2026-08-16T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-7",
+          "utcDate": "2026-08-16T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-8",
+          "utcDate": "2026-08-17T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-9",
+          "utcDate": "2026-08-21T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-10",
+          "utcDate": "2026-08-22T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-11",
+          "utcDate": "2026-08-22T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-12",
+          "utcDate": "2026-08-22T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 4,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-13",
+          "utcDate": "2026-08-23T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-14",
+          "utcDate": "2026-08-23T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-15",
+          "utcDate": "2026-08-23T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-16",
+          "utcDate": "2026-08-23T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-17",
+          "utcDate": "2026-08-24T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-18",
+          "utcDate": "2026-08-28T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-19",
+          "utcDate": "2026-08-29T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-20",
+          "utcDate": "2026-08-29T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-21",
+          "utcDate": "2026-08-29T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-22",
+          "utcDate": "2026-08-30T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-23",
+          "utcDate": "2026-08-30T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-24",
+          "utcDate": "2026-08-30T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-25",
+          "utcDate": "2026-08-31T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-26",
+          "utcDate": "2026-08-31T19:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 6,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-27",
+          "utcDate": "2026-09-04T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-28",
+          "utcDate": "2026-09-05T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-29",
+          "utcDate": "2026-09-05T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-30",
+          "utcDate": "2026-09-06T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-31",
+          "utcDate": "2026-09-06T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-32",
+          "utcDate": "2026-09-06T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-33",
+          "utcDate": "2026-09-06T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 5,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-34",
+          "utcDate": "2026-09-07T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-35",
+          "utcDate": "2026-09-07T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-36",
+          "utcDate": "2026-09-11T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-37",
+          "utcDate": "2026-09-12T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-38",
+          "utcDate": "2026-09-12T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 5
+          }
+        },
+        {
+          "id": "TSL-39",
+          "utcDate": "2026-09-12T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-40",
+          "utcDate": "2026-09-12T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-41",
+          "utcDate": "2026-09-13T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-42",
+          "utcDate": "2026-09-13T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 5,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-43",
+          "utcDate": "2026-09-13T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-44",
+          "utcDate": "2026-09-14T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-45",
+          "utcDate": "2026-09-18T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-46",
+          "utcDate": "2026-09-19T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-47",
+          "utcDate": "2026-09-19T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-48",
+          "utcDate": "2026-09-19T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 4,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-49",
+          "utcDate": "2026-09-19T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 4,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-50",
+          "utcDate": "2026-09-20T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-51",
+          "utcDate": "2026-09-20T15:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 8,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-52",
+          "utcDate": "2026-09-20T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-53",
+          "utcDate": "2026-09-20T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-54",
+          "utcDate": "2026-10-09T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-55",
+          "utcDate": "2026-10-10T11:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-56",
+          "utcDate": "2026-10-10T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-57",
+          "utcDate": "2026-10-10T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-58",
+          "utcDate": "2026-10-10T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-59",
+          "utcDate": "2026-10-11T11:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-60",
+          "utcDate": "2026-10-11T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-61",
+          "utcDate": "2026-10-11T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-62",
+          "utcDate": "2026-10-12T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-63",
+          "utcDate": "2026-10-16T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-64",
+          "utcDate": "2026-10-17T11:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-65",
+          "utcDate": "2026-10-17T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-66",
+          "utcDate": "2026-10-17T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-67",
+          "utcDate": "2026-10-17T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-68",
+          "utcDate": "2026-10-18T11:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 4,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-69",
+          "utcDate": "2026-10-18T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-70",
+          "utcDate": "2026-10-18T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-71",
+          "utcDate": "2026-10-19T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-72",
+          "utcDate": "2026-10-23T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-73",
+          "utcDate": "2026-10-24T11:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-74",
+          "utcDate": "2026-10-24T14:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-75",
+          "utcDate": "2026-10-24T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-76",
+          "utcDate": "2026-10-25T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-77",
+          "utcDate": "2026-10-25T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-78",
+          "utcDate": "2026-10-26T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-79",
+          "utcDate": "2026-10-26T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-80",
+          "utcDate": "2026-10-26T18:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-81",
+          "utcDate": "2026-10-30T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-82",
+          "utcDate": "2026-10-31T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-83",
+          "utcDate": "2026-10-31T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-84",
+          "utcDate": "2026-10-31T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-85",
+          "utcDate": "2026-11-01T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 5,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-86",
+          "utcDate": "2026-11-01T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 5,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-87",
+          "utcDate": "2026-11-01T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-88",
+          "utcDate": "2026-11-01T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-89",
+          "utcDate": "2026-11-02T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 5,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-90",
+          "utcDate": "2026-11-06T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-91",
+          "utcDate": "2026-11-07T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-92",
+          "utcDate": "2026-11-07T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-93",
+          "utcDate": "2026-11-07T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 4,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-94",
+          "utcDate": "2026-11-07T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-95",
+          "utcDate": "2026-11-08T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-96",
+          "utcDate": "2026-11-08T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 5
+          }
+        },
+        {
+          "id": "TSL-97",
+          "utcDate": "2026-11-08T15:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-98",
+          "utcDate": "2026-11-08T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-99",
+          "utcDate": "2026-11-21T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-100",
+          "utcDate": "2026-11-21T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-101",
+          "utcDate": "2026-11-21T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-102",
+          "utcDate": "2026-11-21T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-103",
+          "utcDate": "2026-11-22T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-104",
+          "utcDate": "2026-11-22T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-105",
+          "utcDate": "2026-11-22T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-106",
+          "utcDate": "2026-11-22T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-107",
+          "utcDate": "2026-11-23T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 4,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-108",
+          "utcDate": "2026-11-27T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-109",
+          "utcDate": "2026-11-27T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-110",
+          "utcDate": "2026-11-28T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-111",
+          "utcDate": "2026-11-28T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-112",
+          "utcDate": "2026-11-29T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-113",
+          "utcDate": "2026-11-29T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 5
+          }
+        },
+        {
+          "id": "TSL-114",
+          "utcDate": "2026-11-29T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-115",
+          "utcDate": "2026-11-30T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-116",
+          "utcDate": "2026-11-30T18:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-117",
+          "utcDate": "2026-12-04T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-118",
+          "utcDate": "2026-12-05T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-119",
+          "utcDate": "2026-12-05T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-120",
+          "utcDate": "2026-12-05T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-121",
+          "utcDate": "2026-12-06T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-122",
+          "utcDate": "2026-12-06T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 6,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-123",
+          "utcDate": "2026-12-06T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-124",
+          "utcDate": "2026-12-06T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-125",
+          "utcDate": "2026-12-07T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-126",
+          "utcDate": "2026-12-11T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-127",
+          "utcDate": "2026-12-12T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-128",
+          "utcDate": "2026-12-12T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 2
+          }
+        },
+        {
+          "id": "TSL-129",
+          "utcDate": "2026-12-12T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 4
+          }
+        },
+        {
+          "id": "TSL-130",
+          "utcDate": "2026-12-13T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-131",
+          "utcDate": "2026-12-13T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-132",
+          "utcDate": "2026-12-13T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-133",
+          "utcDate": "2026-12-13T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-134",
+          "utcDate": "2026-12-14T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 3
+          }
+        },
+        {
+          "id": "TSL-135",
+          "utcDate": "2026-12-18T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Amedspor",
+            "name": "Amedspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Göztepe",
+            "name": "Göztepe",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-136",
+          "utcDate": "2026-12-18T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Kasımpaşa",
+            "name": "Kasımpaşa",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Fenerbahçe",
+            "name": "Fenerbahçe",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-137",
+          "utcDate": "2026-12-19T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Konyaspor",
+            "name": "Konyaspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Eyüpspor",
+            "name": "Eyüpspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-138",
+          "utcDate": "2026-12-19T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Başakşehir",
+            "name": "Başakşehir",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Erzurumspor",
+            "name": "Erzurumspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-139",
+          "utcDate": "2026-12-19T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Galatasaray",
+            "name": "Galatasaray",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Alanyaspor",
+            "name": "Alanyaspor",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-140",
+          "utcDate": "2026-12-20T10:30:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Gençlerbirliği",
+            "name": "Gençlerbirliği",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Çorum",
+            "name": "Çorum",
+            "crest": null
+          },
+          "score": {
+            "home": 2,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-141",
+          "utcDate": "2026-12-20T13:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Samsunspor",
+            "name": "Samsunspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Gaziantep",
+            "name": "Gaziantep",
+            "crest": null
+          },
+          "score": {
+            "home": 1,
+            "away": 1
+          }
+        },
+        {
+          "id": "TSL-142",
+          "utcDate": "2026-12-20T16:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Beşiktaş",
+            "name": "Beşiktaş",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Rizespor",
+            "name": "Rizespor",
+            "crest": null
+          },
+          "score": {
+            "home": 3,
+            "away": 0
+          }
+        },
+        {
+          "id": "TSL-143",
+          "utcDate": "2026-12-21T17:00:00.000Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "homeTeam": {
+            "id": "TSL-Trabzonspor",
+            "name": "Trabzonspor",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "TSL-Kocaelispor",
+            "name": "Kocaelispor",
+            "crest": null
+          },
+          "score": {
+            "home": 0,
+            "away": 1
+          }
+        }
+      ]
+    },
     "PL": {
       "code": "PL",
       "name": "Premier League",
