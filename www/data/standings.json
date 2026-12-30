@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-30T13:18:22.451Z",
+  "updatedAt": "2026-12-30T16:04:52.768Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -45,13 +45,13 @@
           "teamName": "Trabzonspor",
           "shortName": "Trabzonspor",
           "crest": null,
-          "played": 15,
+          "played": 16,
           "won": 11,
           "draw": 1,
-          "lost": 3,
+          "lost": 4,
           "goalsFor": 32,
-          "goalsAgainst": 11,
-          "goalDifference": 21,
+          "goalsAgainst": 12,
+          "goalDifference": 20,
           "points": 34,
           "form": []
         },
@@ -73,6 +73,22 @@
         },
         {
           "position": 5,
+          "teamId": "TSL-Kocaelispor",
+          "teamName": "Kocaelispor",
+          "shortName": "Kocaelispor",
+          "crest": null,
+          "played": 16,
+          "won": 9,
+          "draw": 3,
+          "lost": 4,
+          "goalsFor": 21,
+          "goalsAgainst": 14,
+          "goalDifference": 7,
+          "points": 30,
+          "form": []
+        },
+        {
+          "position": 6,
           "teamId": "TSL-Fenerbahçe",
           "teamName": "Fenerbahçe",
           "shortName": "Fenerbahçe",
@@ -88,7 +104,7 @@
           "form": []
         },
         {
-          "position": 6,
+          "position": 7,
           "teamId": "TSL-Kasımpaşa",
           "teamName": "Kasımpaşa",
           "shortName": "Kasımpaşa",
@@ -101,22 +117,6 @@
           "goalsAgainst": 16,
           "goalDifference": 7,
           "points": 28,
-          "form": []
-        },
-        {
-          "position": 7,
-          "teamId": "TSL-Kocaelispor",
-          "teamName": "Kocaelispor",
-          "shortName": "Kocaelispor",
-          "crest": null,
-          "played": 15,
-          "won": 8,
-          "draw": 3,
-          "lost": 4,
-          "goalsFor": 20,
-          "goalsAgainst": 14,
-          "goalDifference": 6,
-          "points": 27,
           "form": []
         },
         {
