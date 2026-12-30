@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-30T16:04:52.768Z",
+  "updatedAt": "2026-12-30T19:11:56.601Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -804,7 +804,7 @@
           "birth": "1997-12-09",
           "team": "Newcastle",
           "crest": "https://crests.football-data.org/67.png",
-          "played": 17,
+          "played": 18,
           "goals": 8,
           "assists": 3,
           "penalties": 1
@@ -826,7 +826,7 @@
           "birth": "1999-06-11",
           "team": "Arsenal",
           "crest": "https://crests.football-data.org/57.png",
-          "played": 17,
+          "played": 18,
           "goals": 7,
           "assists": 1,
           "penalties": 1
@@ -859,7 +859,7 @@
           "birth": "1994-09-08",
           "team": "Man United",
           "crest": "https://crests.football-data.org/66.png",
-          "played": 17,
+          "played": 18,
           "goals": 7,
           "assists": 5,
           "penalties": 3
@@ -881,7 +881,7 @@
           "birth": "1999-03-22",
           "team": "Bournemouth",
           "crest": "https://crests.football-data.org/bournemouth.png",
-          "played": 17,
+          "played": 18,
           "goals": 6,
           "assists": 1,
           "penalties": 0
@@ -925,7 +925,7 @@
           "birth": "1999-10-06",
           "team": "Bournemouth",
           "crest": "https://crests.football-data.org/bournemouth.png",
-          "played": 17,
+          "played": 18,
           "goals": 6,
           "assists": 5,
           "penalties": 0
@@ -936,7 +936,7 @@
           "birth": "1998-12-17",
           "team": "Arsenal",
           "crest": "https://crests.football-data.org/57.png",
-          "played": 17,
+          "played": 18,
           "goals": 5,
           "assists": 2,
           "penalties": 1
@@ -947,7 +947,7 @@
           "birth": "2001-02-22",
           "team": "Brentford",
           "crest": "https://crests.football-data.org/402.png",
-          "played": 17,
+          "played": 18,
           "goals": 5,
           "assists": 1,
           "penalties": 0
@@ -980,7 +980,7 @@
           "birth": "1999-08-07",
           "team": "Man United",
           "crest": "https://crests.football-data.org/66.png",
-          "played": 17,
+          "played": 18,
           "goals": 5,
           "assists": 1,
           "penalties": 0
@@ -991,7 +991,7 @@
           "birth": "2003-02-08",
           "team": "Nottingham",
           "crest": "https://crests.football-data.org/351.png",
-          "played": 15,
+          "played": 16,
           "goals": 5,
           "assists": 0,
           "penalties": 0
@@ -1046,7 +1046,7 @@
           "birth": "2000-10-25",
           "team": "Nottingham",
           "crest": "https://crests.football-data.org/351.png",
-          "played": 17,
+          "played": 18,
           "goals": 4,
           "assists": 1,
           "penalties": 0
@@ -1057,7 +1057,7 @@
           "birth": "2001-11-27",
           "team": "Brentford",
           "crest": "https://crests.football-data.org/402.png",
-          "played": 17,
+          "played": 18,
           "goals": 4,
           "assists": 0,
           "penalties": 0
