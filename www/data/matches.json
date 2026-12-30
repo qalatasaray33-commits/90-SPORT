@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-30T19:13:38.558Z",
+  "updatedAt": "2026-12-30T22:00:43.949Z",
   "range": {
     "dateFrom": "2026-12-23",
     "dateTo": "2027-01-13"
@@ -3200,7 +3200,7 @@
         {
           "id": 560712,
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3214,16 +3214,16 @@
             "crest": "https://crests.football-data.org/57.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 1,
+            "away": 2,
+            "halfTimeHome": 1,
+            "halfTimeAway": 2
           }
         },
         {
           "id": 560713,
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3237,16 +3237,16 @@
             "crest": "https://crests.football-data.org/402.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 1,
+            "away": 3,
+            "halfTimeHome": 1,
+            "halfTimeAway": 2
           }
         },
         {
           "id": 560715,
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3260,16 +3260,16 @@
             "crest": "https://crests.football-data.org/351.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 2,
+            "away": 2,
+            "halfTimeHome": 2,
+            "halfTimeAway": 0
           }
         },
         {
           "id": 560717,
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3283,16 +3283,16 @@
             "crest": "https://crests.football-data.org/71.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 2,
+            "away": 0,
+            "halfTimeHome": 1,
+            "halfTimeAway": 0
           }
         },
         {
           "id": 560721,
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3306,16 +3306,16 @@
             "crest": "https://crests.football-data.org/bournemouth.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 0,
+            "away": 2,
+            "halfTimeHome": 0,
+            "halfTimeAway": 0
           }
         },
         {
           "id": 560714,
           "utcDate": "2026-12-30T20:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3329,16 +3329,16 @@
             "crest": "https://crests.football-data.org/64.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 2,
+            "away": 3,
+            "halfTimeHome": 2,
+            "halfTimeAway": 1
           }
         },
         {
           "id": 560718,
           "utcDate": "2026-12-30T20:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3352,10 +3352,10 @@
             "crest": "https://crests.football-data.org/61.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 0,
+            "away": 3,
+            "halfTimeHome": 0,
+            "halfTimeAway": 1
           }
         },
         {
