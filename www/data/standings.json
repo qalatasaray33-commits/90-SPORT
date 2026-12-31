@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-31T07:34:12.872Z",
+  "updatedAt": "2026-12-31T10:04:43.106Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -429,7 +429,7 @@
         "id": 2502,
         "startDate": "2026-08-21",
         "endDate": "2027-05-30",
-        "currentMatchday": 18
+        "currentMatchday": 19
       },
       "table": [
         {
