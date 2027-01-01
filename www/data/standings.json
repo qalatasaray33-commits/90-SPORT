@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2027-01-01T04:14:08.004Z",
+  "updatedAt": "2027-01-01T07:34:14.103Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -16391,7 +16391,7 @@
           "teamId": 535,
           "teamName": "Le Mans FC",
           "shortName": "Le Mans",
-          "crest": "https://crests.football-data.org/535.png",
+          "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "draw": 6,
