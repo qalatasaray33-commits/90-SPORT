@@ -1,9 +1,9 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2026-12-31T21:57:27.145Z",
+  "updatedAt": "2027-01-01T01:31:37.441Z",
   "range": {
-    "dateFrom": "2026-12-24",
-    "dateTo": "2027-01-14"
+    "dateFrom": "2026-12-25",
+    "dateTo": "2027-01-15"
   },
   "leagues": {
     "TSL": {
@@ -4284,6 +4284,29 @@
             "halfTimeHome": null,
             "halfTimeAway": null
           }
+        },
+        {
+          "id": 564822,
+          "utcDate": "2027-01-15T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 88,
+            "name": "Levante",
+            "crest": "https://crests.football-data.org/88.png"
+          },
+          "awayTeam": {
+            "id": 80,
+            "name": "Espanyol",
+            "crest": "https://crests.football-data.org/80.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
         }
       ]
     },
@@ -4981,6 +5004,52 @@
             "halfTimeHome": null,
             "halfTimeAway": null
           }
+        },
+        {
+          "id": 558440,
+          "utcDate": "2027-01-15T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 112,
+            "name": "Parma",
+            "crest": "https://crests.football-data.org/112.png"
+          },
+          "awayTeam": {
+            "id": 108,
+            "name": "Inter",
+            "crest": "https://crests.football-data.org/108.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 558448,
+          "utcDate": "2027-01-15T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 102,
+            "name": "Atalanta",
+            "crest": "https://crests.football-data.org/102.png"
+          },
+          "awayTeam": {
+            "id": 100,
+            "name": "Roma",
+            "crest": "https://crests.football-data.org/100.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
         }
       ]
     },
@@ -5402,6 +5471,29 @@
             "halfTimeHome": null,
             "halfTimeAway": null
           }
+        },
+        {
+          "id": 565925,
+          "utcDate": "2027-01-15T19:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 10,
+            "name": "Stuttgart",
+            "crest": "https://crests.football-data.org/10.png"
+          },
+          "awayTeam": {
+            "id": 15,
+            "name": "Mainz",
+            "crest": "https://crests.football-data.org/15.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
         }
       ]
     },
@@ -5609,6 +5701,29 @@
             "id": 524,
             "name": "PSG",
             "crest": "https://crests.football-data.org/524.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 559576,
+          "utcDate": "2027-01-15T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 16,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 516,
+            "name": "Marseille",
+            "crest": "https://crests.football-data.org/516.png"
+          },
+          "awayTeam": {
+            "id": 521,
+            "name": "Lille",
+            "crest": "https://crests.football-data.org/521.png"
           },
           "score": {
             "home": null,
