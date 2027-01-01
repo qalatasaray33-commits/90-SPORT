@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2027-01-01T16:03:21.596Z",
+  "updatedAt": "2027-01-01T19:06:12.047Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -771,7 +771,7 @@
           "birth": "1997-03-16",
           "team": "Leeds United",
           "crest": "https://crests.football-data.org/341.png",
-          "played": 18,
+          "played": 19,
           "goals": 10,
           "assists": 2,
           "penalties": 2
@@ -848,7 +848,7 @@
           "birth": "2000-01-12",
           "team": "Everton",
           "crest": "https://crests.football-data.org/62.png",
-          "played": 18,
+          "played": 19,
           "goals": 7,
           "assists": 2,
           "penalties": 0
@@ -1035,7 +1035,7 @@
           "birth": "1998-09-06",
           "team": "Everton",
           "crest": "https://crests.football-data.org/62.png",
-          "played": 18,
+          "played": 19,
           "goals": 4,
           "assists": 1,
           "penalties": 0
@@ -16391,7 +16391,7 @@
           "teamId": 535,
           "teamName": "Le Mans FC",
           "shortName": "Le Mans",
-          "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+          "crest": "https://crests.football-data.org/535.png",
           "played": 14,
           "won": 3,
           "draw": 6,
