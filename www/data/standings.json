@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2027-01-02T04:03:57.272Z",
+  "updatedAt": "2027-01-02T07:17:55.586Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -771,9 +771,9 @@
           "birth": "1997-03-16",
           "team": "Leeds United",
           "crest": "https://crests.football-data.org/341.png",
-          "played": 19,
-          "goals": 11,
-          "assists": 3,
+          "played": 18,
+          "goals": 10,
+          "assists": 2,
           "penalties": 2
         },
         {
@@ -848,7 +848,7 @@
           "birth": "2000-01-12",
           "team": "Everton",
           "crest": "https://crests.football-data.org/62.png",
-          "played": 19,
+          "played": 18,
           "goals": 7,
           "assists": 2,
           "penalties": 0
@@ -997,17 +997,6 @@
           "penalties": 0
         },
         {
-          "name": "Noah Okafor",
-          "nationality": "Switzerland",
-          "birth": "2000-05-24",
-          "team": "Leeds United",
-          "crest": "https://crests.football-data.org/341.png",
-          "played": 16,
-          "goals": 5,
-          "assists": 0,
-          "penalties": 0
-        },
-        {
           "name": "Jack Rudoni",
           "nationality": "England",
           "birth": "2001-06-14",
@@ -1046,7 +1035,7 @@
           "birth": "1998-09-06",
           "team": "Everton",
           "crest": "https://crests.football-data.org/62.png",
-          "played": 19,
+          "played": 18,
           "goals": 4,
           "assists": 1,
           "penalties": 0
@@ -1083,6 +1072,17 @@
           "goals": 4,
           "assists": 4,
           "penalties": 2
+        },
+        {
+          "name": "Kevin Schade",
+          "nationality": "Germany",
+          "birth": "2001-11-27",
+          "team": "Brentford",
+          "crest": "https://crests.football-data.org/402.png",
+          "played": 18,
+          "goals": 4,
+          "assists": 0,
+          "penalties": 0
         }
       ],
       "squads": {
