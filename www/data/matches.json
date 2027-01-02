@@ -1,9 +1,9 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2027-01-01T21:54:37.056Z",
+  "updatedAt": "2027-01-02T01:23:04.375Z",
   "range": {
-    "dateFrom": "2026-12-25",
-    "dateTo": "2027-01-15"
+    "dateFrom": "2026-12-26",
+    "dateTo": "2027-01-16"
   },
   "leagues": {
     "TSL": {
@@ -3361,7 +3361,7 @@
         {
           "id": 560724,
           "utcDate": "2027-01-01T20:00:00Z",
-          "status": "TIMED",
+          "status": "FINISHED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3375,10 +3375,10 @@
             "crest": "https://crests.football-data.org/62.png"
           },
           "score": {
-            "home": null,
-            "away": null,
-            "halfTimeHome": null,
-            "halfTimeAway": null
+            "home": 3,
+            "away": 1,
+            "halfTimeHome": 3,
+            "halfTimeAway": 0
           }
         },
         {
@@ -3810,6 +3810,167 @@
             "id": 67,
             "name": "Newcastle",
             "crest": "https://crests.football-data.org/67.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560748,
+          "utcDate": "2027-01-16T12:30:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 1076,
+            "name": "Coventry City",
+            "crest": "https://crests.football-data.org/1076.png"
+          },
+          "awayTeam": {
+            "id": 62,
+            "name": "Everton",
+            "crest": "https://crests.football-data.org/62.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560743,
+          "utcDate": "2027-01-16T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 65,
+            "name": "Man City",
+            "crest": "https://crests.football-data.org/65.png"
+          },
+          "awayTeam": {
+            "id": 351,
+            "name": "Nottingham",
+            "crest": "https://crests.football-data.org/351.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560744,
+          "utcDate": "2027-01-16T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 61,
+            "name": "Chelsea",
+            "crest": "https://crests.football-data.org/61.png"
+          },
+          "awayTeam": {
+            "id": 71,
+            "name": "Sunderland",
+            "crest": "https://crests.football-data.org/71.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560749,
+          "utcDate": "2027-01-16T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 64,
+            "name": "Liverpool",
+            "crest": "https://crests.football-data.org/64.png"
+          },
+          "awayTeam": {
+            "id": 354,
+            "name": "Crystal Palace",
+            "crest": "https://crests.football-data.org/354.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560750,
+          "utcDate": "2027-01-16T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 322,
+            "name": "Hull City",
+            "crest": "https://crests.football-data.org/322.png"
+          },
+          "awayTeam": {
+            "id": 57,
+            "name": "Arsenal",
+            "crest": "https://crests.football-data.org/57.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560751,
+          "utcDate": "2027-01-16T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 67,
+            "name": "Newcastle",
+            "crest": "https://crests.football-data.org/67.png"
+          },
+          "awayTeam": {
+            "id": 63,
+            "name": "Fulham",
+            "crest": "https://crests.football-data.org/63.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 560746,
+          "utcDate": "2027-01-16T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 21,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 58,
+            "name": "Aston Villa",
+            "crest": "https://crests.football-data.org/58.png"
+          },
+          "awayTeam": {
+            "id": 66,
+            "name": "Man United",
+            "crest": "https://crests.football-data.org/66.png"
           },
           "score": {
             "home": null,
@@ -4300,6 +4461,98 @@
             "id": 80,
             "name": "Espanyol",
             "crest": "https://crests.football-data.org/80.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564820,
+          "utcDate": "2027-01-16T13:00:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 94,
+            "name": "Villarreal",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "awayTeam": {
+            "id": 263,
+            "name": "Alavés",
+            "crest": "https://crests.football-data.org/263.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564827,
+          "utcDate": "2027-01-16T15:15:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 78,
+            "name": "Atleti",
+            "crest": "https://crests.football-data.org/78.png"
+          },
+          "awayTeam": {
+            "id": 92,
+            "name": "Real Sociedad",
+            "crest": "https://crests.football-data.org/92.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564826,
+          "utcDate": "2027-01-16T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 90,
+            "name": "Real Betis",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "awayTeam": {
+            "id": 560,
+            "name": "Deportivo",
+            "crest": "https://crests.football-data.org/560.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 564818,
+          "utcDate": "2027-01-16T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 84,
+            "name": "Málaga",
+            "crest": "https://crests.football-data.org/84.png"
+          },
+          "awayTeam": {
+            "id": 86,
+            "name": "Real Madrid",
+            "crest": "https://crests.football-data.org/86.png"
           },
           "score": {
             "home": null,
@@ -5050,6 +5303,75 @@
             "halfTimeHome": null,
             "halfTimeAway": null
           }
+        },
+        {
+          "id": 558443,
+          "utcDate": "2027-01-16T14:00:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 104,
+            "name": "Cagliari",
+            "crest": "https://crests.football-data.org/104.png"
+          },
+          "awayTeam": {
+            "id": 7397,
+            "name": "Como 1907",
+            "crest": "https://crests.football-data.org/7397.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 558446,
+          "utcDate": "2027-01-16T17:00:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 110,
+            "name": "Lazio",
+            "crest": "https://crests.football-data.org/110.png"
+          },
+          "awayTeam": {
+            "id": 103,
+            "name": "Bologna",
+            "crest": "https://crests.football-data.org/103.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 558445,
+          "utcDate": "2027-01-16T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 20,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 113,
+            "name": "Napoli",
+            "crest": "https://crests.football-data.org/113.png"
+          },
+          "awayTeam": {
+            "id": 99,
+            "name": "Fiorentina",
+            "crest": "https://crests.football-data.org/99.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
         }
       ]
     },
@@ -5494,6 +5816,144 @@
             "halfTimeHome": null,
             "halfTimeAway": null
           }
+        },
+        {
+          "id": 565922,
+          "utcDate": "2027-01-16T14:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 29,
+            "name": "SC Paderborn",
+            "crest": "https://crests.football-data.org/29.png"
+          },
+          "awayTeam": {
+            "id": 1,
+            "name": "1. FC Köln",
+            "crest": "https://crests.football-data.org/1.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 565923,
+          "utcDate": "2027-01-16T14:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 2,
+            "name": "Hoffenheim",
+            "crest": "https://crests.football-data.org/2.png"
+          },
+          "awayTeam": {
+            "id": 721,
+            "name": "RB Leipzig",
+            "crest": "https://crests.football-data.org/721.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 565926,
+          "utcDate": "2027-01-16T14:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 7,
+            "name": "HSV",
+            "crest": "https://crests.football-data.org/7.png"
+          },
+          "awayTeam": {
+            "id": 16,
+            "name": "Augsburg",
+            "crest": "https://crests.football-data.org/16.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 565927,
+          "utcDate": "2027-01-16T14:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 18,
+            "name": "M'gladbach",
+            "crest": "https://crests.football-data.org/18.png"
+          },
+          "awayTeam": {
+            "id": 28,
+            "name": "Union Berlin",
+            "crest": "https://crests.football-data.org/28.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 565928,
+          "utcDate": "2027-01-16T14:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 4,
+            "name": "Dortmund",
+            "crest": "https://crests.football-data.org/4.png"
+          },
+          "awayTeam": {
+            "id": 17,
+            "name": "Freiburg",
+            "crest": "https://crests.football-data.org/17.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 565921,
+          "utcDate": "2027-01-16T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 19,
+            "name": "Frankfurt",
+            "crest": "https://crests.football-data.org/19.png"
+          },
+          "awayTeam": {
+            "id": 5,
+            "name": "Bayern",
+            "crest": "https://crests.football-data.org/5.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
         }
       ]
     },
@@ -5724,6 +6184,121 @@
             "id": 521,
             "name": "Lille",
             "crest": "https://crests.football-data.org/521.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 559584,
+          "utcDate": "2027-01-16T16:15:00Z",
+          "status": "TIMED",
+          "matchday": 16,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 532,
+            "name": "Angers SCO",
+            "crest": "https://crests.football-data.org/532.png"
+          },
+          "awayTeam": {
+            "id": 524,
+            "name": "PSG",
+            "crest": "https://crests.football-data.org/524.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 559579,
+          "utcDate": "2027-01-16T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 16,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 529,
+            "name": "Stade Rennais",
+            "crest": "https://crests.football-data.org/529.png"
+          },
+          "awayTeam": {
+            "id": 546,
+            "name": "RC Lens",
+            "crest": "https://crests.football-data.org/546.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 559580,
+          "utcDate": "2027-01-16T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 16,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 522,
+            "name": "Nice",
+            "crest": "https://crests.football-data.org/522.png"
+          },
+          "awayTeam": {
+            "id": 533,
+            "name": "Le Havre",
+            "crest": "https://crests.football-data.org/533.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 559581,
+          "utcDate": "2027-01-16T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 16,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 519,
+            "name": "Auxerre",
+            "crest": "https://crests.football-data.org/519.png"
+          },
+          "awayTeam": {
+            "id": 531,
+            "name": "Troyes",
+            "crest": "https://crests.football-data.org/531.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "halfTimeHome": null,
+            "halfTimeAway": null
+          }
+        },
+        {
+          "id": 559582,
+          "utcDate": "2027-01-16T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 16,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": 576,
+            "name": "Strasbourg",
+            "crest": "https://crests.football-data.org/576.png"
+          },
+          "awayTeam": {
+            "id": 535,
+            "name": "Le Mans",
+            "crest": "https://crests.football-data.org/535.png"
           },
           "score": {
             "home": null,

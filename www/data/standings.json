@@ -1,6 +1,6 @@
 {
   "provider": "football-data.org",
-  "updatedAt": "2027-01-01T21:52:54.073Z",
+  "updatedAt": "2027-01-02T01:21:21.171Z",
   "leagues": {
     "TSL": {
       "code": "TSL",
@@ -491,8 +491,8 @@
           "draw": 6,
           "lost": 4,
           "goalsFor": 30,
-          "goalsAgainst": 14,
-          "goalDifference": 16,
+          "goalsAgainst": 15,
+          "goalDifference": 15,
           "points": 33,
           "form": []
         },
@@ -650,9 +650,9 @@
           "won": 4,
           "draw": 7,
           "lost": 8,
-          "goalsFor": 18,
+          "goalsFor": 19,
           "goalsAgainst": 28,
-          "goalDifference": -10,
+          "goalDifference": -9,
           "points": 19,
           "form": []
         },
@@ -16391,7 +16391,7 @@
           "teamId": 535,
           "teamName": "Le Mans FC",
           "shortName": "Le Mans",
-          "crest": "https://crests.football-data.org/535.png",
+          "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "draw": 6,
